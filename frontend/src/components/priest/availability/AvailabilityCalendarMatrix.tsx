@@ -61,7 +61,7 @@ export const AvailabilityCalendarMatrix: React.FC<AvailabilityCalendarMatrixProp
           </h2>
           {isLoading && (
             <span className="text-[11px] sm:text-xs text-amber-700 animate-pulse font-medium shrink-0">
-              Syncing...
+              Updating...
             </span>
           )}
         </div>

@@ -42,7 +42,7 @@ export const catalogApi = {
       logAppError('catalogApi.createCatalogEntry', error, { data });
       return {
         success: false,
-        message: getUserFriendlyErrorMessage(error, 'Failed to create catalog entry.'),
+        message: getUserFriendlyErrorMessage(error, 'Could not add this ceremony.'),
       };
     }
   },
@@ -58,7 +58,7 @@ export const catalogApi = {
       logAppError('catalogApi.updateCatalogEntry', error, { id, data });
       return {
         success: false,
-        message: getUserFriendlyErrorMessage(error, 'Failed to update catalog entry.'),
+        message: getUserFriendlyErrorMessage(error, 'Could not update this ceremony.'),
       };
     }
   },
@@ -71,7 +71,7 @@ export const catalogApi = {
       logAppError('catalogApi.deleteCatalogEntry', error, { id });
       return {
         success: false,
-        message: getUserFriendlyErrorMessage(error, 'Failed to delete catalog entry.'),
+        message: getUserFriendlyErrorMessage(error, 'Could not remove this ceremony.'),
       };
     }
   },

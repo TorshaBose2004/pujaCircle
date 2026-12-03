@@ -122,7 +122,7 @@ export const PriestProfilePage: React.FC = () => {
       if (res && res.success && res.data) {
         setPriest(res.data);
       } else if (res && !res.success) {
-        toast.error(res.message || "Failed to sync changes to database.");
+        toast.error(res.message || "Couldn't save your changes. Please try again.");
       }
     } catch (err: any) {
       console.warn("Auto-sync notice:", err);

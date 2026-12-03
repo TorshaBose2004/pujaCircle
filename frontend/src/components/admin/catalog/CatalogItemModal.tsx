@@ -115,7 +115,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
       const uploadedUrl = await mediaApi.uploadImage(base64Data, 'pujacircle/catalog');
 
       setCoverImage(uploadedUrl);
-      toast.success('Ceremony picture uploaded to Cloudinary successfully!');
+      toast.success('Ceremony picture uploaded successfully!');
     } catch (err: any) {
       const message =
         err?.response?.data?.message ||
@@ -166,14 +166,14 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
       if (editingEntry) {
         const res = await catalogApi.updateCatalogEntry(editingEntry.id, payload);
         if (!res.success) {
-          toast.error(res.message || 'Failed to update catalog entry.');
+          toast.error(res.message || 'Could not update this ceremony. Please try again.');
           return;
         }
         toast.success(`"${name}" updated successfully.`);
       } else {
         const res = await catalogApi.createCatalogEntry(payload);
         if (!res.success) {
-          toast.error(res.message || 'Failed to create catalog entry.');
+          toast.error(res.message || 'Could not add this ceremony. Please try again.');
           return;
         }
         toast.success(`"${name}" added to catalog.`);
@@ -181,7 +181,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
       onSaved();
       onClose();
     } catch (err: any) {
-      toast.error(err?.message || 'Failed to save catalog entry.');
+      toast.error(err?.message || 'Could not save this ceremony. Please try again.');
     }
   };
 
@@ -198,7 +198,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
           >
             <div className="flex items-center justify-between border-b border-amber-200 pb-3 pr-1">
               <h3 className="font-serif text-base sm:text-lg font-bold text-[#780016] pr-2 truncate">
-                {editingEntry ? 'Edit Catalog Entry' : 'Create New Puja Catalog Entry'}
+                {editingEntry ? 'Edit Ceremony' : 'Add New Ceremony'}
               </h3>
               <button
                 type="button"
@@ -453,7 +453,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
                   className="w-full sm:w-auto justify-center bg-[#780016] hover:bg-[#600012] text-white border border-amber-400 rounded-md px-5 py-2 text-xs font-bold shadow-xs cursor-pointer transition-colors disabled:opacity-50 inline-flex items-center gap-2"
                 >
                   {isUploading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                  <span>{isUploading ? 'Uploading...' : editingEntry ? 'Update Entry' : 'Create Entry'}</span>
+                  <span>{isUploading ? 'Uploading...' : editingEntry ? 'Save Changes' : 'Add Ceremony'}</span>
                 </button>
               </div>
             </form>

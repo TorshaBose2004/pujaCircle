@@ -128,7 +128,7 @@ export const PriestDossierHeader: React.FC<PriestDossierHeaderProps> = ({
                 </span>
               </p>
               <p className="text-[11px] text-stone-500 font-mono break-all">
-                Scholar ID: {priest.id} • Registered:{' '}
+                Registered:{' '}
                 {new Date(priest.createdAt).toLocaleDateString('en-IN', {
                   day: 'numeric',
                   month: 'short',
@@ -176,10 +176,10 @@ export const PriestDossierHeader: React.FC<PriestDossierHeaderProps> = ({
       <div className="border-2 border-amber-400 bg-white shadow-sm rounded-xl p-4 sm:p-7 space-y-3">
         <div>
           <h3 className="text-base font-serif font-bold text-stone-950">
-            Administrative Actions & Lifecycle Control
+            Account Actions & Status
           </h3>
           <p className="text-xs text-stone-600">
-            Manage application verification state, handle disciplinary suspensions, or permanently remove profile.
+            Approve or review this application, manage suspensions, or permanently remove the profile.
           </p>
         </div>
 

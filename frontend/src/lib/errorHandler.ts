@@ -71,7 +71,7 @@ export function getUserFriendlyErrorMessage(
   if (error instanceof Error) {
     // Check for network errors
     if (error.message.includes('Network Error') || error.message.includes('Failed to fetch')) {
-      return 'Unable to reach the server. Please check your internet connection.';
+      return 'Unable to connect right now. Please check your internet connection.';
     }
     return sanitizeErrorMessage(error.message, fallbackMessage);
   }

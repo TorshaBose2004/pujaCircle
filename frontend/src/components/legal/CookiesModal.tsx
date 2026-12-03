@@ -39,7 +39,7 @@ export const CookiesModal: React.FC<CookiesModalProps> = ({ isOpen, onClose }) =
               <span>1. What Are Cookies and Local Storage?</span>
             </h4>
             <p className="text-stone-600 pl-5">
-              Cookies and local browser storage are small text tokens retained securely in your web browser. They preserve your login session, prevent repeated credential entry, and store offline preparation checklists for rituals.
+              Cookies and browser storage are small files saved in your browser. They keep you signed in, save you from re-entering your details, and remember your ritual preparation checklists.
             </p>
           </section>
 
@@ -50,10 +50,10 @@ export const CookiesModal: React.FC<CookiesModalProps> = ({ isOpen, onClose }) =
             </h4>
             <div className="text-stone-600 pl-5 space-y-1.5">
               <p>
-                • <strong>Authentication Tokens:</strong> Retains active login state across page refreshes for devotees and priests.
+                • <strong>Sign-In Memory:</strong> Keeps you signed in as you move between pages.
               </p>
               <p>
-                • <strong>Search & Location Filters:</strong> Caches West Bengal district filters to streamline finding nearby Purohits.
+                • <strong>Search & Location Filters:</strong> Remembers your area filters so it's faster to find nearby Purohits.
               </p>
             </div>
           </section>
@@ -64,7 +64,7 @@ export const CookiesModal: React.FC<CookiesModalProps> = ({ isOpen, onClose }) =
               <span>3. Managing Your Preferences</span>
             </h4>
             <p className="text-stone-600 pl-5">
-              You may clear your browser cookies and local storage tokens at any time via your browser settings. Please note that clearing essential storage will require you to re-enter your login credentials upon your next visit.
+              You can clear your browser cookies and saved data at any time in your browser settings. Please note that clearing essential storage will require you to sign in again upon your next visit.
             </p>
           </section>
         </div>

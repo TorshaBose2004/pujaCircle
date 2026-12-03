@@ -246,7 +246,7 @@ export const BookingsPage: React.FC = () => {
         <div className="relative">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" />
           <Input
-            placeholder="Search bookings by ceremony, purohit name, or reference ID..."
+            placeholder="Search by ceremony, purohit name, or booking reference..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-9 pr-9 text-xs sm:text-sm h-10 rounded-md border-amber-300 focus-visible:ring-red-700"
@@ -266,7 +266,7 @@ export const BookingsPage: React.FC = () => {
       {/* 4. Bookings List */}
       {isLoading ? (
         <div className="py-16 text-center text-xs text-stone-500 font-medium">
-          Retrieving ceremony records...
+          Loading your ceremony bookings...
         </div>
       ) : filteredBookings.length > 0 ? (
         <div className="flex flex-col gap-4 w-full">

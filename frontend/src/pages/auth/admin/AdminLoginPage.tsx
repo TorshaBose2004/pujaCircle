@@ -107,7 +107,7 @@ export const AdminLoginPage: React.FC = () => {
               </div>
               <div className="flex items-center gap-2 text-xs text-amber-100">
                 <CheckCircle2 className="h-4 w-4 text-amber-400 shrink-0" />
-                <span>Puja catalog CRUD & Samagri rules</span>
+                <span>Puja catalog & Samagri guidelines</span>
               </div>
               <div className="flex items-center gap-2 text-xs text-amber-100">
                 <CheckCircle2 className="h-4 w-4 text-amber-400 shrink-0" />

@@ -34,7 +34,7 @@ export const rejectBookingSchema = z
 
 export const ratingSchema = z.object({
   bookingId: z.string().trim().max(150).optional().or(z.literal('')),
-  rating: z.coerce.number().int('Rating must be an integer').min(1, 'Please give at least 1 star').max(5, 'Maximum rating is 5 stars').optional().default(5),
+  rating: z.coerce.number().int('Please select a whole-star rating (1 to 5)').min(1, 'Please give at least 1 star').max(5, 'Maximum rating is 5 stars').optional().default(5),
   review: z.string().trim().max(2000, 'Review cannot exceed 2000 characters').optional().or(z.literal('')),
 });
 

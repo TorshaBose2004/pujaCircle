@@ -69,7 +69,7 @@ export const CountdownTimer: React.FC<CountdownTimerProps> = ({
           )}
         >
           <AlertTriangle className="w-3 h-3" />
-          SLA Expired
+          Request Expired
         </span>
       );
     }
@@ -82,7 +82,7 @@ export const CountdownTimer: React.FC<CountdownTimerProps> = ({
       >
         <AlertTriangle className="w-4 h-4 shrink-0 text-rose-600" />
         <div>
-          <span className="font-semibold">Response window expired.</span> Booking has exceeded the 5-hour SLA and will be released.
+          <span className="font-semibold">Response window closed.</span> Please check with another Purohit or try a different time slot.
         </div>
       </div>
     );
@@ -130,7 +130,7 @@ export const CountdownTimer: React.FC<CountdownTimerProps> = ({
         </div>
         <div>
           <p className="text-xs font-medium text-stone-500">{label}</p>
-          <p className="text-xs text-stone-600">Priest must accept within 5 hours to confirm slot.</p>
+          <p className="text-xs text-stone-600">Awaiting Purohit confirmation for your selected time slot.</p>
         </div>
       </div>
       <div className="text-right">

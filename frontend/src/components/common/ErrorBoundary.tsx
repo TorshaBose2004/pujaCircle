@@ -67,7 +67,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="flex flex-col items-center gap-3">
               <PujaCircleLogo size={48} className="shadow-xs" />
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-destructive/10 text-destructive text-xs font-semibold">
-                <AlertTriangle className="h-3.5 w-3.5" /> Application Notice
+                <AlertTriangle className="h-3.5 w-3.5" /> Something Went Wrong
               </div>
             </div>
 
@@ -77,7 +77,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 We encountered an unexpected error
               </h1>
               <p className="text-xs text-muted-foreground leading-relaxed max-w-md mx-auto">
-                An unexpected display issue interrupted your session. Our logging system has captured this occurrence and our team is actively monitoring system health.
+                Something interrupted this page. Please refresh to continue—our team has been notified.
               </p>
             </div>
 
@@ -88,7 +88,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 onClick={this.handleReload}
                 className="w-full gap-2 text-xs font-semibold h-9 shadow-xs"
               >
-                <RefreshCw className="h-3.5 w-3.5" /> Reload Application
+                <RefreshCw className="h-3.5 w-3.5" /> Refresh Page
               </Button>
               <Button
                 variant="outline"

@@ -236,7 +236,7 @@ export const priestApi = {
       logAppError('priestApi.deletePriestException', error, { exceptionId, priestId });
       return {
         success: false,
-        message: getUserFriendlyErrorMessage(error, 'Failed to delete availability exception.'),
+        message: getUserFriendlyErrorMessage(error, 'Could not update your schedule. Please try again.'),
       };
     }
   },

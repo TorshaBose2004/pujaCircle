@@ -12,7 +12,7 @@ export const UserRouteGuard: React.FC<{ children: React.ReactNode }> = ({ childr
   const location = useLocation();
 
   if (!isInitialized) {
-    return <LoadingSpinner fullscreen size="lg" label="Restoring session..." />;
+    return <LoadingSpinner fullscreen size="lg" label="Loading your account..." />;
   }
 
   if (!isAuthenticated || !user) {
@@ -40,7 +40,7 @@ export const PriestRouteGuard: React.FC<{ children: React.ReactNode }> = ({ chil
   const location = useLocation();
 
   if (!isInitialized) {
-    return <LoadingSpinner fullscreen size="lg" label="Restoring session..." />;
+    return <LoadingSpinner fullscreen size="lg" label="Loading your account..." />;
   }
 
   if (!isAuthenticated || !user) {
@@ -81,7 +81,7 @@ export const AdminRouteGuard: React.FC<{ children: React.ReactNode }> = ({ child
   const location = useLocation();
 
   if (!isInitialized) {
-    return <LoadingSpinner fullscreen size="lg" label="Restoring session..." />;
+    return <LoadingSpinner fullscreen size="lg" label="Loading your account..." />;
   }
 
   if (!isAuthenticated || !user) {

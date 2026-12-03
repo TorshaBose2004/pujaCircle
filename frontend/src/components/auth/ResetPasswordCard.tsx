@@ -142,7 +142,7 @@ export const ResetPasswordCard: React.FC<ResetPasswordCardProps> = ({
               </div>
               <div className="flex items-center gap-2 text-xs text-amber-100">
                 <CheckCircle2 className="h-4 w-4 text-amber-400 shrink-0" />
-                <span>Immediate Session Unlocking</span>
+                <span>Instant Account Access</span>
               </div>
             </div>
           </div>

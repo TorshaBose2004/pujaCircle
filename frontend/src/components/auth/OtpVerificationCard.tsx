@@ -106,7 +106,7 @@ export const OtpVerificationCard: React.FC<OtpVerificationCardProps> = ({
               </div>
               <div className="flex items-center gap-2 text-xs text-amber-100">
                 <CheckCircle2 className="h-4 w-4 text-amber-400 shrink-0" />
-                <span>Encrypted Session Tokens</span>
+                <span>Private & Secure Sign-In</span>
               </div>
             </div>
           </div>

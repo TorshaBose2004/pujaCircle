@@ -100,7 +100,7 @@ apiClient.interceptors.response.use(
     if (!error.response) {
       return Promise.reject(
         new ApiError(
-          'Unable to connect to the PujaCircle server. Please check your internet connection.',
+          'Unable to connect right now. Please check your internet connection and try again.',
           undefined,
           true
         )
@@ -110,7 +110,7 @@ apiClient.interceptors.response.use(
     // 3. Fallback for 500 or unexpected exceptions
     return Promise.reject(
       new ApiError(
-        'An unexpected server error occurred. Please try again in a few moments.',
+        'Something went wrong on our end. Please try again in a few moments.',
         status,
         false
       )

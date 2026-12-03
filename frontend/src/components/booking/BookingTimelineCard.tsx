@@ -86,7 +86,7 @@ export const BookingTimelineCard: React.FC<BookingTimelineCardProps> = ({
           <span>Ceremony Appointment Progress</span>
         </h3>
         <span className="text-[11px] font-semibold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded border border-amber-200">
-          3-Step Sacred Pipeline
+          3-Step Ceremony Progress
         </span>
       </div>
 

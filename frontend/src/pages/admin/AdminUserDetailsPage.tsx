@@ -50,7 +50,7 @@ export const AdminUserDetailsPage: React.FC = () => {
       if (data) {
         setDevotee(data);
       } else {
-        toast.error("Devotee record not found.");
+        toast.error("Devotee profile not found.");
       }
     } catch {
       toast.error("Failed to load devotee profile.");
@@ -87,10 +87,10 @@ export const AdminUserDetailsPage: React.FC = () => {
           </div>
           <div className="space-y-1">
             <h2 className="text-lg font-bold font-serif text-stone-900">
-              Devotee Record Not Found
+              Devotee Profile Not Found
             </h2>
             <p className="text-xs text-stone-600">
-              No devotee profile matches ID "{id}".
+              We couldn&apos;t find that devotee profile.
             </p>
           </div>
           <Link to="/admin/users">
@@ -216,9 +216,6 @@ export const AdminUserDetailsPage: React.FC = () => {
                   </Badge>
                 )}
               </div>
-              <p className="text-xs text-stone-600 font-medium break-all">
-                Devotee ID: <span className="font-mono text-stone-800">{devotee.id}</span>
-              </p>
               <p className="text-[11px] text-stone-500 font-mono">
                 Member Since:{" "}
                 {devotee.createdAt
@@ -426,7 +423,7 @@ export const AdminUserDetailsPage: React.FC = () => {
             Administrative Actions & Moderation
           </h3>
           <p className="text-xs text-stone-600">
-            Suspend devotee account or remove record permanently.
+            Suspend devotee account or remove profile permanently.
           </p>
         </div>
 

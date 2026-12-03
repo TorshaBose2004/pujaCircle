@@ -59,7 +59,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
               <span>3. Data Retention & Safeguards</span>
             </h4>
             <p className="text-stone-600 pl-5">
-              All credentials, session tokens, and communication logs are retained with industry-standard encryption protocols. Venue addresses are only accessible to the assigned Gurukul Purohit during active booking windows.
+              Your login details and messages are protected with strong security measures. Venue addresses are only accessible to the assigned Gurukul Purohit during active booking windows.
             </p>
           </section>
 

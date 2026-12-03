@@ -19,7 +19,7 @@ export const mediaApi = {
 
     const uploadedUrl = response?.data?.secure_url || response?.data?.url;
     if (!uploadedUrl) {
-      throw new Error(response?.message || 'Upload server did not return a valid asset URL.');
+      throw new Error(response?.message || 'Could not complete the picture upload. Please try again.');
     }
 
     return uploadedUrl;

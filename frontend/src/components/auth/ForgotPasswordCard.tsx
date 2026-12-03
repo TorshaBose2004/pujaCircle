@@ -168,7 +168,7 @@ export const ForgotPasswordCard: React.FC<ForgotPasswordCardProps> = ({
               </div>
               <div className="flex items-center gap-2 text-xs text-amber-100">
                 <CheckCircle2 className="h-4 w-4 text-amber-400 shrink-0" />
-                <span>Seamless Session Restoration</span>
+                <span>Quick & Secure Account Recovery</span>
               </div>
             </div>
           </div>

@@ -96,13 +96,13 @@ export const AdminPriestsPage: React.FC = () => {
     try {
       const res = await adminApi.deletePriest(deleteTarget.id, reason);
       if (res.success) {
-        toast.success(`Priest record for ${deleteTarget.fullName} permanently deleted.`);
+        toast.success(`Priest profile for ${deleteTarget.fullName} permanently deleted.`);
         fetchPriests();
       } else {
-        toast.error(res.message || "Failed to delete priest record.");
+        toast.error(res.message || "Could not delete this priest profile.");
       }
     } catch {
-      toast.error("Failed to delete priest record.");
+      toast.error("Could not delete this priest profile.");
     } finally {
       setDeleteTarget(null);
     }
@@ -262,7 +262,7 @@ export const AdminPriestsPage: React.FC = () => {
       <DeleteConfirmDialog
         isOpen={!!deleteTarget}
         onClose={() => setDeleteTarget(null)}
-        title={`Delete Record for ${deleteTarget?.fullName}?`}
+        title={`Delete Profile for ${deleteTarget?.fullName}?`}
         description={`This will permanently remove ${deleteTarget?.fullName} from the platform. All active and pending ceremony bookings will be automatically cancelled, and a notification email will be sent to the priest.`}
         onConfirm={handleDeleteConfirm}
       />

@@ -160,7 +160,7 @@ export const BookingDetailsPage: React.FC = () => {
             ॐ
           </div>
           <h2 className="text-xl font-bold font-serif text-stone-900">
-            Ceremony Record Not Found
+            Booking Not Found
           </h2>
           <p className="text-xs text-stone-600">
             The requested ceremony appointment could not be located in your
@@ -397,7 +397,7 @@ export const BookingDetailsPage: React.FC = () => {
                         Ceremony Completion Verification Code
                       </h3>
                       <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded border border-emerald-300">
-                        Devotee Handshake
+                        In-Person Confirmation
                       </span>
                     </div>
                     <p className="text-xs text-emerald-900 leading-relaxed font-medium">

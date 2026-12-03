@@ -524,7 +524,7 @@ export const PriestServicesPage: React.FC = () => {
           <div className="p-3 bg-amber-50 rounded-lg border border-amber-200 text-xs text-amber-900 flex items-start gap-2 my-2">
             <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
             <span>
-              Existing confirmed or completed bookings for this ceremony will remain unaffected in your records.
+              Existing confirmed or completed bookings for this ceremony will remain unaffected in your booking history.
             </span>
           </div>
 

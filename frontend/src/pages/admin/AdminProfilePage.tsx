@@ -32,7 +32,9 @@ export const AdminProfilePage: React.FC = () => {
   const { user, setUser } = useAuthStore();
 
   // Avatar Management State
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(user?.avatarUrl || null);
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(
+    user?.avatarUrl || null,
+  );
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -85,10 +87,10 @@ export const AdminProfilePage: React.FC = () => {
             avatarUrl: finalUrl,
           });
         }
-        toast.success("Administrator avatar synced with Cloudinary successfully!");
+        toast.success("Profile photo updated successfully!");
       } catch (err) {
         console.warn("Avatar sync notice:", err);
-        toast.error("Failed to sync administrator avatar with cloud storage.");
+        toast.error("Couldn't update your profile photo. Please try again.");
       } finally {
         setIsUploadingAvatar(false);
       }
@@ -124,14 +126,16 @@ export const AdminProfilePage: React.FC = () => {
     const parseResult = adminUpdateProfileSchema.safeParse({ fullName });
     if (!parseResult.success) {
       toast.error(
-        parseResult.error.errors[0]?.message || "Invalid name provided."
+        parseResult.error.errors[0]?.message || "Invalid name provided.",
       );
       return;
     }
 
     setIsSavingName(true);
     try {
-      const res = await adminApi.updateAdminProfile({ name: parseResult.data.fullName });
+      const res = await adminApi.updateAdminProfile({
+        name: parseResult.data.fullName,
+      });
       if (res.success) {
         if (user) {
           setUser({
@@ -236,15 +240,13 @@ export const AdminProfilePage: React.FC = () => {
                 {fullName}
               </h2>
               <Badge className="bg-amber-100 text-amber-900 border border-amber-300 font-semibold text-[10px] px-2 py-0.5">
-                Super Administrator
+                Administrator
               </Badge>
               <Badge className="bg-emerald-50 text-emerald-700 border border-emerald-300 text-[10px] px-2 py-0.5">
-                Full RBAC Access
+                Full Admin Access
               </Badge>
             </div>
-            <p className="text-xs text-stone-600 mb-3 truncate">
-              {adminEmail}
-            </p>
+            <p className="text-xs text-stone-600 mb-3 truncate">{adminEmail}</p>
 
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-xs text-stone-600">
               <div className="flex items-center gap-1.5">
@@ -328,9 +330,13 @@ export const AdminProfilePage: React.FC = () => {
         <div className="w-full md:w-1/2">
           <ChangePasswordCard
             title="Security & Credentials"
-            description="Update your administrator console login password regularly to protect system records."
+            description="Update your password regularly to keep the platform and community details safe."
             buttonLabel="Update Admin Password"
-            onUpdatePassword={async ({ currentPassword, newPassword, confirmPassword }) => {
+            onUpdatePassword={async ({
+              currentPassword,
+              newPassword,
+              confirmPassword,
+            }) => {
               return adminApi.updateAdminPassword({
                 currentPassword,
                 newPassword,

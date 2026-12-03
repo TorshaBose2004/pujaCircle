@@ -88,10 +88,10 @@ export const AdminPriestDetailsPage: React.FC = () => {
           </div>
           <div className="space-y-1">
             <h2 className="text-lg font-bold font-serif text-stone-900">
-              Priest Record Not Found
+              Priest Profile Not Found
             </h2>
             <p className="text-xs text-stone-600">
-              No Vedic priest or applicant matches ID "{id}".
+              We couldn&apos;t find that priest profile.
             </p>
           </div>
           <Link to="/admin/priests">
@@ -176,7 +176,7 @@ export const AdminPriestDetailsPage: React.FC = () => {
     try {
       const res = await adminApi.deletePriest(priest.id, reason);
       if (res.success) {
-        toast.success(`Priest ${priest.fullName} record deleted permanently.`);
+        toast.success(`Priest profile for ${priest.fullName} deleted permanently.`);
         setIsDeleteDialogOpen(false);
         navigate("/admin/priests");
       } else {

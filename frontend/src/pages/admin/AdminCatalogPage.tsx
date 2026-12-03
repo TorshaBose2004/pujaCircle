@@ -75,7 +75,7 @@ export const AdminCatalogPage: React.FC = () => {
       const data = await catalogApi.getCatalog();
       setCatalog(data);
     } catch {
-      toast.error("Failed to load catalog entries.");
+      toast.error("Could not load the ceremony catalog.");
     } finally {
       setIsLoading(false);
     }
@@ -106,14 +106,14 @@ export const AdminCatalogPage: React.FC = () => {
     try {
       const res = await catalogApi.deleteCatalogEntry(entryToDelete.id);
       if (!res.success) {
-        toast.error(res.message || "Failed to delete catalog entry.");
+        toast.error(res.message || "Could not remove this ceremony.");
         return;
       }
       toast.success(`"${entryToDelete.name}" removed from catalog.`);
       setEntryToDelete(null);
       loadCatalog();
     } catch {
-      toast.error("Failed to delete catalog entry.");
+      toast.error("Could not remove this ceremony.");
     } finally {
       setIsDeleting(false);
     }
@@ -194,7 +194,7 @@ export const AdminCatalogPage: React.FC = () => {
             ॐ
           </div>
           <span className="text-xs font-semibold text-stone-700">
-            Loading Vedic rituals from central repository...
+            Loading Vedic ceremonies...
           </span>
         </div>
       ) : (

@@ -114,7 +114,7 @@ export const PriestAvailabilityPage: React.FC = () => {
       );
       setBookings(activeBookings);
     } catch {
-      toast.error('Failed to sync calendar availability.');
+      toast.error('Could not load your calendar. Please try again.');
     } finally {
       setIsLoading(false);
     }

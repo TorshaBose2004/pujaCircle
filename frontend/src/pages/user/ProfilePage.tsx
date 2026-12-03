@@ -298,7 +298,7 @@ export const ProfilePage: React.FC = () => {
               </div>
 
               <p className="text-xs text-stone-600">
-                Registered platform user with access to Vedic purohits across
+                Verified devotee member with access to Vedic purohits across West
                 Bengal.
               </p>
 
@@ -435,7 +435,7 @@ export const ProfilePage: React.FC = () => {
           <TabsContent value="security" className="space-y-6">
             <ChangePasswordCard
               title="Account Security & Credentials"
-              description="Update your devotee account password and ensure your sacred reservation records remain protected."
+              description="Update your password to keep your account and ceremony bookings safe."
               buttonLabel="Update Devotee Password"
               onUpdatePassword={async ({
                 currentPassword,

@@ -134,9 +134,9 @@ export const TermsModal: React.FC<TermsModalProps> = ({
                   </p>
                 </div>
                 <div>
-                  <h5 className="font-bold text-stone-900 mb-0.5">3. Response-Window Obligations</h5>
+                  <h5 className="font-bold text-stone-900 mb-0.5">3. Timely Booking Responses</h5>
                   <p className="leading-relaxed text-stone-600">
-                    Priests must review and accept or decline incoming booking requests within the mandatory 5-hour SLA window to ensure devotee certainty. Repeated expirations affect availability rank.
+                    Priests should review and accept or decline incoming booking requests promptly so families can plan their ceremony with peace of mind.
                   </p>
                 </div>
               </div>

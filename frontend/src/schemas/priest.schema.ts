@@ -10,7 +10,7 @@ export const priestRegistrationSchema = z
       .max(15, 'Mobile number is too long')
       .regex(/^(\+91)?[6-9]\d{9}$/, 'Invalid Indian mobile number format'),
     email: z.string().trim().email('Invalid email').max(150).optional().or(z.literal('')),
-    experienceYears: z.coerce.number().int('Years of experience must be an integer').min(0, 'Experience cannot be negative').max(70, 'Experience cannot exceed 70 years'),
+    experienceYears: z.coerce.number().int('Years of experience must be a whole number').min(0, 'Experience cannot be negative').max(70, 'Experience cannot exceed 70 years'),
     bio: z.string().trim().min(20, 'Please write at least 20 characters about your Vedic lineage & experience').max(2000, 'Bio cannot exceed 2000 characters'),
     languages: z.array(z.string().trim().min(1, 'Language cannot be empty').max(50)).min(1, 'Select at least one language').max(20),
     serviceAreas: z.array(z.string().trim().min(1, 'Service area cannot be empty').max(100)).min(1, 'Select at least one service area / locality').max(50),
@@ -36,7 +36,7 @@ export const priestServiceSchema = z
  */
 export const baseWeeklyAvailabilityRuleSchema = z
   .object({
-    dayOfWeek: z.coerce.number().int('Day of week must be an integer').min(0, 'Select a valid day (0=Sun, 6=Sat)').max(6, 'Select a valid day (0=Sun, 6=Sat)'),
+    dayOfWeek: z.coerce.number().int('Please select a valid day of the week').min(0, 'Select a valid day (0=Sun, 6=Sat)').max(6, 'Select a valid day (0=Sun, 6=Sat)'),
     startTime: z.string().trim().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, 'Valid start time required (HH:MM format, 00:00 to 23:59)'),
     endTime: z.string().trim().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, 'Valid end time required (HH:MM format, 00:00 to 23:59)'),
     slotDurationMinutes: z.coerce.number().int().min(30, 'Slot duration must be at least 30 minutes').max(240, 'Slot duration cannot exceed 240 minutes').default(60),
@@ -90,7 +90,7 @@ export const updatePriestProfileSchema = z
   .object({
     fullName: z.string().trim().min(2, 'Full name must be at least 2 characters').max(100, 'Name is too long').optional(),
     displayName: z.string().trim().min(2, 'Display name must be at least 2 characters').max(100, 'Display name too long').optional(),
-    experienceYears: z.coerce.number().int('Experience must be an integer').min(0, 'Experience cannot be negative').max(70, 'Experience cannot exceed 70 years').optional(),
+    experienceYears: z.coerce.number().int('Experience must be a whole number').min(0, 'Experience cannot be negative').max(70, 'Experience cannot exceed 70 years').optional(),
     bio: z.string().trim().max(2000, 'Bio cannot exceed 2000 characters').optional().or(z.literal('')),
     languages: z.array(z.string().trim().min(1, 'Language cannot be empty').max(50)).min(1, 'Select at least one language').max(20).optional(),
     serviceAreas: z.array(z.string().trim().min(1, 'Service area cannot be empty').max(100)).max(50).optional(),
@@ -106,8 +106,8 @@ export const updatePriestProfileSchema = z
 export const priestAvailabilityExceptionSchema = z
   .object({
     exceptionType: z.enum(['BLOCK', 'CUSTOM_HOURS']).default('BLOCK'),
-    startAt: z.string().datetime({ message: 'Valid start date/time ISO string required' }),
-    endAt: z.string().datetime({ message: 'Valid end date/time ISO string required' }),
+    startAt: z.string().datetime({ message: 'Please enter a valid start date and time' }),
+    endAt: z.string().datetime({ message: 'Please enter a valid end date and time' }),
     reason: z.string().trim().max(255, 'Reason cannot exceed 255 characters').optional().or(z.literal('')),
   })
   .strict();

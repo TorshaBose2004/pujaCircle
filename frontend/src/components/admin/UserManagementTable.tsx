@@ -102,7 +102,6 @@ export const UserManagementTable: React.FC<UserManagementTableProps> = ({
                       >
                         {u.name}
                       </Link>
-                      <p className="text-[10px] text-stone-500 font-mono">ID: {u.id.slice(0, 8)}...{u.id.slice(-4)}</p>
                     </div>
                   </div>
                 </TableCell>
@@ -184,7 +183,7 @@ export const UserManagementTable: React.FC<UserManagementTableProps> = ({
                         <DropdownMenuSeparator />
                         <DropdownMenuItem onClick={() => onOpenDelete(u)} className="gap-2 text-rose-700 cursor-pointer font-medium">
                           <Trash2 className="w-3.5 h-3.5" />
-                          Delete Record
+                          Delete Account
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>

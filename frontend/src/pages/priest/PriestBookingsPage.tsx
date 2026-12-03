@@ -216,7 +216,7 @@ export const PriestBookingsPage: React.FC = () => {
         <div className="relative">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
           <Input
-            placeholder="Search by puja name, devotee name, or reference ID..."
+            placeholder="Search by puja name, devotee name, or booking reference..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10 text-xs h-11 rounded-md border-2 border-stone-200 focus:ring-amber-500 bg-white"

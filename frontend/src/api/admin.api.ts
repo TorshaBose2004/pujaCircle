@@ -109,7 +109,7 @@ export const adminApi = {
       logAppError('adminApi.deletePriest', error, { priestId, reason });
       return {
         success: false,
-        message: getUserFriendlyErrorMessage(error, 'Failed to delete priest record.'),
+        message: getUserFriendlyErrorMessage(error, 'Could not delete this priest profile.'),
       };
     }
   },

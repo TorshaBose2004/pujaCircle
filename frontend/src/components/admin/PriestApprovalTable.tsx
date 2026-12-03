@@ -211,7 +211,7 @@ export const PriestApprovalTable: React.FC<PriestApprovalTableProps> = ({
                         <DropdownMenuSeparator className="bg-stone-100" />
                         <DropdownMenuItem onClick={() => onOpenDelete(p)} className="gap-2 text-red-700 font-medium cursor-pointer">
                           <Trash2 className="w-3.5 h-3.5" />
-                          Delete Record
+                          Delete Profile
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>

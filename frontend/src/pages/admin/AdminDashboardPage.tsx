@@ -143,7 +143,7 @@ export const AdminDashboardPage: React.FC = () => {
             className="p-4 rounded-md bg-white border border-[hsl(var(--border))] hover:border-[#C59A3F] transition-all flex items-center justify-between"
           >
             <div>
-              <p className="font-bold text-stone-900">Puja Catalog CRUD</p>
+              <p className="font-bold text-stone-900">Manage Puja Catalog</p>
               <p className="text-stone-500 mt-0.5">Manage ceremonies & samagri</p>
             </div>
             <ArrowRight className="w-4 h-4 text-[#991B1B]" />

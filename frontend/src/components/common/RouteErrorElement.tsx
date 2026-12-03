@@ -7,14 +7,15 @@ import { PujaCircleLogo } from '@/components/common/PujaCircleLogo';
 export const RouteErrorElement: React.FC = () => {
   const error = useRouteError();
 
-  let errorMessage = 'An unexpected application error occurred.';
-  let errorStatus = 'Error';
+  let errorMessage = 'Something unexpected happened while opening this page.';
+  let errorStatus = 'Unable to Load Page';
 
   if (isRouteErrorResponse(error)) {
-    errorStatus = `${error.status} ${error.statusText}`;
-    errorMessage = error.data?.message || error.statusText || errorMessage;
-  } else if (error instanceof Error) {
-    errorMessage = error.message;
+    errorStatus = error.status === 404 ? 'Page Not Found' : 'Unable to Load Page';
+    errorMessage =
+      error.status === 404
+        ? 'The page you are looking for could not be found.'
+        : 'Something unexpected happened while opening this page.';
   }
 
   const handleReload = () => {
@@ -35,7 +36,7 @@ export const RouteErrorElement: React.FC = () => {
         {/* Error Message */}
         <div className="space-y-2">
           <h1 className="text-2xl font-bold font-serif text-stone-950">
-            Sacred Session Interrupted
+            Page Interrupted
           </h1>
           <p className="text-xs text-stone-600 leading-relaxed max-w-md mx-auto">
             {errorMessage}
