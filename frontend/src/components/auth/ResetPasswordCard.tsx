@@ -105,7 +105,7 @@ export const ResetPasswordCard: React.FC<ResetPasswordCardProps> = ({
     <div className="w-full min-h-[calc(100vh-140px)] flex items-center justify-center py-6 sm:py-10 px-3 sm:px-4 text-stone-900 max-w-full overflow-x-hidden">
       <div className="w-full max-w-4xl rounded-xl border-2 border-amber-300 bg-white shadow-xl overflow-hidden flex flex-col lg:flex-row items-stretch">
         {/* Left Showcase Panel */}
-        <div className="hidden lg:flex flex-col justify-between w-5/12 bg-[#780016] text-white p-8 sm:p-10 border-r-2 border-amber-400/40 relative">
+        <div className="hidden lg:flex flex-col justify-between w-5/12 bg-brand-maroon text-white p-8 sm:p-10 border-r-2 border-amber-400/40 relative">
           <div className="space-y-6">
             <div className="flex items-center gap-2.5">
               <div className="h-10 w-10 rounded-md bg-amber-400 text-stone-950 flex items-center justify-center font-serif font-black text-2xl shadow-md select-none">
@@ -162,7 +162,7 @@ export const ResetPasswordCard: React.FC<ResetPasswordCardProps> = ({
           <div>
             {/* Top Row: Role Indicator Badge */}
             <div className="flex items-center justify-between gap-4 mb-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-amber-100/70 border border-amber-300 text-xs font-bold text-[#780016]">
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-amber-100/70 border border-amber-300 text-xs font-bold text-brand-maroon">
                 <span className="font-serif font-black">
                   {isPriest ? "ॐ" : "👤"}
                 </span>
@@ -297,7 +297,7 @@ export const ResetPasswordCard: React.FC<ResetPasswordCardProps> = ({
                 <Button
                   type="submit"
                   disabled={!isFormValid || isSubmitting}
-                  className="w-full text-xs font-bold bg-[#780016] hover:bg-[#5a0010] text-white h-11 rounded-md shadow-md cursor-pointer gap-2 disabled:opacity-50"
+                  className="w-full text-xs font-bold bg-brand-maroon hover:bg-brand-maroon-hover text-white h-11 rounded-md shadow-md cursor-pointer gap-2 disabled:opacity-50"
                 >
                   <span>{isSubmitting ? "Updating Passkey..." : "Update Password & Sign In"}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -309,7 +309,7 @@ export const ResetPasswordCard: React.FC<ResetPasswordCardProps> = ({
           <div className="pt-6 text-center text-xs text-stone-600">
             <Link
               to={loginPath}
-              className="text-[#780016] font-bold hover:underline"
+              className="text-brand-maroon font-bold hover:underline"
             >
               ← Back to Sign In
             </Link>

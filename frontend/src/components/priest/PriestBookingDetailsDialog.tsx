@@ -32,7 +32,7 @@ export const PriestBookingDetailsDialog: React.FC<PriestBookingDetailsDialogProp
         <DialogHeader className="space-y-1.5 text-left pr-10 sm:pr-12">
           <div className="flex items-start gap-2.5">
             <div className="h-9 w-9 rounded-md bg-amber-100 border border-amber-300 text-primary flex items-center justify-center shrink-0 mt-0.5">
-              <Sparkles className="w-4 h-4 text-[#780016]" />
+              <Sparkles className="w-4 h-4 text-brand-maroon" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -55,7 +55,7 @@ export const PriestBookingDetailsDialog: React.FC<PriestBookingDetailsDialogProp
               <p className="font-bold text-sm text-stone-900 truncate">{booking.serviceName || 'Puja Ceremony'}</p>
               <p className="text-stone-500 text-[11px]">Cash on completion</p>
             </div>
-            <span className="text-lg sm:text-xl font-bold font-serif text-[#780016] shrink-0">
+            <span className="text-lg sm:text-xl font-bold font-serif text-brand-maroon shrink-0">
               {formatINR(booking.servicePrice || booking.dakshinaAmount || 2100)}
             </span>
           </div>
@@ -90,7 +90,7 @@ export const PriestBookingDetailsDialog: React.FC<PriestBookingDetailsDialogProp
               {booking.user?.phoneNumber && (
                 <a
                   href={`tel:${booking.user.phoneNumber}`}
-                  className="font-mono text-stone-700 hover:text-[#780016] flex items-center gap-1 text-[11px] font-semibold"
+                  className="font-mono text-stone-700 hover:text-brand-maroon flex items-center gap-1 text-[11px] font-semibold"
                 >
                   <Phone className="w-3 h-3 text-emerald-600 shrink-0" />
                   {booking.user.phoneNumber}
@@ -100,7 +100,7 @@ export const PriestBookingDetailsDialog: React.FC<PriestBookingDetailsDialogProp
 
             {booking.address && (
               <div className="flex items-start gap-1.5 text-stone-600 pt-2 border-t border-stone-200/80 text-[11px] leading-relaxed">
-                <MapPin className="w-3.5 h-3.5 text-[#780016] shrink-0 mt-0.5" />
+                <MapPin className="w-3.5 h-3.5 text-brand-maroon shrink-0 mt-0.5" />
                 <span>
                   {booking.address.houseNo && `${booking.address.houseNo}, `}
                   {booking.address.street && `${booking.address.street}, `}
@@ -116,7 +116,7 @@ export const PriestBookingDetailsDialog: React.FC<PriestBookingDetailsDialogProp
           {(booking.specialInstructions || booking.notes || booking.userNotes) && (
             <div className="p-3.5 rounded-lg bg-amber-50/90 border border-amber-300 space-y-1.5 shadow-2xs">
               <div className="flex items-center gap-1.5 font-bold text-stone-900">
-                <FileText className="w-4 h-4 text-[#780016]" />
+                <FileText className="w-4 h-4 text-brand-maroon" />
                 <span>Devotee Special Requirements & Gotra:</span>
               </div>
               <p className="pl-5 text-stone-800 text-xs font-medium leading-relaxed">
@@ -167,7 +167,7 @@ export const PriestBookingDetailsDialog: React.FC<PriestBookingDetailsDialogProp
                 : 'bg-muted border-border text-foreground'
             }`}>
               <strong className="font-bold flex items-center gap-1.5">
-                <AlertCircle className="w-4 h-4 text-[#780016]" />
+                <AlertCircle className="w-4 h-4 text-brand-maroon" />
                 {booking.cancelledBy === 'USER' ? 'Devotee Cancelled Appointment:' : 'Cancellation Reason:'}
               </strong>
               <p className="pl-5 text-stone-800 font-medium">

@@ -51,7 +51,7 @@ export const AvailabilityStatsDeck: React.FC<AvailabilityStatsDeckProps> = ({
           <button
             type="button"
             onClick={onEditWorkingHours}
-            className="text-xs text-[#780016] hover:text-[#5C0011] font-bold bg-amber-50 hover:bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-md cursor-pointer transition-colors inline-flex items-center gap-1 shrink-0 shadow-2xs"
+            className="text-xs text-brand-maroon hover:text-brand-maroon-hover font-bold bg-amber-50 hover:bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-md cursor-pointer transition-colors inline-flex items-center gap-1 shrink-0 shadow-2xs"
             title="Configure daily standard hours"
           >
             <Edit2 className="h-3 w-3 text-red-700" />

@@ -107,7 +107,7 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
             cx="18"
             cy="18"
             r="14.5"
-            stroke="#B91C1C"
+            stroke="hsl(var(--brand-crimson))"
             strokeWidth={sizeMap.stroke}
             strokeLinecap="round"
             strokeDasharray="60 32"
@@ -128,12 +128,12 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
             {/* Diya Base (Sacred Oil Lamp Bowl) */}
             <path
               d="M8.5 18C8.5 22 11.5 23.8 16 23.8C20.5 23.8 23.5 22 23.5 18H8.5Z"
-              fill="#E45314"
+              fill="hsl(var(--brand-primary))"
             />
             {/* Diya Lip Line */}
             <path
               d="M7.5 18H24.5"
-              stroke="#E45314"
+              stroke="hsl(var(--brand-primary))"
               strokeWidth="1.2"
               strokeLinecap="round"
             />
@@ -141,13 +141,13 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
             {/* Sacred Agni / Diya Flame */}
             <path
               d="M16 6.5C14 9.8 12 12.5 12 14.8C12 17 13.8 18.5 16 18.5C18.2 18.5 20 17 20 14.8C20 12.5 18 9.8 16 6.5Z"
-              fill="#E45314"
+              fill="hsl(var(--brand-primary))"
             />
 
             {/* Inner Flame Core (Golden Warmth Spark - Gentle Pulse) */}
             <path
               d="M16 10.5C15 12.5 14 14 14 15.2C14 16.3 14.8 17.2 16 17.2C17.2 17.2 18 16.3 18 15.2C18 14 17 12.5 16 10.5Z"
-              fill="#FAAD07"
+              fill="hsl(var(--brand-gold))"
               className="animate-pulse"
               style={{ animationDuration: '1.5s' }}
             />

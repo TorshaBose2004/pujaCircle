@@ -109,7 +109,7 @@ export const PriestServiceAreasManager: React.FC<PriestServiceAreasManagerProps>
           <Button
             type="submit"
             disabled={isSearchingAreaPin || areaPinInput.replace(/\D/g, '').length !== 6}
-            className="h-10 text-xs gap-1.5 shrink-0 bg-[#780016] hover:bg-red-800 text-white font-bold border border-amber-400 rounded-md shadow-xs cursor-pointer"
+            className="h-10 text-xs gap-1.5 shrink-0 bg-brand-maroon hover:bg-red-800 text-white font-bold border border-amber-400 rounded-md shadow-xs cursor-pointer"
           >
             {isSearchingAreaPin ? (
               <>

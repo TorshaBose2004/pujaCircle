@@ -185,19 +185,19 @@ export const AdminUsersPage: React.FC = () => {
           <TabsList className="inline-flex h-11 items-center justify-start rounded-md bg-white p-1 border-2 border-amber-300 min-w-max gap-1 shadow-xs">
             <TabsTrigger
               value="ALL"
-              className="text-xs px-4 py-2 rounded-sm font-bold data-[state=active]:bg-[#780016] data-[state=active]:text-white transition-all cursor-pointer"
+              className="text-xs px-4 py-2 rounded-sm font-bold data-[state=active]:bg-brand-maroon data-[state=active]:text-white transition-all cursor-pointer"
             >
               All ({users.length})
             </TabsTrigger>
             <TabsTrigger
               value="ACTIVE"
-              className="text-xs px-4 py-2 rounded-sm font-bold data-[state=active]:bg-[#780016] data-[state=active]:text-white transition-all cursor-pointer"
+              className="text-xs px-4 py-2 rounded-sm font-bold data-[state=active]:bg-brand-maroon data-[state=active]:text-white transition-all cursor-pointer"
             >
               Active ({activeCount})
             </TabsTrigger>
             <TabsTrigger
               value="SUSPENDED"
-              className="text-xs px-4 py-2 rounded-sm font-bold data-[state=active]:bg-[#780016] data-[state=active]:text-white transition-all cursor-pointer"
+              className="text-xs px-4 py-2 rounded-sm font-bold data-[state=active]:bg-brand-maroon data-[state=active]:text-white transition-all cursor-pointer"
             >
               Suspended ({suspendedCount})
             </TabsTrigger>

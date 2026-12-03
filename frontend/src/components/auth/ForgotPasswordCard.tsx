@@ -53,7 +53,7 @@ export const ForgotPasswordCard: React.FC<ForgotPasswordCardProps> = ({
       badge: "Devotee Sanctum",
       login: "/user/login",
       reset: "/user/reset-password",
-      panelBg: "bg-[#780016]",
+      panelBg: "bg-brand-maroon",
       quote:
         "सत्येन लभ्यस्तपसा ह्येष आत्मा — Truth and discipline reveal sacred purpose.",
       source: "Mundaka Upanishad",
@@ -65,7 +65,7 @@ export const ForgotPasswordCard: React.FC<ForgotPasswordCardProps> = ({
       badge: "Purohit Sanctum",
       login: "/priest/login",
       reset: "/priest/reset-password",
-      panelBg: "bg-[#780016]",
+      panelBg: "bg-brand-maroon",
       quote:
         "विद्या ददाति विनयं विनयाद्याति पात्रताम् — True knowledge bestows humility and spiritual worth.",
       source: "Hitopadesha",
@@ -248,7 +248,7 @@ export const ForgotPasswordCard: React.FC<ForgotPasswordCardProps> = ({
                 <Button
                   type="submit"
                   disabled={isLoading || !isFormValid}
-                  className="w-full text-xs font-bold bg-[#780016] hover:bg-[#5a0010] text-white h-11 rounded-md shadow-md cursor-pointer gap-2 disabled:opacity-50"
+                  className="w-full text-xs font-bold bg-brand-maroon hover:bg-brand-maroon-hover text-white h-11 rounded-md shadow-md cursor-pointer gap-2 disabled:opacity-50"
                 >
                   {isLoading ? "Sending Reset Code..." : "Send Recovery Code"}
                   <ArrowRight className="h-4 w-4" />
@@ -260,7 +260,7 @@ export const ForgotPasswordCard: React.FC<ForgotPasswordCardProps> = ({
           <div className="pt-6 text-center text-xs text-stone-600">
             <Link
               to={roleConfig.login}
-              className="text-[#780016] font-bold hover:underline"
+              className="text-brand-maroon font-bold hover:underline"
             >
               ← Return to {isPriest ? "Purohit" : "Devotee"} Sign In
             </Link>

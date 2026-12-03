@@ -21,14 +21,14 @@ export const StatCard: React.FC<StatCardProps> = ({
     red: {
       bg: 'bg-red-50',
       border: 'border-red-200',
-      text: 'text-[#991B1B]',
-      badge: 'text-[#991B1B]',
+      text: 'text-brand-crimson',
+      badge: 'text-brand-crimson',
     },
     amber: {
       bg: 'bg-amber-50',
       border: 'border-amber-200',
       text: 'text-amber-800',
-      badge: 'text-[#B45309]',
+      badge: 'text-brand-gold-deep',
     },
     emerald: {
       bg: 'bg-emerald-50',
@@ -51,7 +51,7 @@ export const StatCard: React.FC<StatCardProps> = ({
   }[accentColor];
 
   return (
-    <div className="rounded-lg border border-[hsl(var(--border))] bg-white p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+    <div className="rounded-lg border border-border bg-white p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
           {label}

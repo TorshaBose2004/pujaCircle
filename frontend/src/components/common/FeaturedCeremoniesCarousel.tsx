@@ -121,7 +121,7 @@ export const FeaturedCeremoniesCarousel: React.FC = () => {
                 onClick={() => handleCategorySelect(cat.key)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 border cursor-pointer ${
                   isSelected
-                    ? "bg-[#780016] text-white border-[#C59A3F] shadow-sm ring-1 ring-[#C59A3F]/30"
+                    ? "bg-brand-maroon text-white border-brand-gold shadow-sm ring-1 ring-brand-gold/30"
                     : "bg-amber-50/60 text-stone-700 hover:bg-amber-100/80 border-amber-200/70"
                 }`}
               >
@@ -134,7 +134,7 @@ export const FeaturedCeremoniesCarousel: React.FC = () => {
         {/* Carousel Stepper Controls */}
         <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
           <div className="text-xs font-serif text-stone-600 tracking-wider">
-            <span className="font-bold text-[#780016] text-sm">
+            <span className="font-bold text-brand-maroon text-sm">
               {String(Math.min(currentIndex + 1, totalCards)).padStart(2, "0")}
             </span>{" "}
             / {String(totalCards).padStart(2, "0")}
@@ -145,7 +145,7 @@ export const FeaturedCeremoniesCarousel: React.FC = () => {
               type="button"
               onClick={handlePrev}
               aria-label="Previous ceremony"
-              className="w-8 h-8 rounded-full border border-stone-300 bg-white text-stone-700 hover:text-[#780016] hover:border-[#C59A3F] hover:bg-amber-50/70 shadow-xs flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer"
+              className="w-8 h-8 rounded-full border border-stone-300 bg-white text-stone-700 hover:text-brand-maroon hover:border-brand-gold hover:bg-amber-50/70 shadow-xs flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -153,7 +153,7 @@ export const FeaturedCeremoniesCarousel: React.FC = () => {
               type="button"
               onClick={handleNext}
               aria-label="Next ceremony"
-              className="w-8 h-8 rounded-full border border-stone-300 bg-white text-stone-700 hover:text-[#780016] hover:border-[#C59A3F] hover:bg-amber-50/70 shadow-xs flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer"
+              className="w-8 h-8 rounded-full border border-stone-300 bg-white text-stone-700 hover:text-brand-maroon hover:border-brand-gold hover:bg-amber-50/70 shadow-xs flex items-center justify-center transition-all duration-200 active:scale-95 cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -177,7 +177,7 @@ export const FeaturedCeremoniesCarousel: React.FC = () => {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.35, delay: index * 0.04 }}
-              className="snap-start shrink-0 w-71.25 sm:w-[320px] md:w-85 flex flex-col justify-between rounded-2xl border border-amber-900/10 hover:border-[#C59A3F] bg-white shadow-xs hover:shadow-xl transition-all duration-300 group overflow-hidden"
+              className="snap-start shrink-0 w-71.25 sm:w-[320px] md:w-85 flex flex-col justify-between rounded-2xl border border-amber-900/10 hover:border-brand-gold bg-white shadow-xs hover:shadow-xl transition-all duration-300 group overflow-hidden"
             >
               {/* Cover Image Container */}
               <div className="relative aspect-16/10 w-full overflow-hidden bg-stone-900">
@@ -222,7 +222,7 @@ export const FeaturedCeremoniesCarousel: React.FC = () => {
               <div className="p-5 flex flex-col justify-between flex-1 gap-4">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-serif text-lg font-bold text-stone-900 group-hover:text-[#780016] transition-colors line-clamp-1">
+                    <h3 className="font-serif text-lg font-bold text-stone-900 group-hover:text-brand-maroon transition-colors line-clamp-1">
                       {puja.name}
                     </h3>
                   </div>
@@ -257,12 +257,12 @@ export const FeaturedCeremoniesCarousel: React.FC = () => {
                   {puja.startingPrice ? (
                     <div className="flex flex-col">
                       <span className="text-[10px] text-stone-500 font-semibold uppercase tracking-wider">Dakshina</span>
-                      <span className="text-sm font-bold font-serif text-[#780016]">{formatINR(puja.startingPrice)}</span>
+                      <span className="text-sm font-bold font-serif text-brand-maroon">{formatINR(puja.startingPrice)}</span>
                     </div>
                   ) : null}
                   <Link
                     to={`/priests?service=${encodeURIComponent(puja.name)}&catalogId=${puja.id}`}
-                    className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 text-xs font-bold text-[#780016] group-hover:text-white bg-amber-50/70 group-hover:bg-[#780016] rounded-xl transition-all duration-300 border border-amber-300/60 group-hover:border-[#780016] shadow-2xs group-hover:shadow-md cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 text-xs font-bold text-brand-maroon group-hover:text-white bg-amber-50/70 group-hover:bg-brand-maroon rounded-xl transition-all duration-300 border border-amber-300/60 group-hover:border-brand-maroon shadow-2xs group-hover:shadow-md cursor-pointer"
                   >
                     <span>Find Priests</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -284,7 +284,7 @@ export const FeaturedCeremoniesCarousel: React.FC = () => {
             aria-label={`Go to slide ${idx + 1}`}
             className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
               idx === currentIndex
-                ? "w-8 bg-[#780016]"
+                ? "w-8 bg-brand-maroon"
                 : "w-2 bg-stone-300 hover:bg-stone-400"
             }`}
           />

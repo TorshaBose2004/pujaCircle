@@ -88,7 +88,7 @@ export const DashboardSidebarShell: React.FC<DashboardSidebarShellProps> = ({
     return (parts[0][0] + (parts[1] ? parts[1][0] : parts[parts.length - 1][0])).toUpperCase();
   }, [user?.name, roleLabel]);
 
-  const fallbackBgClass = roleLabel === 'ADMIN' ? 'bg-[#450A0A]' : 'bg-[#780016]';
+  const fallbackBgClass = roleLabel === 'ADMIN' ? 'bg-brand-maroon-deep' : 'bg-brand-maroon';
 
   // Helper to render navigation items
   const renderNavLinks = (onItemClick?: () => void) => {
@@ -107,13 +107,13 @@ export const DashboardSidebarShell: React.FC<DashboardSidebarShellProps> = ({
               onClick={onItemClick}
               className={`flex items-center gap-3 px-3.5 py-2.5 rounded-md text-xs font-semibold transition-all ${
                 isActive
-                  ? 'bg-amber-100/80 text-[#991B1B] font-bold shadow-2xs border-l-3 border-[#991B1B]'
+                  ? 'bg-amber-100/80 text-brand-crimson font-bold shadow-2xs border-l-3 border-brand-crimson'
                   : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/60'
               }`}
             >
               <Icon
                 className={`w-4 h-4 shrink-0 ${
-                  isActive ? 'text-[#991B1B]' : 'text-stone-500'
+                  isActive ? 'text-brand-crimson' : 'text-stone-500'
                 }`}
               />
               <span className="truncate">{item.label}</span>
@@ -127,13 +127,13 @@ export const DashboardSidebarShell: React.FC<DashboardSidebarShellProps> = ({
   // Helper to render user profile footer
   const renderUserFooter = (onItemClick?: () => void) => {
     return (
-      <div className="p-4 border-t border-[hsl(var(--border))] space-y-3 bg-white">
+      <div className="p-4 border-t border-border space-y-3 bg-white">
         <Link
           to={profilePath}
           onClick={onItemClick}
           className={`flex items-center gap-3 p-2 rounded-md transition-colors ${
             isProfileActive
-              ? 'bg-amber-100 text-[#991B1B]'
+              ? 'bg-amber-100 text-brand-crimson'
               : 'hover:bg-stone-100/70 text-stone-800'
           }`}
         >
@@ -175,22 +175,22 @@ export const DashboardSidebarShell: React.FC<DashboardSidebarShellProps> = ({
       <SacredBackground />
 
       
-      <aside className="hidden md:flex fixed inset-y-0 left-0 z-30 w-64 border-r border-[hsl(var(--border))] bg-white/95 text-stone-900 flex-col justify-between h-screen shadow-xs backdrop-blur-xs">
+      <aside className="hidden md:flex fixed inset-y-0 left-0 z-30 w-64 border-r border-border bg-white/95 text-stone-900 flex-col justify-between h-screen shadow-xs backdrop-blur-xs">
         <div className="flex-1 overflow-y-auto">
           
-          <div className="h-16 border-b border-[hsl(var(--border))] flex items-center justify-between px-5 shrink-0 bg-white">
+          <div className="h-16 border-b border-border flex items-center justify-between px-5 shrink-0 bg-white">
             <div className="flex items-center gap-2.5">
               <PujaCircleLogo size={28} className="shadow-2xs" />
               <div>
-                <span className="font-serif font-black text-sm text-[#780016] tracking-tight">
-                  Puja<span className="text-[#B45309] font-sans">Circle</span>
+                <span className="font-serif font-black text-sm text-brand-maroon tracking-tight">
+                  Puja<span className="text-brand-gold-deep font-sans">Circle</span>
                 </span>
                 <span className="block text-[10px] text-stone-500 font-medium leading-none mt-0.5">
                   {workspaceLabel}
                 </span>
               </div>
             </div>
-            <Badge variant="outline" className="text-[10px] uppercase font-bold border-amber-300 bg-amber-50 text-[#780016] px-1.5 py-0.5">
+            <Badge variant="outline" className="text-[10px] uppercase font-bold border-amber-300 bg-amber-50 text-brand-maroon px-1.5 py-0.5">
               {roleLabel}
             </Badge>
           </div>
@@ -206,14 +206,14 @@ export const DashboardSidebarShell: React.FC<DashboardSidebarShellProps> = ({
       
       <div className="md:pl-64 flex flex-col flex-1 min-w-0">
         
-        <header className="sticky top-0 z-20 h-16 border-b border-[hsl(var(--border))] bg-white/90 backdrop-blur-xs px-4 sm:px-8 flex items-center justify-between">
+        <header className="sticky top-0 z-20 h-16 border-b border-border bg-white/90 backdrop-blur-xs px-4 sm:px-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
             
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
                 <button
                   type="button"
-                  className="md:hidden p-2 rounded-md border border-[hsl(var(--border))] text-stone-700 hover:bg-stone-100"
+                  className="md:hidden p-2 rounded-md border border-border text-stone-700 hover:bg-stone-100"
                   aria-label="Open mobile menu"
                 >
                   <Menu className="w-5 h-5" />
@@ -221,11 +221,11 @@ export const DashboardSidebarShell: React.FC<DashboardSidebarShellProps> = ({
               </SheetTrigger>
               <SheetContent side="left" className="p-0 w-72 md:hidden flex flex-col justify-between bg-white text-stone-900">
                 <div className="flex-1 overflow-y-auto">
-                  <div className="h-16 border-b border-[hsl(var(--border))] flex items-center justify-between pl-4 pr-12 shrink-0 bg-white">
+                  <div className="h-16 border-b border-border flex items-center justify-between pl-4 pr-12 shrink-0 bg-white">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <PujaCircleLogo size={28} className="shrink-0" />
                       <div className="min-w-0">
-                        <span className="font-serif font-bold text-sm text-[#780016] block leading-tight">
+                        <span className="font-serif font-bold text-sm text-brand-maroon block leading-tight">
                           PujaCircle
                         </span>
                         <span className="block text-[10px] text-stone-500 leading-tight mt-0.5 truncate">
@@ -233,7 +233,7 @@ export const DashboardSidebarShell: React.FC<DashboardSidebarShellProps> = ({
                         </span>
                       </div>
                     </div>
-                    <Badge variant="outline" className="text-[10px] uppercase font-bold border-amber-300 bg-amber-50 text-[#780016] px-1.5 py-0.5 shrink-0">
+                    <Badge variant="outline" className="text-[10px] uppercase font-bold border-amber-300 bg-amber-50 text-brand-maroon px-1.5 py-0.5 shrink-0">
                       {roleLabel}
                     </Badge>
                   </div>

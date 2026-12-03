@@ -65,7 +65,7 @@ export const PriestCard: React.FC<PriestCardProps> = ({ priest }) => {
               loading="lazy"
             />
           ) : (
-            <div className="h-16 w-16 sm:h-24 sm:w-24 rounded-md bg-[#780016] text-amber-100 flex items-center justify-center font-serif text-lg sm:text-2xl font-bold ring-2 ring-amber-400 shadow-xs select-none">
+            <div className="h-16 w-16 sm:h-24 sm:w-24 rounded-md bg-brand-maroon text-amber-100 flex items-center justify-center font-serif text-lg sm:text-2xl font-bold ring-2 ring-amber-400 shadow-xs select-none">
               {getInitials(displayName)}
             </div>
           )}

@@ -142,7 +142,7 @@ export const CompleteBookingModal: React.FC<CompleteBookingModalProps> = ({
               type="submit"
               size="sm"
               disabled={isProcessing || code.trim().length !== 4}
-              className="w-full sm:w-auto text-xs font-bold bg-[#780016] hover:bg-red-800 text-white h-9 px-4 cursor-pointer"
+              className="w-full sm:w-auto text-xs font-bold bg-brand-maroon hover:bg-red-800 text-white h-9 px-4 cursor-pointer"
             >
               {isProcessing ? "Verifying..." : "Confirm Completion"}
             </Button>

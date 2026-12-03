@@ -65,7 +65,7 @@ export const PriestBookingsTable: React.FC<PriestBookingsTableProps> = ({ bookin
               </div>
 
               <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center border-t sm:border-t-0 pt-2 sm:pt-0 border-stone-200/80 shrink-0">
-                <div className="text-base sm:text-sm font-bold text-[#780016] font-serif">
+                <div className="text-base sm:text-sm font-bold text-brand-maroon font-serif">
                   ₹{Number(b.totalPrice || 0).toLocaleString('en-IN')}
                 </div>
                 <span className="text-[10px] text-stone-500 font-mono">

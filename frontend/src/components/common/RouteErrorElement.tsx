@@ -48,7 +48,7 @@ export const RouteErrorElement: React.FC = () => {
           <Button
             size="sm"
             onClick={handleReload}
-            className="w-full gap-2 text-xs font-bold h-10 bg-[#780016] hover:bg-red-800 text-white rounded-md"
+            className="w-full gap-2 text-xs font-bold h-10 bg-brand-maroon hover:bg-red-800 text-white rounded-md"
           >
             <RefreshCw className="h-3.5 w-3.5" /> Reload Page
           </Button>

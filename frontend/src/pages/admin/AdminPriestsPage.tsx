@@ -176,31 +176,31 @@ export const AdminPriestsPage: React.FC = () => {
             <TabsList className="inline-flex h-11 items-center justify-start rounded-md bg-white p-1 border-2 border-amber-300 min-w-max gap-1 shadow-xs">
               <TabsTrigger
                 value="ALL"
-                className="text-xs px-3.5 py-1.5 h-9 rounded-sm font-bold data-[state=active]:bg-[#780016] data-[state=active]:text-white transition-all"
+                className="text-xs px-3.5 py-1.5 h-9 rounded-sm font-bold data-[state=active]:bg-brand-maroon data-[state=active]:text-white transition-all"
               >
                 All ({priests.length})
               </TabsTrigger>
               <TabsTrigger
                 value="PENDING"
-                className="text-xs px-3.5 py-1.5 h-9 rounded-sm font-bold data-[state=active]:bg-[#780016] data-[state=active]:text-white transition-all"
+                className="text-xs px-3.5 py-1.5 h-9 rounded-sm font-bold data-[state=active]:bg-brand-maroon data-[state=active]:text-white transition-all"
               >
                 Pending ({pendingCount})
               </TabsTrigger>
               <TabsTrigger
                 value="APPROVED"
-                className="text-xs px-3.5 py-1.5 h-9 rounded-sm font-bold data-[state=active]:bg-[#780016] data-[state=active]:text-white transition-all"
+                className="text-xs px-3.5 py-1.5 h-9 rounded-sm font-bold data-[state=active]:bg-brand-maroon data-[state=active]:text-white transition-all"
               >
                 Approved ({approvedCount})
               </TabsTrigger>
               <TabsTrigger
                 value="REJECTED"
-                className="text-xs px-3.5 py-1.5 h-9 rounded-sm font-bold data-[state=active]:bg-[#780016] data-[state=active]:text-white transition-all"
+                className="text-xs px-3.5 py-1.5 h-9 rounded-sm font-bold data-[state=active]:bg-brand-maroon data-[state=active]:text-white transition-all"
               >
                 Rejected ({rejectedCount})
               </TabsTrigger>
               <TabsTrigger
                 value="BANNED"
-                className="text-xs px-3.5 py-1.5 h-9 rounded-sm font-bold data-[state=active]:bg-[#780016] data-[state=active]:text-white transition-all"
+                className="text-xs px-3.5 py-1.5 h-9 rounded-sm font-bold data-[state=active]:bg-brand-maroon data-[state=active]:text-white transition-all"
               >
                 Banned ({bannedCount})
               </TabsTrigger>

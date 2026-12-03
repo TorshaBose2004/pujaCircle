@@ -43,7 +43,7 @@ export const PujaCircleLogo: React.FC<PujaCircleLogoProps> = ({
           width="32"
           height="32"
           rx="5"
-          fill="#B91C1C"
+          fill="hsl(var(--brand-crimson))"
           className="transition-all duration-300 ease-out origin-center group-hover:scale-95 shadow-sm"
         />
       )}
@@ -55,8 +55,8 @@ export const PujaCircleLogo: React.FC<PujaCircleLogoProps> = ({
           cx="16"
           cy="16"
           r="11.5"
-          fill="#450A0A"
-          className="stroke-[#EAB308] stroke-[0.75px]"
+          fill="hsl(var(--brand-maroon-deep))"
+          className="stroke-amber-400 stroke-[0.75px]"
         />
 
         {/* Outer Rotating Haldi Gold Ring on Hover */}
@@ -77,12 +77,12 @@ export const PujaCircleLogo: React.FC<PujaCircleLogoProps> = ({
             cx="16"
             cy="16"
             r="11.5"
-            stroke="#EAB308"
+            stroke="hsl(var(--brand-gold))"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeDasharray="48 24"
             strokeDashoffset="10"
-            className="group-hover:stroke-[#FBBF24] transition-colors duration-300"
+            className="group-hover:stroke-amber-300 transition-colors duration-300"
           />
         </g>
 
@@ -91,7 +91,7 @@ export const PujaCircleLogo: React.FC<PujaCircleLogoProps> = ({
           x="16"
           y="21.5"
           textAnchor="middle"
-          fill="#FBBF24"
+          fill="hsl(var(--brand-gold))"
           fontSize="15"
           fontWeight="bold"
           fontFamily="'Noto Sans Devanagari', 'Nirmala UI', 'Segoe UI Historic', 'Mangal', sans-serif"

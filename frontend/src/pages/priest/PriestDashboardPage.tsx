@@ -62,7 +62,7 @@ export const PriestDashboardPage: React.FC = () => {
   return (
     <div className="space-y-8">
       
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[hsl(var(--border))] pb-5">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-border pb-5">
         <div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
             Priest Operations Overview
@@ -75,7 +75,7 @@ export const PriestDashboardPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <Link
             to="/priest/bookings"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#991B1B] text-white text-xs font-bold hover:bg-[#780016] transition-colors shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-brand-crimson text-white text-xs font-bold hover:bg-brand-maroon transition-colors shadow-xs"
           >
             <span>Manage All Bookings</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -135,42 +135,42 @@ export const PriestDashboardPage: React.FC = () => {
       </div>
 
       
-      <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-alt))] p-6 space-y-4">
+      <div className="rounded-lg border border-border bg-surface-alt p-6 space-y-4">
         <h2 className="font-serif text-base font-bold text-stone-900">
           Quick Priest Management Shortcuts
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <Link
             to="/priest/bookings"
-            className="p-4 rounded-md bg-white border border-[hsl(var(--border))] hover:border-[#C59A3F] transition-all flex items-center justify-between"
+            className="p-4 rounded-md bg-white border border-border hover:border-brand-gold transition-all flex items-center justify-between"
           >
             <div>
               <p className="font-bold text-stone-900">Appointments & Bookings</p>
               <p className="text-stone-500 mt-0.5">Accept or decline incoming requests</p>
             </div>
-            <ArrowRight className="w-4 h-4 text-[#991B1B]" />
+            <ArrowRight className="w-4 h-4 text-brand-crimson" />
           </Link>
 
           <Link
             to="/priest/services"
-            className="p-4 rounded-md bg-white border border-[hsl(var(--border))] hover:border-[#C59A3F] transition-all flex items-center justify-between"
+            className="p-4 rounded-md bg-white border border-border hover:border-brand-gold transition-all flex items-center justify-between"
           >
             <div>
               <p className="font-bold text-stone-900">Services & Dakshina</p>
               <p className="text-stone-500 mt-0.5">Update custom ritual offerings</p>
             </div>
-            <ArrowRight className="w-4 h-4 text-[#991B1B]" />
+            <ArrowRight className="w-4 h-4 text-brand-crimson" />
           </Link>
 
           <Link
             to="/priest/availability"
-            className="p-4 rounded-md bg-white border border-[hsl(var(--border))] hover:border-[#C59A3F] transition-all flex items-center justify-between"
+            className="p-4 rounded-md bg-white border border-border hover:border-brand-gold transition-all flex items-center justify-between"
           >
             <div>
               <p className="font-bold text-stone-900">Availability & Schedule</p>
               <p className="text-stone-500 mt-0.5">Manage working hours & leaves</p>
             </div>
-            <ArrowRight className="w-4 h-4 text-[#991B1B]" />
+            <ArrowRight className="w-4 h-4 text-brand-crimson" />
           </Link>
         </div>
       </div>

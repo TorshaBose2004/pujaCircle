@@ -91,14 +91,14 @@ export const UserManagementTable: React.FC<UserManagementTableProps> = ({
                         className="w-9 h-9 rounded-full object-cover border-2 border-amber-400 shadow-xs shrink-0"
                       />
                     ) : (
-                      <div className="w-9 h-9 rounded-full bg-[#780016] text-amber-300 border-2 border-amber-400 flex items-center justify-center font-bold text-xs shrink-0 font-serif shadow-xs">
+                      <div className="w-9 h-9 rounded-full bg-brand-maroon text-amber-300 border-2 border-amber-400 flex items-center justify-center font-bold text-xs shrink-0 font-serif shadow-xs">
                         {initials}
                       </div>
                     )}
                     <div>
                       <Link
                         to={`/admin/users/${u.id}`}
-                        className="font-bold text-stone-900 hover:text-[#780016] text-left transition-colors cursor-pointer block font-serif"
+                        className="font-bold text-stone-900 hover:text-brand-maroon text-left transition-colors cursor-pointer block font-serif"
                       >
                         {u.name}
                       </Link>
@@ -146,7 +146,7 @@ export const UserManagementTable: React.FC<UserManagementTableProps> = ({
                         variant="ghost"
                         size="sm"
                         title="View Devotee Dossier"
-                        className="h-8 w-8 p-0 text-stone-600 hover:text-[#780016] hover:bg-amber-100 rounded-md cursor-pointer transition-colors"
+                        className="h-8 w-8 p-0 text-stone-600 hover:text-brand-maroon hover:bg-amber-100 rounded-md cursor-pointer transition-colors"
                       >
                         <Eye className="w-4 h-4" />
                       </Button>

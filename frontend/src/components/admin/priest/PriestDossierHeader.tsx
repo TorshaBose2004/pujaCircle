@@ -94,7 +94,7 @@ export const PriestDossierHeader: React.FC<PriestDossierHeaderProps> = ({
                     className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-white shadow-xs shrink-0 bg-amber-50"
                   />
                 ) : (
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#780016] text-amber-300 border-2 border-white flex items-center justify-center font-bold text-xl sm:text-2xl font-serif shrink-0 shadow-xs">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-maroon text-amber-300 border-2 border-white flex items-center justify-center font-bold text-xl sm:text-2xl font-serif shrink-0 shadow-xs">
                     {priest.fullName
                       .split(' ')
                       .map((w) => w[0])

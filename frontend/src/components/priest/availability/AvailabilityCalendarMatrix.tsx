@@ -151,7 +151,7 @@ export const AvailabilityCalendarMatrix: React.FC<AvailabilityCalendarMatrixProp
                     ? 'border-stone-500 bg-stone-100 shadow-sm cursor-pointer ring-2 ring-stone-300'
                     : 'bg-stone-50/80 border-stone-200/70 opacity-50 hover:opacity-80 cursor-pointer'
                   : isSelected
-                  ? 'border-[#780016] bg-amber-50/60 shadow-sm cursor-pointer ring-2 ring-amber-300/40'
+                  ? 'border-brand-maroon bg-amber-50/60 shadow-sm cursor-pointer ring-2 ring-amber-300/40'
                   : 'border-amber-200/80 hover:border-amber-400 bg-white cursor-pointer'
               }`}
             >
@@ -159,7 +159,7 @@ export const AvailabilityCalendarMatrix: React.FC<AvailabilityCalendarMatrixProp
               <div className="flex items-center justify-between gap-0.5">
                 <span
                   className={`text-xs sm:text-sm font-bold ${
-                    isSelected ? 'text-[#780016] font-extrabold' : 'text-stone-800'
+                    isSelected ? 'text-brand-maroon font-extrabold' : 'text-stone-800'
                   }`}
                 >
                   {dayNum}

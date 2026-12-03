@@ -7,6 +7,7 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
   --font-serif: 'Fraunces', Georgia, serif;
   --font-heading: 'Fraunces', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
@@ -35,20 +36,35 @@
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
 
-  /* Brand Signature Colors v2.0 per DESIGN §2 */
+  /* Brand Signature Colors */
   --color-brand-primary: hsl(var(--brand-primary));
   --color-brand-primary-dark: hsl(var(--brand-primary-dark));
   --color-brand-secondary: hsl(var(--brand-secondary));
   --color-brand-accent: hsl(var(--brand-accent));
   --color-brand-accent-soft: hsl(var(--brand-accent-soft));
+  --color-surface: hsl(var(--surface));
   --color-surface-alt: hsl(var(--surface-alt));
 
-  /* Backward-compatible color aliases */
+  /* Semantic Status Colors */
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --color-danger: hsl(var(--danger));
+  --color-danger-foreground: hsl(var(--danger-foreground));
+  --color-info: hsl(var(--info));
+  --color-info-foreground: hsl(var(--info-foreground));
+
+  /* Brand Palette Aliases (Single Source of Truth) */
   --color-brand-saffron: hsl(var(--brand-saffron));
   --color-brand-saffron-dark: hsl(var(--brand-saffron-dark));
   --color-brand-maroon: hsl(var(--brand-maroon));
+  --color-brand-maroon-hover: hsl(var(--brand-maroon-hover));
+  --color-brand-maroon-deep: hsl(var(--brand-maroon-deep));
   --color-brand-maroon-light: hsl(var(--brand-maroon-light));
+  --color-brand-crimson: hsl(var(--brand-crimson));
   --color-brand-gold: hsl(var(--brand-gold));
+  --color-brand-gold-deep: hsl(var(--brand-gold-deep));
   --color-brand-ivory: hsl(var(--brand-ivory));
   --color-brand-charcoal: hsl(var(--brand-charcoal));
 
@@ -123,25 +139,29 @@
      Muted Gold accent, Charcoal foreground.
      ========================================================================== */
 
-  /* Brand Signature Colors v2.0 per DESIGN §2 */
+  /* Brand Signature Colors */
   --brand-primary: 20 68% 48%;
   --brand-primary-dark: 20 65% 38%;
-  --brand-secondary: 340 55% 22%;
-  --brand-accent: 42 50% 55%;
+  --brand-secondary: 349 100% 24%;
+  --brand-accent: 41 53% 51%;
   --brand-accent-soft: 42 50% 88%;
-  --background: 40 33% 97.5%;
+  --background: 38 45% 97%;
   --surface: 0 0% 100%;
   --surface-alt: 40 25% 93%;
   --foreground: 220 12% 12%;
   --foreground-muted: 30 5% 40%;
 
-  /* Backward-compatible color aliases */
+  /* Brand Palette Aliases (Single Source of Truth) */
   --brand-saffron: var(--brand-primary);
   --brand-saffron-dark: var(--brand-primary-dark);
-  --brand-maroon: var(--brand-secondary);
+  --brand-maroon: 349 100% 24%;        /* #780016 */
+  --brand-maroon-hover: 348 100% 19%;  /* #600012 */
+  --brand-maroon-deep: 348 100% 14%;   /* #45000C */
   --brand-maroon-light: 340 55% 32%;
-  --brand-gold: var(--brand-accent);
-  --brand-ivory: var(--background);
+  --brand-crimson: 0 70% 35%;          /* #991B1B */
+  --brand-gold: 41 53% 51%;            /* #C59A3F */
+  --brand-gold-deep: 32 91% 37%;       /* #B45309 */
+  --brand-ivory: var(--background);    /* #FAF7F2 */
   --brand-charcoal: var(--foreground);
 
   /* Surface & Semantic Tokens */
@@ -267,7 +287,7 @@
   }
 
   body {
-    @apply bg-background text-stone-900 antialiased selection:bg-primary/20 selection:text-foreground;
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground;
     font-family: var(--font-sans);
   }
 
@@ -458,7 +478,7 @@
 }
 
 .shimmer-badge {
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(251,191,36,0.35) 50%, rgba(255,255,255,0) 100%);
+  background: linear-gradient(90deg, transparent 0%, hsl(var(--brand-gold) / 0.35) 50%, transparent 100%);
   background-size: 200% 100%;
   animation: shimmer-sweep 3.5s infinite;
 }
@@ -478,7 +498,7 @@ html,
 body,
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(217, 119, 6, 0.45) transparent;
+  scrollbar-color: hsl(var(--warning) / 0.45) transparent;
 }
 
 /* Chrome, Edge, Safari, Brave, Opera */
@@ -492,13 +512,13 @@ body,
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(217, 119, 6, 0.4);
+  background-color: hsl(var(--warning) / 0.4);
   border-radius: 3px;
   transition: background-color 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(180, 83, 9, 0.8);
+  background-color: hsl(var(--brand-gold-deep) / 0.8);
 }
 
 ::-webkit-scrollbar-button {

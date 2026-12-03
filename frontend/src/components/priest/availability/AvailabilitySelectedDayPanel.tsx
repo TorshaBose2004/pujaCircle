@@ -279,9 +279,9 @@ export const AvailabilitySelectedDayPanel: React.FC<AvailabilitySelectedDayPanel
                 {/* Devotee Name & Contact */}
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
                   <div className="font-bold text-stone-900 flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-md border border-amber-300 shadow-2xs">
-                    <User className="w-3.5 h-3.5 text-[#780016]" />
+                    <User className="w-3.5 h-3.5 text-brand-maroon" />
                     <span className="text-stone-600 font-medium text-[11px]">Booked by:</span>
-                    <span className="text-[#780016] font-serif font-extrabold text-xs">
+                    <span className="text-brand-maroon font-serif font-extrabold text-xs">
                       {b.userName || b.user?.name || (b as any).devoteeName || (b as any).customerName || 'Devotee'}
                     </span>
                   </div>

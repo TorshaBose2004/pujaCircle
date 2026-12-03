@@ -141,7 +141,7 @@ export const AdminCatalogPage: React.FC = () => {
         <button
           type="button"
           onClick={handleOpenCreateModal}
-          className="bg-[#780016] hover:bg-[#600012] text-white border border-amber-400 rounded-lg px-4 py-2.5 text-xs font-bold shadow-xs cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0 hover:scale-102 active:scale-98"
+          className="bg-brand-maroon hover:bg-brand-maroon-hover text-white border border-amber-400 rounded-lg px-4 py-2.5 text-xs font-bold shadow-xs cursor-pointer transition-all flex items-center justify-center gap-2 shrink-0 hover:scale-102 active:scale-98"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Ceremony</span>
@@ -177,7 +177,7 @@ export const AdminCatalogPage: React.FC = () => {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 selectedCategory === cat.id
-                  ? "bg-[#780016] text-white border border-amber-400 shadow-2xs font-bold"
+                  ? "bg-brand-maroon text-white border border-amber-400 shadow-2xs font-bold"
                   : "bg-amber-50/70 hover:bg-amber-100 text-stone-800 border border-amber-200"
               }`}
             >
@@ -266,7 +266,7 @@ export const AdminCatalogPage: React.FC = () => {
               variant="destructive"
               onClick={handleConfirmDeleteEntry}
               disabled={isDeleting}
-              className="text-xs gap-1.5 bg-[#780016] hover:bg-[#600012] text-white font-bold cursor-pointer"
+              className="text-xs gap-1.5 bg-brand-maroon hover:bg-brand-maroon-hover text-white font-bold cursor-pointer"
             >
               {isDeleting ? (
                 <>

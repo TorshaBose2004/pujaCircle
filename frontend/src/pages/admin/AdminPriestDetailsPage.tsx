@@ -97,7 +97,7 @@ export const AdminPriestDetailsPage: React.FC = () => {
           <Link to="/admin/priests">
             <Button
               size="sm"
-              className="text-xs mt-2 bg-[#780016] hover:bg-red-800 text-white font-bold rounded-md border border-amber-400 h-10 px-5"
+              className="text-xs mt-2 bg-brand-maroon hover:bg-red-800 text-white font-bold rounded-md border border-amber-400 h-10 px-5"
             >
               Return to Priests Roster
             </Button>
@@ -192,7 +192,7 @@ export const AdminPriestDetailsPage: React.FC = () => {
       {/* Top Back Navigation */}
       <Link
         to="/admin/priests"
-        className="inline-flex items-center gap-1.5 text-xs text-stone-600 hover:text-[#780016] font-bold transition-colors"
+        className="inline-flex items-center gap-1.5 text-xs text-stone-600 hover:text-brand-maroon font-bold transition-colors"
       >
         <ArrowLeft className="w-4 h-4 shrink-0" />
         <span>Back to Manage Priests Directory</span>

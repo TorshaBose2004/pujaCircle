@@ -45,7 +45,7 @@ export const PriestPendingApprovalPage: React.FC = () => {
       <div className="w-full rounded-xl border-2 border-amber-300 bg-white shadow-xl overflow-hidden">
         {/* Header Banner */}
         <div className={`p-7 text-center text-white border-b-2 border-amber-400 space-y-3 ${
-          status === 'REJECTED' ? 'bg-red-900' : status === 'APPROVED' ? 'bg-emerald-800' : 'bg-[#780016]'
+          status === 'REJECTED' ? 'bg-red-900' : status === 'APPROVED' ? 'bg-emerald-800' : 'bg-brand-maroon'
         }`}>
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-md bg-amber-400 text-stone-950 shadow-md font-serif font-black text-2xl select-none">
             {status === 'APPROVED' ? '✓' : status === 'REJECTED' ? '✕' : 'ॐ'}

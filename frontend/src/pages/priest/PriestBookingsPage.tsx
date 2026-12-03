@@ -164,7 +164,7 @@ export const PriestBookingsPage: React.FC = () => {
             <TabsList className="inline-flex h-11 items-center justify-start rounded-md bg-white p-1 border-2 border-amber-300 min-w-max gap-1.5 shadow-xs">
               <TabsTrigger
                 value="PENDING"
-                className="text-xs px-4 py-2 h-9 gap-1.5 rounded-sm data-[state=active]:bg-[#780016] data-[state=active]:text-white font-bold transition-all"
+                className="text-xs px-4 py-2 h-9 gap-1.5 rounded-sm data-[state=active]:bg-brand-maroon data-[state=active]:text-white font-bold transition-all"
               >
                 <span>Pending</span>
                 {counts.pending > 0 ? (
@@ -176,7 +176,7 @@ export const PriestBookingsPage: React.FC = () => {
 
               <TabsTrigger
                 value="CONFIRMED"
-                className="text-xs px-4 py-2 h-9 gap-1.5 rounded-sm data-[state=active]:bg-[#780016] data-[state=active]:text-white font-bold transition-all"
+                className="text-xs px-4 py-2 h-9 gap-1.5 rounded-sm data-[state=active]:bg-brand-maroon data-[state=active]:text-white font-bold transition-all"
               >
                 <span>Confirmed</span>
                 {counts.confirmed > 0 ? (
@@ -188,7 +188,7 @@ export const PriestBookingsPage: React.FC = () => {
 
               <TabsTrigger
                 value="COMPLETED"
-                className="text-xs px-4 py-2 h-9 gap-1.5 rounded-sm data-[state=active]:bg-[#780016] data-[state=active]:text-white font-bold transition-all"
+                className="text-xs px-4 py-2 h-9 gap-1.5 rounded-sm data-[state=active]:bg-brand-maroon data-[state=active]:text-white font-bold transition-all"
               >
                 <span>Completed</span>
                 {counts.completed > 0 ? (
@@ -200,7 +200,7 @@ export const PriestBookingsPage: React.FC = () => {
 
               <TabsTrigger
                 value="HISTORY"
-                className="text-xs px-4 py-2 h-9 gap-1.5 rounded-sm data-[state=active]:bg-[#780016] data-[state=active]:text-white font-bold transition-all"
+                className="text-xs px-4 py-2 h-9 gap-1.5 rounded-sm data-[state=active]:bg-brand-maroon data-[state=active]:text-white font-bold transition-all"
               >
                 <span>Cancelled / Expired</span>
                 {counts.history > 0 ? (

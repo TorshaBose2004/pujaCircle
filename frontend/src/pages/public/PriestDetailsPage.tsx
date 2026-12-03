@@ -240,7 +240,7 @@ export const PriestDetailsPage: React.FC = () => {
         <Link to="/priests">
           <button
             type="button"
-            className="text-xs bg-[#780016] text-white px-4 py-2 rounded-md font-bold"
+            className="text-xs bg-brand-maroon text-white px-4 py-2 rounded-md font-bold"
           >
             Return to Priests Directory
           </button>

@@ -73,9 +73,9 @@ export const PriestBookingRow: React.FC<PriestBookingRowProps> = ({
 
         <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 pt-1 text-xs">
           <div className="flex items-center gap-1.5 font-bold text-stone-900 bg-amber-100/90 border border-amber-300 px-2 py-0.5 rounded-sm">
-            <User className="w-3.5 h-3.5 text-[#780016]" />
+            <User className="w-3.5 h-3.5 text-brand-maroon" />
             <span className="text-stone-700 font-semibold">Devotee:</span>
-            <span className="text-[#780016] font-extrabold">{devoteeName}</span>
+            <span className="text-brand-maroon font-extrabold">{devoteeName}</span>
           </div>
           <span className="text-stone-600">
             Dakshina: <strong className="text-red-800 font-serif font-bold text-sm">{formatINR(booking.servicePrice || booking.dakshinaAmount || 2100)}</strong> {booking.status === 'COMPLETED' ? '(Received in Cash)' : '(Cash on Completion)'}
@@ -110,9 +110,9 @@ export const PriestBookingRow: React.FC<PriestBookingRowProps> = ({
 
         {booking.status === 'CANCELLED' && (
           <div className="p-2 sm:p-2.5 rounded-md bg-amber-50 border border-amber-300 text-xs flex items-start gap-2 shadow-2xs">
-            <AlertCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#780016] shrink-0 mt-0.5" />
+            <AlertCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-maroon shrink-0 mt-0.5" />
             <div className="space-y-0.5 min-w-0">
-              <span className="font-bold text-[#780016]">
+              <span className="font-bold text-brand-maroon">
                 {booking.cancelledBy === 'USER' ? `Devotee Cancelled Appointment: ${devoteeName}` : 'Appointment Cancelled:'}
               </span>
               <p className="text-[11px] text-stone-800 leading-normal break-words">
@@ -164,7 +164,7 @@ export const PriestBookingRow: React.FC<PriestBookingRowProps> = ({
             size="sm"
             onClick={() => onComplete(booking)}
             disabled={isProcessing}
-            className="flex-1 md:flex-initial gap-1.5 text-xs bg-[#780016] hover:bg-red-800 text-white border border-amber-400 h-9 sm:h-10 px-4 rounded-md font-bold shadow-xs cursor-pointer puja-btn-tap"
+            className="flex-1 md:flex-initial gap-1.5 text-xs bg-brand-maroon hover:bg-red-800 text-white border border-amber-400 h-9 sm:h-10 px-4 rounded-md font-bold shadow-xs cursor-pointer puja-btn-tap"
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
             Mark Complete

@@ -83,14 +83,14 @@ export const PriestApprovalTable: React.FC<PriestApprovalTableProps> = ({
                         className="w-10 h-10 rounded-full object-cover border-2 border-amber-400 shadow-xs shrink-0 bg-amber-50"
                       />
                     ) : (
-                      <div className="w-10 h-10 rounded-full bg-[#780016] text-amber-300 border-2 border-amber-400 flex items-center justify-center font-bold text-xs shrink-0 font-serif shadow-xs">
+                      <div className="w-10 h-10 rounded-full bg-brand-maroon text-amber-300 border-2 border-amber-400 flex items-center justify-center font-bold text-xs shrink-0 font-serif shadow-xs">
                         {pInitials}
                       </div>
                     )}
                     <div>
                       <Link
                         to={`/admin/priests/${p.id}`}
-                        className="font-bold text-stone-950 font-serif text-sm hover:text-[#780016] transition-colors block"
+                        className="font-bold text-stone-950 font-serif text-sm hover:text-brand-maroon transition-colors block"
                       >
                         {p.fullName}
                       </Link>

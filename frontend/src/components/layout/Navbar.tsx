@@ -100,15 +100,15 @@ export const Navbar: React.FC = () => {
     cn(
       'relative transition-all font-semibold text-xs sm:text-sm flex items-center gap-1.5 py-1.5 px-3.5 rounded-md cursor-pointer select-none',
       isActive
-        ? 'text-[#780016] font-bold bg-amber-100/90 border border-amber-300 shadow-xs'
-        : 'text-stone-700 hover:text-[#780016] hover:bg-amber-50/70 border border-transparent'
+        ? 'text-brand-maroon font-bold bg-amber-100/90 border border-amber-300 shadow-xs'
+        : 'text-stone-700 hover:text-brand-maroon hover:bg-amber-50/70 border border-transparent'
     );
 
   const mobileNavLinkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
       'flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sm font-semibold transition-colors border-l-2',
       isActive
-        ? 'bg-amber-100 text-[#780016] font-bold border-amber-500'
+        ? 'bg-amber-100 text-brand-maroon font-bold border-amber-500'
         : 'text-stone-700 hover:bg-amber-50/60 hover:text-stone-950 border-transparent'
     );
 
@@ -123,7 +123,7 @@ export const Navbar: React.FC = () => {
           <PujaCircleLogo size={32} className="shadow-sm transition-transform group-hover:scale-105 shrink-0" />
           <div className="flex items-baseline gap-1.5">
             <span className="font-serif text-stone-950 font-extrabold text-lg sm:text-xl">
-              Puja<span className="text-[#991B1B] font-sans font-bold">Circle</span>
+              Puja<span className="text-brand-crimson font-sans font-bold">Circle</span>
             </span>
            
           </div>
@@ -179,7 +179,7 @@ export const Navbar: React.FC = () => {
               >
                 <Avatar className="h-7 w-7 ring-2 ring-amber-400 bg-amber-50 shrink-0">
                   <AvatarImage src={effectiveAvatarUrl || undefined} alt={user.name} className="object-cover" />
-                  <AvatarFallback className="text-[10px] font-serif font-bold text-white bg-[#780016]">
+                  <AvatarFallback className="text-[10px] font-serif font-bold text-white bg-brand-maroon">
                     {userInitials}
                   </AvatarFallback>
                 </Avatar>
@@ -253,7 +253,7 @@ export const Navbar: React.FC = () => {
               <Link to="/user/login">
                 <Button
                   size="sm"
-                  className="text-xs font-bold bg-[#991B1B] hover:bg-[#780016] text-white shadow-xs active:scale-[0.98] transition-all rounded-md px-5 h-9 border border-amber-400/60 cursor-pointer"
+                  className="text-xs font-bold bg-brand-crimson hover:bg-brand-maroon text-white shadow-xs active:scale-[0.98] transition-all rounded-md px-5 h-9 border border-amber-400/60 cursor-pointer"
                 >
                   Login
                 </Button>
@@ -274,13 +274,13 @@ export const Navbar: React.FC = () => {
               </Button>
             </SheetTrigger>
 
-            <SheetContent side="right" className="w-72 sm:w-80 md:hidden bg-[#FAF7F2] border-l-2 border-amber-300 p-0 text-stone-900 flex flex-col justify-between">
+            <SheetContent side="right" className="w-72 sm:w-80 md:hidden bg-brand-ivory border-l-2 border-amber-300 p-0 text-stone-900 flex flex-col justify-between">
               <div>
                 <div className="h-16 border-b border-amber-200/80 flex items-center justify-between px-5 bg-white">
                   <div className="flex items-center gap-2.5">
                     <PujaCircleLogo size={28} />
                     <span className="font-serif font-black text-lg text-stone-950">
-                      Puja<span className="text-[#991B1B] font-sans font-bold">Circle</span>
+                      Puja<span className="text-brand-crimson font-sans font-bold">Circle</span>
                     </span>
                   </div>
                 </div>
@@ -353,7 +353,7 @@ export const Navbar: React.FC = () => {
                     <div className="flex items-center gap-3 p-2 rounded-lg bg-amber-50/60 border border-amber-200/60">
                       <Avatar className="h-10 w-10 ring-2 ring-amber-400 shrink-0">
                         <AvatarImage src={effectiveAvatarUrl || undefined} alt={user.name} className="object-cover" />
-                        <AvatarFallback className="text-xs font-serif font-bold text-white bg-[#780016]">
+                        <AvatarFallback className="text-xs font-serif font-bold text-white bg-brand-maroon">
                           {userInitials}
                         </AvatarFallback>
                       </Avatar>
@@ -396,7 +396,7 @@ export const Navbar: React.FC = () => {
                   </div>
                 ) : (
                   <Link to="/user/login" onClick={() => setMobileMenuOpen(false)} className="block w-full">
-                    <Button className="w-full bg-[#991B1B] hover:bg-[#780016] text-white font-bold text-xs h-10 rounded-md shadow-sm">
+                    <Button className="w-full bg-brand-crimson hover:bg-brand-maroon text-white font-bold text-xs h-10 rounded-md shadow-sm">
                       Login
                     </Button>
                   </Link>

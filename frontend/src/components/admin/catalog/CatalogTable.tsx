@@ -47,7 +47,7 @@ export const CatalogTable: React.FC<CatalogTableProps> = ({
                   <button
                     type="button"
                     onClick={onResetFilter}
-                    className="text-xs text-[#780016] font-bold underline hover:text-red-800 cursor-pointer"
+                    className="text-xs text-brand-maroon font-bold underline hover:text-red-800 cursor-pointer"
                   >
                     Reset filter to All Ceremonies
                   </button>
@@ -69,7 +69,7 @@ export const CatalogTable: React.FC<CatalogTableProps> = ({
                         />
                       </div>
                       <div className="space-y-1">
-                        <h4 className="font-serif font-extrabold text-stone-950 text-sm hover:text-[#780016] transition-colors leading-tight">
+                        <h4 className="font-serif font-extrabold text-stone-950 text-sm hover:text-brand-maroon transition-colors leading-tight">
                           {entry.name}
                         </h4>
                         <div className="flex flex-wrap items-center gap-2 text-[11px]">

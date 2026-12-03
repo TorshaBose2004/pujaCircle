@@ -26,7 +26,7 @@ export const PriestPublicHeader: React.FC<PriestPublicHeaderProps> = ({ priest, 
             className="h-24 w-24 sm:h-32 sm:w-32 rounded-lg object-cover ring-2 ring-amber-400 ring-offset-2 shrink-0 bg-amber-50 shadow-xs"
           />
         ) : (
-          <div className="h-24 w-24 sm:h-32 sm:w-32 rounded-lg bg-[#780016] text-amber-100 flex items-center justify-center font-serif text-2xl sm:text-4xl font-bold ring-2 ring-amber-400 ring-offset-2 shadow-xs select-none">
+          <div className="h-24 w-24 sm:h-32 sm:w-32 rounded-lg bg-brand-maroon text-amber-100 flex items-center justify-center font-serif text-2xl sm:text-4xl font-bold ring-2 ring-amber-400 ring-offset-2 shadow-xs select-none">
             {getInitials(priest.displayName || priest.fullName)}
           </div>
         )}
@@ -83,7 +83,7 @@ export const PriestPublicHeader: React.FC<PriestPublicHeaderProps> = ({ priest, 
 
           <Button
             onClick={onBookClick}
-            className="gap-2 text-xs font-bold bg-[#780016] hover:bg-red-800 text-white rounded-md shadow-xs h-10 px-5 cursor-pointer shrink-0 w-full sm:w-auto"
+            className="gap-2 text-xs font-bold bg-brand-maroon hover:bg-red-800 text-white rounded-md shadow-xs h-10 px-5 cursor-pointer shrink-0 w-full sm:w-auto"
           >
             <Calendar className="h-4 w-4" />
             <span>Book Ceremony</span>

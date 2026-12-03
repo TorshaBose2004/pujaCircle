@@ -20,7 +20,7 @@ export const CookiesModal: React.FC<CookiesModalProps> = ({ isOpen, onClose }) =
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-xl max-h-[88vh] overflow-y-auto p-4 sm:p-6 bg-white text-stone-900 border-2 border-amber-300 shadow-2xl rounded-xl space-y-4">
         <DialogHeader className="pr-8 sm:pr-10 space-y-1 text-left pb-2 border-b border-stone-200">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-amber-100 text-[#780016] text-[11px] font-bold w-fit">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-amber-100 text-brand-maroon text-[11px] font-bold w-fit">
             <Cookie className="w-3.5 h-3.5" />
             <span>Browser Preferences</span>
           </div>
@@ -73,7 +73,7 @@ export const CookiesModal: React.FC<CookiesModalProps> = ({ isOpen, onClose }) =
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-bold text-white bg-[#991B1B] hover:bg-[#780016] rounded-md transition-colors cursor-pointer"
+            className="px-4 py-2 text-xs font-bold text-white bg-brand-crimson hover:bg-brand-maroon rounded-md transition-colors cursor-pointer"
           >
             Acknowledge
           </button>

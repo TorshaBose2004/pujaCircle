@@ -218,7 +218,7 @@ export const BookingConfirmationDialog: React.FC<BookingConfirmationDialogProps>
               Boolean(userAddresses.find((a) => a.id === selectedAddressId) && !isAddressServed(userAddresses.find((a) => a.id === selectedAddressId)))
             }
             onClick={onSubmit}
-            className="text-xs bg-[#780016] hover:bg-red-800 text-white rounded-md gap-1.5 font-bold shadow-xs cursor-pointer disabled:opacity-50"
+            className="text-xs bg-brand-maroon hover:bg-red-800 text-white rounded-md gap-1.5 font-bold shadow-xs cursor-pointer disabled:opacity-50"
           >
             {isSubmitting ? (
               'Submitting Request...'

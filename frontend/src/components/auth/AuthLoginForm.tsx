@@ -225,7 +225,7 @@ export const AuthLoginForm: React.FC<AuthLoginFormProps> = ({
                   </Label>
                   <Link
                     to={forgotPasswordHref}
-                    className="text-[11px] text-[#780016] hover:underline font-semibold"
+                    className="text-[11px] text-brand-maroon hover:underline font-semibold"
                   >
                     Forgot password?
                   </Link>
@@ -263,7 +263,7 @@ export const AuthLoginForm: React.FC<AuthLoginFormProps> = ({
               <Button
                 type="submit"
                 disabled={isLoading || !isFormValid}
-                className="w-full bg-[#780016] hover:bg-[#5a0010] text-white font-medium text-xs sm:text-sm py-2.5 h-auto shadow-sm mt-2"
+                className="w-full bg-brand-maroon hover:bg-brand-maroon-hover text-white font-medium text-xs sm:text-sm py-2.5 h-auto shadow-sm mt-2"
               >
                 {isLoading ? (
                   <span>Verifying Credentials...</span>
@@ -282,7 +282,7 @@ export const AuthLoginForm: React.FC<AuthLoginFormProps> = ({
             Don't have an account?{' '}
             <Link
               to={registerHref}
-              className="font-bold text-[#780016] hover:underline"
+              className="font-bold text-brand-maroon hover:underline"
             >
               {registerLabel}
             </Link>
@@ -322,7 +322,7 @@ export const AuthLoginForm: React.FC<AuthLoginFormProps> = ({
                 setIsRegisterPopupOpen(false);
                 navigate(registerHref);
               }}
-              className="bg-[#780016] hover:bg-[#5a0010] text-white text-xs"
+              className="bg-brand-maroon hover:bg-brand-maroon-hover text-white text-xs"
             >
               {registerLabel}
               <ArrowRight className="h-3.5 w-3.5 ml-1" />

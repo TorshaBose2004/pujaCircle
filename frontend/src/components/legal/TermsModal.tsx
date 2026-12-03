@@ -46,7 +46,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-xl max-h-[88vh] overflow-y-auto p-4 sm:p-6 bg-white text-stone-900 border-2 border-amber-300 shadow-2xl rounded-xl space-y-4">
         <DialogHeader className="pr-8 sm:pr-10 space-y-1 text-left pb-2 border-b border-stone-200">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-amber-100 text-[#780016] text-[11px] font-bold w-fit">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-amber-100 text-brand-maroon text-[11px] font-bold w-fit">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Platform Guidelines</span>
           </div>
@@ -60,11 +60,11 @@ export const TermsModal: React.FC<TermsModalProps> = ({
 
         <div className="space-y-3 pt-1">
           {/* Section 1: For Devotees */}
-          <div className="border border-amber-200 rounded-md overflow-hidden bg-[#FAF7F2]">
+          <div className="border border-amber-200 rounded-md overflow-hidden bg-brand-ivory">
             <button
               type="button"
               onClick={() => setDevoteeOpen(!devoteeOpen)}
-              className="w-full px-4 py-3 flex items-center justify-between text-left font-serif font-bold text-sm text-[#780016] hover:bg-amber-50/80 transition-colors cursor-pointer"
+              className="w-full px-4 py-3 flex items-center justify-between text-left font-serif font-bold text-sm text-brand-maroon hover:bg-amber-50/80 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2">
                 <UserCheck className="w-4 h-4 text-amber-700" />
@@ -102,11 +102,11 @@ export const TermsModal: React.FC<TermsModalProps> = ({
           </div>
 
           {/* Section 2: For Priests */}
-          <div className="border border-amber-200 rounded-md overflow-hidden bg-[#FAF7F2]">
+          <div className="border border-amber-200 rounded-md overflow-hidden bg-brand-ivory">
             <button
               type="button"
               onClick={() => setPriestOpen(!priestOpen)}
-              className="w-full px-4 py-3 flex items-center justify-between text-left font-serif font-bold text-sm text-[#780016] hover:bg-amber-50/80 transition-colors cursor-pointer"
+              className="w-full px-4 py-3 flex items-center justify-between text-left font-serif font-bold text-sm text-brand-maroon hover:bg-amber-50/80 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2">
                 <Flame className="w-4 h-4 text-amber-700" />
@@ -148,7 +148,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({
           <Button
             type="button"
             onClick={onClose}
-            className="bg-[#780016] hover:bg-[#600012] text-white text-xs font-bold px-5 h-9 rounded-md shadow-xs cursor-pointer"
+            className="bg-brand-maroon hover:bg-brand-maroon-hover text-white text-xs font-bold px-5 h-9 rounded-md shadow-xs cursor-pointer"
           >
             Acknowledge & Close
           </Button>

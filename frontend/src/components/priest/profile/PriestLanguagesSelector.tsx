@@ -63,7 +63,7 @@ export const PriestLanguagesSelector: React.FC<PriestLanguagesSelectorProps> = (
               onClick={() => onToggleLanguage(lang)}
               className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                 isSelected
-                  ? 'bg-[#780016] text-white border border-amber-400 shadow-2xs'
+                  ? 'bg-brand-maroon text-white border border-amber-400 shadow-2xs'
                   : 'bg-white hover:bg-amber-50 text-stone-700 border border-stone-300'
               }`}
             >

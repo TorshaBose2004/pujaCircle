@@ -71,7 +71,7 @@ export const MuhuratSlotPicker: React.FC<MuhuratSlotPickerProps> = ({
       <div className="space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-1.5 pb-2 border-b border-amber-100">
           <div className="flex items-center gap-2">
-            <span className="flex items-center justify-center h-6 w-6 rounded-full bg-[#780016] text-white font-bold text-xs shrink-0">
+            <span className="flex items-center justify-center h-6 w-6 rounded-full bg-brand-maroon text-white font-bold text-xs shrink-0">
               2
             </span>
             <h2 className="text-sm sm:text-base font-bold font-serif text-stone-900">
@@ -99,7 +99,7 @@ export const MuhuratSlotPicker: React.FC<MuhuratSlotPickerProps> = ({
             disabled={isTodayConcluded}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border flex items-center gap-1.5 cursor-pointer ${
               selectedDate === istDate
-                ? 'bg-[#780016] text-white border-[#780016] shadow-2xs'
+                ? 'bg-brand-maroon text-white border-brand-maroon shadow-2xs'
                 : isTodayConcluded
                 ? 'bg-stone-100 text-stone-400 border-stone-200 cursor-not-allowed opacity-60'
                 : 'bg-white text-stone-800 border-amber-300 hover:bg-amber-50'
@@ -116,7 +116,7 @@ export const MuhuratSlotPicker: React.FC<MuhuratSlotPickerProps> = ({
             onClick={() => onSelectDate(tomorrowStr)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border flex items-center gap-1.5 cursor-pointer ${
               selectedDate === tomorrowStr
-                ? 'bg-[#780016] text-white border-[#780016] shadow-2xs'
+                ? 'bg-brand-maroon text-white border-brand-maroon shadow-2xs'
                 : 'bg-white text-stone-800 border-amber-300 hover:bg-amber-50'
             }`}
           >
@@ -128,7 +128,7 @@ export const MuhuratSlotPicker: React.FC<MuhuratSlotPickerProps> = ({
             onClick={() => onSelectDate(dayAfterTomorrowStr)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border flex items-center gap-1.5 cursor-pointer ${
               selectedDate === dayAfterTomorrowStr
-                ? 'bg-[#780016] text-white border-[#780016] shadow-2xs'
+                ? 'bg-brand-maroon text-white border-brand-maroon shadow-2xs'
                 : 'bg-white text-stone-800 border-amber-300 hover:bg-amber-50'
             }`}
           >
@@ -136,7 +136,7 @@ export const MuhuratSlotPicker: React.FC<MuhuratSlotPickerProps> = ({
           </button>
 
           <div className="flex items-center gap-1.5 w-full sm:w-auto sm:ml-auto pt-1 sm:pt-0">
-            <Calendar className="h-4 w-4 text-[#780016] shrink-0" />
+            <Calendar className="h-4 w-4 text-brand-maroon shrink-0" />
             <Input
               type="date"
               value={selectedDate}
@@ -150,9 +150,9 @@ export const MuhuratSlotPicker: React.FC<MuhuratSlotPickerProps> = ({
         {/* 12-Hour Notice Warning Banner */}
         {selectedDate === istDate && isTodayConcluded && (
           <div className="p-3 rounded-lg bg-amber-50 border border-amber-300 text-xs text-amber-950 flex items-start gap-2 shadow-2xs">
-            <AlertCircle className="w-4 h-4 text-[#780016] shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 text-brand-maroon shrink-0 mt-0.5" />
             <div>
-              <strong className="text-[#780016]">12-Hour Advance Notice Required:</strong>
+              <strong className="text-brand-maroon">12-Hour Advance Notice Required:</strong>
               <p className="text-[11px] text-stone-700 mt-0.5">
                 Purohits require at least 12 hours advance booking notice to prepare samagri. Please pick tomorrow ({formatFullDate(tomorrowStr)}) or an upcoming auspicious date.
               </p>
@@ -165,7 +165,7 @@ export const MuhuratSlotPicker: React.FC<MuhuratSlotPickerProps> = ({
           <div className="p-3 rounded-lg bg-amber-50/80 border border-amber-300 text-xs text-amber-950 flex items-start gap-2 shadow-2xs">
             <Clock className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" />
             <div>
-              <strong className="text-[#780016]">Purohit Blocked / Break Window:</strong>
+              <strong className="text-brand-maroon">Purohit Blocked / Break Window:</strong>
               <p className="text-[11px] text-stone-700 mt-0.5">
                 {formatTimeAmPm(blackoutForSelectedDate.startTime || '')} –{' '}
                 {formatTimeAmPm(blackoutForSelectedDate.endTime || '')} ({blackoutForSelectedDate.reason || 'Blocked Break'}). All other open slots shown below are fully bookable.
@@ -181,7 +181,7 @@ export const MuhuratSlotPicker: React.FC<MuhuratSlotPickerProps> = ({
       <div className="space-y-3.5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 pb-2 border-b border-amber-100">
           <div className="flex items-center gap-2">
-            <span className="flex items-center justify-center h-6 w-6 rounded-full bg-[#780016] text-white font-bold text-xs shrink-0">
+            <span className="flex items-center justify-center h-6 w-6 rounded-full bg-brand-maroon text-white font-bold text-xs shrink-0">
               3
             </span>
             <h2 className="text-sm sm:text-base font-bold font-serif text-stone-900">
@@ -200,7 +200,7 @@ export const MuhuratSlotPicker: React.FC<MuhuratSlotPickerProps> = ({
             onClick={() => onSetTimeFilter('ALL')}
             className={`px-3 py-1.5 rounded-md font-bold transition-all border cursor-pointer ${
               timeFilter === 'ALL'
-                ? 'bg-[#780016] text-white border-[#780016]'
+                ? 'bg-brand-maroon text-white border-brand-maroon'
                 : 'bg-white text-stone-700 border-amber-200 hover:bg-amber-50'
             }`}
           >
@@ -212,7 +212,7 @@ export const MuhuratSlotPicker: React.FC<MuhuratSlotPickerProps> = ({
             onClick={() => onSetTimeFilter('MORNING')}
             className={`px-3 py-1.5 rounded-md font-bold transition-all border flex items-center gap-1 cursor-pointer ${
               timeFilter === 'MORNING'
-                ? 'bg-[#780016] text-white border-[#780016]'
+                ? 'bg-brand-maroon text-white border-brand-maroon'
                 : 'bg-white text-stone-700 border-amber-200 hover:bg-amber-50'
             }`}
           >
@@ -225,7 +225,7 @@ export const MuhuratSlotPicker: React.FC<MuhuratSlotPickerProps> = ({
             onClick={() => onSetTimeFilter('AFTERNOON')}
             className={`px-3 py-1.5 rounded-md font-bold transition-all border flex items-center gap-1 cursor-pointer ${
               timeFilter === 'AFTERNOON'
-                ? 'bg-[#780016] text-white border-[#780016]'
+                ? 'bg-brand-maroon text-white border-brand-maroon'
                 : 'bg-white text-stone-700 border-amber-200 hover:bg-amber-50'
             }`}
           >
@@ -238,7 +238,7 @@ export const MuhuratSlotPicker: React.FC<MuhuratSlotPickerProps> = ({
             onClick={() => onSetTimeFilter('EVENING')}
             className={`px-3 py-1.5 rounded-md font-bold transition-all border flex items-center gap-1 cursor-pointer ${
               timeFilter === 'EVENING'
-                ? 'bg-[#780016] text-white border-[#780016]'
+                ? 'bg-brand-maroon text-white border-brand-maroon'
                 : 'bg-white text-stone-700 border-amber-200 hover:bg-amber-50'
             }`}
           >
@@ -294,7 +294,7 @@ export const MuhuratSlotPicker: React.FC<MuhuratSlotPickerProps> = ({
                   onClick={() => onSelectSlot(slot)}
                   className={`p-3 rounded-lg border-2 text-xs text-left transition-all cursor-pointer flex flex-col justify-between ${
                     isSelected
-                      ? 'border-[#780016] bg-amber-100/50 shadow-2xs font-bold'
+                      ? 'border-brand-maroon bg-amber-100/50 shadow-2xs font-bold'
                       : 'border-amber-200 bg-white hover:border-amber-400 hover:bg-amber-50/40'
                   }`}
                 >
@@ -303,7 +303,7 @@ export const MuhuratSlotPicker: React.FC<MuhuratSlotPickerProps> = ({
                       {formatTime(slot.startTime)} - {formatTime(slot.endTime)}
                     </span>
                     {isSelected && (
-                      <span className="h-4 w-4 rounded-full bg-[#780016] text-white flex items-center justify-center">
+                      <span className="h-4 w-4 rounded-full bg-brand-maroon text-white flex items-center justify-center">
                         <Check className="h-2.5 w-2.5 stroke-3" />
                       </span>
                     )}

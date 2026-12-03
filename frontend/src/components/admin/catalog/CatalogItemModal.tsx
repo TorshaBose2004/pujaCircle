@@ -197,7 +197,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
             className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-xl border-2 border-amber-300 bg-white p-4 sm:p-6 shadow-2xl space-y-4 text-xs"
           >
             <div className="flex items-center justify-between border-b border-amber-200 pb-3 pr-1">
-              <h3 className="font-serif text-base sm:text-lg font-bold text-[#780016] pr-2 truncate">
+              <h3 className="font-serif text-base sm:text-lg font-bold text-brand-maroon pr-2 truncate">
                 {editingEntry ? 'Edit Ceremony' : 'Add New Ceremony'}
               </h3>
               <button
@@ -222,7 +222,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Maha Ganapati Homam"
-                    className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#780016]"
+                    className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-brand-maroon"
                   />
                 </div>
 
@@ -236,7 +236,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
                     value={deity}
                     onChange={(e) => setDeity(e.target.value)}
                     placeholder="e.g. Lord Ganesha"
-                    className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#780016]"
+                    className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-brand-maroon"
                   />
                 </div>
               </div>
@@ -248,7 +248,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as PujaCatalogEntry['category'])}
-                  className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#780016]"
+                  className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-brand-maroon"
                 >
                   <option value="life-event">Life Event (Samskara)</option>
                   <option value="dosha-nivaran">Dosha Nivaran (Remedial)</option>
@@ -280,7 +280,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
                   <div className="relative aspect-video sm:aspect-4/3 rounded-lg overflow-hidden border border-amber-300 bg-stone-100 flex items-center justify-center shadow-xs">
                     {isUploading ? (
                       <div className="flex flex-col items-center justify-center p-3 text-center gap-1.5">
-                        <Loader2 className="w-6 h-6 text-[#780016] animate-spin" />
+                        <Loader2 className="w-6 h-6 text-brand-maroon animate-spin" />
                         <span className="text-[11px] font-semibold text-stone-700">
                           Uploading picture...
                         </span>
@@ -314,7 +314,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
                     >
                       {isUploading ? (
                         <>
-                          <Loader2 className="w-6 h-6 text-[#780016] animate-spin mb-1" />
+                          <Loader2 className="w-6 h-6 text-brand-maroon animate-spin mb-1" />
                           <span className="text-xs font-semibold text-stone-700">
                             Uploading picture...
                           </span>
@@ -356,7 +356,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Brief description of the ritual's significance (minimum 10 characters)..."
-                  className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#780016]"
+                  className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-brand-maroon"
                 />
               </div>
 
@@ -370,7 +370,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
                   value={intentTagsText}
                   onChange={(e) => setIntentTagsText(e.target.value)}
                   placeholder="new-home, vastu, flat, apartment, relocation..."
-                  className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#780016]"
+                  className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-brand-maroon"
                 />
               </div>
 
@@ -384,7 +384,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
                   value={samagriText}
                   onChange={(e) => setSamagriText(e.target.value)}
                   placeholder={'Copper Kalash\nMango leaves\nHavan Samagri...'}
-                  className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs font-mono text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#780016]"
+                  className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs font-mono text-stone-900 focus:outline-none focus:ring-1 focus:ring-brand-maroon"
                 />
               </div>
 
@@ -398,7 +398,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
                   value={stepsText}
                   onChange={(e) => setStepsText(e.target.value)}
                   placeholder={'Ganesha Sthapana and Kalash pujan\nNavagraha invocation\nHavan offering...'}
-                  className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs font-mono text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#780016]"
+                  className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs font-mono text-stone-900 focus:outline-none focus:ring-1 focus:ring-brand-maroon"
                 />
               </div>
 
@@ -415,7 +415,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
                     value={durationMinutes}
                     onChange={(e) => setDurationMinutes(e.target.value)}
                     placeholder="e.g. 120 (for 2 hours)"
-                    className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#780016]"
+                    className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-brand-maroon"
                   />
                   <span className="text-[10px] text-stone-500 mt-0.5 block">
                     {durationMinutes && Number(durationMinutes) > 0
@@ -434,7 +434,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
                     value={timingNote}
                     onChange={(e) => setTimingNote(e.target.value)}
                     placeholder="e.g. Shukla Paksha morning hours."
-                    className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#780016]"
+                    className="w-full rounded-md border border-amber-300 bg-white p-2 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-brand-maroon"
                   />
                 </div>
               </div>
@@ -450,7 +450,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
                 <button
                   type="submit"
                   disabled={!isFormValid || isUploading}
-                  className="w-full sm:w-auto justify-center bg-[#780016] hover:bg-[#600012] text-white border border-amber-400 rounded-md px-5 py-2 text-xs font-bold shadow-xs cursor-pointer transition-colors disabled:opacity-50 inline-flex items-center gap-2"
+                  className="w-full sm:w-auto justify-center bg-brand-maroon hover:bg-brand-maroon-hover text-white border border-amber-400 rounded-md px-5 py-2 text-xs font-bold shadow-xs cursor-pointer transition-colors disabled:opacity-50 inline-flex items-center gap-2"
                 >
                   {isUploading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>{isUploading ? 'Uploading...' : editingEntry ? 'Save Changes' : 'Add Ceremony'}</span>

@@ -169,7 +169,7 @@ export const BlockTimeModal: React.FC<BlockTimeModalProps> = ({
             </Button>
             <Button
               type="submit"
-              className="w-full sm:w-auto h-9 sm:h-10 px-5 text-xs font-bold bg-[#780016] hover:bg-red-800 text-white shadow-xs cursor-pointer"
+              className="w-full sm:w-auto h-9 sm:h-10 px-5 text-xs font-bold bg-brand-maroon hover:bg-red-800 text-white shadow-xs cursor-pointer"
             >
               {mode === 'CUSTOM_HOURS' ? 'Save Specific Hours' : 'Block Break Window'}
             </Button>

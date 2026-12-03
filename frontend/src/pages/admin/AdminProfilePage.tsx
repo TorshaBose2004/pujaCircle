@@ -203,7 +203,7 @@ export const AdminProfilePage: React.FC = () => {
                       className="object-cover"
                     />
                   ) : null}
-                  <AvatarFallback className="bg-[#780016] text-white font-serif font-bold text-2xl">
+                  <AvatarFallback className="bg-brand-maroon text-white font-serif font-bold text-2xl">
                     {initials}
                   </AvatarFallback>
                 </Avatar>
@@ -214,7 +214,7 @@ export const AdminProfilePage: React.FC = () => {
               </button>
               {isUploadingAvatar && (
                 <div className="absolute inset-0 bg-white/70 rounded-full flex items-center justify-center">
-                  <Loader2 className="w-6 h-6 text-[#780016] animate-spin" />
+                  <Loader2 className="w-6 h-6 text-brand-maroon animate-spin" />
                 </div>
               )}
             </div>
@@ -318,7 +318,7 @@ export const AdminProfilePage: React.FC = () => {
               type="submit"
               size="sm"
               disabled={isSavingName}
-              className="text-xs gap-1.5 bg-[#780016] hover:bg-red-800 text-white font-bold border border-amber-400 w-full sm:w-auto h-10 px-5 rounded-md shadow-xs cursor-pointer puja-btn-tap"
+              className="text-xs gap-1.5 bg-brand-maroon hover:bg-red-800 text-white font-bold border border-amber-400 w-full sm:w-auto h-10 px-5 rounded-md shadow-xs cursor-pointer puja-btn-tap"
             >
               <Save className="w-3.5 h-3.5" />
               {isSavingName ? "Saving..." : "Save Name Changes"}

@@ -40,7 +40,7 @@ export const AuthRoleTabs: React.FC<AuthRoleTabsProps> = ({
         className={cn(
           'flex-1 sm:flex-initial px-3 sm:px-5 py-1.5 sm:py-2 rounded-sm text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer select-none whitespace-nowrap min-w-0',
           activeRole === 'USER'
-            ? 'bg-white text-[#780016] shadow-xs'
+            ? 'bg-white text-brand-maroon shadow-xs'
             : 'text-stone-700 hover:text-stone-950'
         )}
         aria-pressed={activeRole === 'USER'}
@@ -56,7 +56,7 @@ export const AuthRoleTabs: React.FC<AuthRoleTabsProps> = ({
         className={cn(
           'flex-1 sm:flex-initial px-3 sm:px-5 py-1.5 sm:py-2 rounded-sm text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer select-none whitespace-nowrap min-w-0',
           activeRole === 'PRIEST'
-            ? 'bg-white text-[#780016] shadow-xs'
+            ? 'bg-white text-brand-maroon shadow-xs'
             : 'text-stone-700 hover:text-stone-950'
         )}
         aria-pressed={activeRole === 'PRIEST'}

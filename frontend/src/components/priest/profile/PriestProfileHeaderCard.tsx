@@ -52,7 +52,7 @@ export const PriestProfileHeaderCard: React.FC<PriestProfileHeaderCardProps> = (
                     className="object-cover"
                   />
                 ) : null}
-                <AvatarFallback className="bg-[#780016] text-white font-serif text-2xl font-bold">
+                <AvatarFallback className="bg-brand-maroon text-white font-serif text-2xl font-bold">
                   {getInitials(fullName)}
                 </AvatarFallback>
               </Avatar>

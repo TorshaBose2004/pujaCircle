@@ -219,7 +219,7 @@ export const PriestServicesPage: React.FC = () => {
 
         <Button
           onClick={isFormOpen && !editingService ? handleCloseForm : handleOpenCreate}
-          className="gap-2 text-xs h-10 sm:h-11 px-4 sm:px-5 bg-[#780016] hover:bg-red-800 text-white font-bold border border-amber-400 rounded-md shadow-xs cursor-pointer shrink-0 w-full sm:w-auto puja-btn-tap"
+          className="gap-2 text-xs h-10 sm:h-11 px-4 sm:px-5 bg-brand-maroon hover:bg-red-800 text-white font-bold border border-amber-400 rounded-md shadow-xs cursor-pointer shrink-0 w-full sm:w-auto puja-btn-tap"
         >
           {isFormOpen && !editingService ? (
             <>
@@ -242,7 +242,7 @@ export const PriestServicesPage: React.FC = () => {
           {/* Card Header */}
           <div className="flex items-start justify-between gap-3 pb-3 border-b border-amber-300">
             <div className="flex items-start gap-2.5 min-w-0 flex-1">
-              <div className="h-8 w-8 rounded-md bg-[#780016] text-amber-200 flex items-center justify-center font-serif font-black text-sm shrink-0 mt-0.5">
+              <div className="h-8 w-8 rounded-md bg-brand-maroon text-amber-200 flex items-center justify-center font-serif font-black text-sm shrink-0 mt-0.5">
                 ॐ
               </div>
               <div className="min-w-0 flex-1">
@@ -380,7 +380,7 @@ export const PriestServicesPage: React.FC = () => {
                   type="button"
                   onClick={handleSave}
                   disabled={isSaving || (editingService ? dakshinaPrice <= 0 : (!selectedCatalogItem || dakshinaPrice <= 0))}
-                  className="h-10 sm:h-11 px-6 text-xs font-bold bg-[#780016] hover:bg-red-800 text-white rounded-md shadow-xs border border-amber-400 cursor-pointer disabled:opacity-50 gap-2 w-full sm:w-auto"
+                  className="h-10 sm:h-11 px-6 text-xs font-bold bg-brand-maroon hover:bg-red-800 text-white rounded-md shadow-xs border border-amber-400 cursor-pointer disabled:opacity-50 gap-2 w-full sm:w-auto"
                 >
                   {isSaving ? (
                     <>
@@ -416,7 +416,7 @@ export const PriestServicesPage: React.FC = () => {
               <Button
                 onClick={handleOpenCreate}
                 size="sm"
-                className="text-xs gap-1.5 h-10 px-5 bg-[#780016] hover:bg-red-800 text-white font-bold rounded-md border border-amber-400 shadow-xs cursor-pointer puja-btn-tap w-full sm:w-auto"
+                className="text-xs gap-1.5 h-10 px-5 bg-brand-maroon hover:bg-red-800 text-white font-bold rounded-md border border-amber-400 shadow-xs cursor-pointer puja-btn-tap w-full sm:w-auto"
               >
                 <Plus className="h-4 w-4" /> Add Your First Offering
               </Button>
@@ -429,7 +429,7 @@ export const PriestServicesPage: React.FC = () => {
                   <div
                     key={service.id}
                     className={`p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
-                      isCurrentlyEditing ? 'bg-amber-100/40 border-l-4 border-l-[#780016]' : 'hover:bg-amber-50/20'
+                      isCurrentlyEditing ? 'bg-amber-100/40 border-l-4 border-l-brand-maroon' : 'hover:bg-amber-50/20'
                     }`}
                   >
                     <div className="space-y-1.5 min-w-0 flex-1">
@@ -446,7 +446,7 @@ export const PriestServicesPage: React.FC = () => {
                           {service.isActive ? 'Active' : 'Inactive'}
                         </Badge>
                         {isCurrentlyEditing && (
-                          <Badge className="bg-[#780016] text-amber-200 text-[10px] font-bold">
+                          <Badge className="bg-brand-maroon text-amber-200 text-[10px] font-bold">
                             Editing Rate
                           </Badge>
                         )}
@@ -466,7 +466,7 @@ export const PriestServicesPage: React.FC = () => {
                         size="sm"
                         onClick={() => handleOpenEdit(service)}
                         className={`h-10 px-4 text-xs gap-1.5 w-full sm:w-auto rounded-md font-bold cursor-pointer ${
-                          isCurrentlyEditing ? 'border-[#780016] bg-amber-50 text-[#780016]' : 'border-stone-300 hover:border-amber-400'
+                          isCurrentlyEditing ? 'border-brand-maroon bg-amber-50 text-brand-maroon' : 'border-stone-300 hover:border-amber-400'
                         }`}
                       >
                         <Edit2 className="h-3.5 w-3.5 text-stone-600" /> Edit Rate
@@ -543,7 +543,7 @@ export const PriestServicesPage: React.FC = () => {
               variant="destructive"
               onClick={handleConfirmDelete}
               disabled={isDeleting}
-              className="text-xs gap-1.5 bg-[#780016] hover:bg-[#600012] text-white font-bold cursor-pointer"
+              className="text-xs gap-1.5 bg-brand-maroon hover:bg-brand-maroon-hover text-white font-bold cursor-pointer"
             >
               {isDeleting ? (
                 <>

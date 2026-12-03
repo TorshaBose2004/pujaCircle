@@ -40,7 +40,7 @@ export const AdminDashboardPage: React.FC = () => {
   return (
     <div className="space-y-8 pb-12 w-full max-w-7xl text-stone-900">
       
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 sm:p-7 rounded-xl border border-[hsl(var(--border))] bg-white shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 sm:p-7 rounded-xl border border-border bg-white shadow-xs">
         <div className="flex items-start gap-4">
           <div className="h-12 w-12 rounded-md bg-amber-400 text-stone-950 flex items-center justify-center font-serif font-black text-2xl shadow-xs shrink-0 select-none">
             ॐ
@@ -60,7 +60,7 @@ export const AdminDashboardPage: React.FC = () => {
 
         <Link
           to="/admin/priests"
-          className="inline-flex items-center justify-center gap-2 rounded-md bg-[#991B1B] hover:bg-[#780016] text-white text-xs font-bold px-5 h-11 transition-colors shadow-xs shrink-0"
+          className="inline-flex items-center justify-center gap-2 rounded-md bg-brand-crimson hover:bg-brand-maroon text-white text-xs font-bold px-5 h-11 transition-colors shadow-xs shrink-0"
         >
           <Clock className="w-4 h-4" />
           <span>Review Onboarding ({stats?.pendingPriests ?? 0} Pending)</span>
@@ -111,42 +111,42 @@ export const AdminDashboardPage: React.FC = () => {
       </div>
 
       
-      <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-alt))] p-6 space-y-4">
+      <div className="rounded-lg border border-border bg-surface-alt p-6 space-y-4">
         <h2 className="font-serif text-base font-bold text-stone-900">
           Platform Governance Modules
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
           <Link
             to="/admin/priests"
-            className="p-4 rounded-md bg-white border border-[hsl(var(--border))] hover:border-[#C59A3F] transition-all flex items-center justify-between"
+            className="p-4 rounded-md bg-white border border-border hover:border-brand-gold transition-all flex items-center justify-between"
           >
             <div>
               <p className="font-bold text-stone-900">Priest Governance</p>
               <p className="text-stone-500 mt-0.5">Audit applications & manage status</p>
             </div>
-            <ArrowRight className="w-4 h-4 text-[#991B1B]" />
+            <ArrowRight className="w-4 h-4 text-brand-crimson" />
           </Link>
 
           <Link
             to="/admin/users"
-            className="p-4 rounded-md bg-white border border-[hsl(var(--border))] hover:border-[#C59A3F] transition-all flex items-center justify-between"
+            className="p-4 rounded-md bg-white border border-border hover:border-brand-gold transition-all flex items-center justify-between"
           >
             <div>
               <p className="font-bold text-stone-900">User Moderation</p>
               <p className="text-stone-500 mt-0.5">Devotee directory & account safety</p>
             </div>
-            <ArrowRight className="w-4 h-4 text-[#991B1B]" />
+            <ArrowRight className="w-4 h-4 text-brand-crimson" />
           </Link>
 
           <Link
             to="/admin/catalog"
-            className="p-4 rounded-md bg-white border border-[hsl(var(--border))] hover:border-[#C59A3F] transition-all flex items-center justify-between"
+            className="p-4 rounded-md bg-white border border-border hover:border-brand-gold transition-all flex items-center justify-between"
           >
             <div>
               <p className="font-bold text-stone-900">Manage Puja Catalog</p>
               <p className="text-stone-500 mt-0.5">Manage ceremonies & samagri</p>
             </div>
-            <ArrowRight className="w-4 h-4 text-[#991B1B]" />
+            <ArrowRight className="w-4 h-4 text-brand-crimson" />
           </Link>
 
 

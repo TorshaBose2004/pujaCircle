@@ -72,7 +72,7 @@ export const AuthShowcasePanel: React.FC<AuthShowcasePanelProps> = ({
   }[role];
 
   return (
-    <div className="hidden lg:flex flex-col justify-between w-5/12 bg-[#780016] text-white p-8 sm:p-10 border-r-2 border-amber-400/40 relative">
+    <div className="hidden lg:flex flex-col justify-between w-5/12 bg-brand-maroon text-white p-8 sm:p-10 border-r-2 border-amber-400/40 relative">
       <div className="space-y-6">
         {/* Brand Header */}
         <div className="flex items-center gap-2.5">

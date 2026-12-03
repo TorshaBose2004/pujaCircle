@@ -313,7 +313,7 @@ export const HeroVisualCarousel: React.FC<HeroVisualCarouselProps> = ({
         }}
       >
         {/* Background Soft Golden Aura */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-300 max-w-full h-100 rounded-full bg-linear-to-r from-amber-400/8 via-[#991B1B]/10 to-amber-400/8 blur-3xl pointer-events-none -z-10" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-300 max-w-full h-100 rounded-full bg-linear-to-r from-amber-400/8 via-brand-crimson/10 to-amber-400/8 blur-3xl pointer-events-none -z-10" />
 
         {/* Continuous Virtual Track */}
         <div
@@ -374,7 +374,7 @@ export const HeroVisualCarousel: React.FC<HeroVisualCarouselProps> = ({
                   transformOrigin: "center center",
                 }}
                 className={`relative rounded-2xl overflow-hidden shadow-[0_12px_32px_-6px_rgba(0,0,0,0.55)] border-2 ${
-                  isCenter ? "border-[#C59A3F] shadow-amber-500/10" : "border-[#C59A3F]/40"
+                  isCenter ? "border-brand-gold shadow-amber-500/10" : "border-brand-gold/40"
                 } bg-stone-950 hover:border-amber-400 group cursor-pointer transition-shadow`}
               >
                 {/* Visual Ceremony Photography */}
@@ -429,8 +429,8 @@ export const HeroVisualCarousel: React.FC<HeroVisualCarouselProps> = ({
               <span
                 className={`block transition-all duration-300 rounded-full ${
                   isActive
-                    ? "w-8 h-2.5 bg-[#B45309] shadow-sm shadow-amber-900/30 scale-100"
-                    : "w-2.5 h-2.5 bg-stone-400/60 group-hover:bg-[#B45309]/70 group-hover:scale-125"
+                    ? "w-8 h-2.5 bg-brand-gold-deep shadow-sm shadow-amber-900/30 scale-100"
+                    : "w-2.5 h-2.5 bg-stone-400/60 group-hover:bg-brand-gold-deep/70 group-hover:scale-125"
                 }`}
               />
             </button>

@@ -258,7 +258,7 @@ export const AddressesPage: React.FC = () => {
             onClick={handleOpenAdd}
             disabled={addresses.length >= 2}
             size="sm"
-            className="gap-2 text-xs w-full sm:w-auto h-11 px-5 font-bold bg-[#780016] hover:bg-red-800 text-white border border-amber-400 rounded-md shadow-xs cursor-pointer shrink-0 puja-btn-tap"
+            className="gap-2 text-xs w-full sm:w-auto h-11 px-5 font-bold bg-brand-maroon hover:bg-red-800 text-white border border-amber-400 rounded-md shadow-xs cursor-pointer shrink-0 puja-btn-tap"
           >
             <Plus className="h-4 w-4" /> Add Address
           </Button>
@@ -285,7 +285,7 @@ export const AddressesPage: React.FC = () => {
               <Button
                 onClick={handleOpenAdd}
                 size="sm"
-                className="text-xs gap-1.5 w-full sm:w-auto h-11 px-6 bg-[#780016] hover:bg-red-800 text-white font-bold border border-amber-400 rounded-md shadow-xs cursor-pointer puja-btn-tap"
+                className="text-xs gap-1.5 w-full sm:w-auto h-11 px-6 bg-brand-maroon hover:bg-red-800 text-white font-bold border border-amber-400 rounded-md shadow-xs cursor-pointer puja-btn-tap"
               >
                 <Plus className="h-4 w-4" /> Add Your Primary Address
               </Button>
@@ -539,7 +539,7 @@ export const AddressesPage: React.FC = () => {
                   type="submit"
                   size="sm"
                   disabled={isSaving || !pinCode.trim() || !houseNo.trim()}
-                  className="text-xs w-full sm:w-auto h-10 px-5 rounded-md font-bold bg-[#780016] hover:bg-[#600012] text-white border border-amber-400 shadow-xs cursor-pointer disabled:opacity-50"
+                  className="text-xs w-full sm:w-auto h-10 px-5 rounded-md font-bold bg-brand-maroon hover:bg-brand-maroon-hover text-white border border-amber-400 shadow-xs cursor-pointer disabled:opacity-50"
                 >
                   {isSaving
                     ? "Saving..."

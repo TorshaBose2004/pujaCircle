@@ -94,7 +94,7 @@ export const EditWorkingHoursModal: React.FC<EditWorkingHoursModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-4 animate-in fade-in duration-150">
       <div className="bg-white rounded-xl border-2 border-amber-300 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-2xl space-y-0">
         {/* Header */}
-        <div className="bg-[#780016] text-white p-4 sm:p-5 flex items-center justify-between border-b-2 border-amber-400 shrink-0">
+        <div className="bg-brand-maroon text-white p-4 sm:p-5 flex items-center justify-between border-b-2 border-amber-400 shrink-0">
           <div className="flex items-center gap-2.5 sm:gap-3 pr-2 min-w-0">
             <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-md bg-amber-400 text-stone-950 flex items-center justify-center font-serif font-black text-sm sm:text-base shrink-0 shadow-xs">
               ॐ
@@ -230,7 +230,7 @@ export const EditWorkingHoursModal: React.FC<EditWorkingHoursModalProps> = ({
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="h-10 px-6 bg-[#780016] hover:bg-red-800 text-white font-bold text-xs gap-1.5 shadow-xs border border-amber-400 cursor-pointer w-full sm:w-auto"
+              className="h-10 px-6 bg-brand-maroon hover:bg-red-800 text-white font-bold text-xs gap-1.5 shadow-xs border border-amber-400 cursor-pointer w-full sm:w-auto"
             >
               {isSubmitting ? (
                 <span>Saving Schedule...</span>

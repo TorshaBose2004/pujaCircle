@@ -311,7 +311,7 @@ export const BookingsPage: React.FC = () => {
 
                   {b.status === 'CANCELLED' && b.cancellationReason && (
                     <div className="p-2 rounded-md bg-amber-50/70 border border-amber-200 text-xs flex items-center gap-1.5 text-stone-800">
-                      <Ban className="w-3.5 h-3.5 text-[#780016] shrink-0" />
+                      <Ban className="w-3.5 h-3.5 text-brand-maroon shrink-0" />
                       <span>
                         {b.cancelledBy === 'USER' ? 'Cancelled by You:' : 'Cancellation:'}{' '}
                         <strong className="text-stone-900 font-medium">"{b.cancellationReason}"</strong>
@@ -333,7 +333,7 @@ export const BookingsPage: React.FC = () => {
                           const name = b.priest?.displayName || b.priest?.fullName || 'Assigned Purohit';
                           return (
                             <>
-                              <div className="relative w-5 h-5 rounded-full overflow-hidden bg-[#780016] text-amber-300 font-serif font-bold text-[10px] flex items-center justify-center border border-amber-400 shrink-0">
+                              <div className="relative w-5 h-5 rounded-full overflow-hidden bg-brand-maroon text-amber-300 font-serif font-bold text-[10px] flex items-center justify-center border border-amber-400 shrink-0">
                                 {priestImg ? (
                                   <img
                                     src={priestImg}

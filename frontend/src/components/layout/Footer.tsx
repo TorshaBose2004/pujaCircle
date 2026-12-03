@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
     user?.role === 'PRIEST' ? 'priest' : user?.role === 'USER' ? 'devotee' : undefined;
 
   return (
-    <footer className="relative z-20 border-t-2 border-amber-300/90 bg-[#FAF7F2] text-stone-900 mt-auto shadow-sm">
+    <footer className="relative z-20 border-t-2 border-amber-300/90 bg-brand-ivory text-stone-900 mt-auto shadow-sm">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 border-b border-amber-200/80 pb-8">
           {/* Brand Logo & One-line Tagline */}
@@ -30,7 +30,7 @@ export const Footer: React.FC = () => {
             <Link to="/" className="flex items-center gap-2.5 select-none shrink-0 group">
               <PujaCircleLogo size={32} className="shadow-xs transition-transform group-hover:scale-105" />
               <span className="font-serif font-black text-xl text-stone-950 tracking-tight">
-                Puja<span className="text-[#991B1B] font-sans font-bold">Circle</span>
+                Puja<span className="text-brand-crimson font-sans font-bold">Circle</span>
               </span>
             </Link>
             <p className="text-xs text-stone-600 leading-relaxed font-medium">
@@ -40,14 +40,14 @@ export const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div className="flex flex-wrap items-center gap-6 text-xs font-semibold text-stone-700">
-            <Link to="/about" className="hover:text-[#991B1B] transition-colors">
+            <Link to="/about" className="hover:text-brand-crimson transition-colors">
               About
             </Link>
-            <Link to="/contact" className="hover:text-[#991B1B] transition-colors">
+            <Link to="/contact" className="hover:text-brand-crimson transition-colors">
               Contact
             </Link>
             {user?.role === 'USER' && (
-              <Link to="/priests" className="hover:text-[#991B1B] transition-colors">
+              <Link to="/priests" className="hover:text-brand-crimson transition-colors">
                 Browse Priests
               </Link>
             )}
@@ -74,31 +74,31 @@ export const Footer: React.FC = () => {
             <button
               type="button"
               onClick={() => setOpenModal('terms')}
-              className="text-stone-700 hover:text-[#991B1B] transition-colors cursor-pointer underline-offset-4 hover:underline"
+              className="text-stone-700 hover:text-brand-crimson transition-colors cursor-pointer underline-offset-4 hover:underline"
             >
               Terms of Service
             </button>
             <button
               type="button"
               onClick={() => setOpenModal('privacy')}
-              className="text-stone-700 hover:text-[#991B1B] transition-colors cursor-pointer underline-offset-4 hover:underline"
+              className="text-stone-700 hover:text-brand-crimson transition-colors cursor-pointer underline-offset-4 hover:underline"
             >
               Privacy Policy
             </button>
             <button
               type="button"
               onClick={() => setOpenModal('cookies')}
-              className="text-stone-700 hover:text-[#991B1B] transition-colors cursor-pointer underline-offset-4 hover:underline"
+              className="text-stone-700 hover:text-brand-crimson transition-colors cursor-pointer underline-offset-4 hover:underline"
             >
               Cookie Policy
             </button>
             <span className="text-amber-300 select-none">•</span>
             <Link
               to="/admin/login"
-              className="text-stone-500 hover:text-[#991B1B] transition-colors cursor-pointer flex items-center gap-1 font-semibold"
+              className="text-stone-500 hover:text-brand-crimson transition-colors cursor-pointer flex items-center gap-1 font-semibold"
               title="Staff Operations Console"
             >
-              <ShieldCheck className="h-3.5 w-3.5 text-stone-400 group-hover:text-[#991B1B]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-stone-400 group-hover:text-brand-crimson" />
               <span>Staff Portal</span>
             </Link>
           </div>

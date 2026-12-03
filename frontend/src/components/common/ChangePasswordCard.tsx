@@ -204,7 +204,7 @@ export const ChangePasswordCard: React.FC<ChangePasswordCardProps> = ({
           <Button
             type="submit"
             disabled={isUpdating || !currentPassword || !newPassword || !confirmPassword}
-            className="w-full sm:w-auto bg-[#780016] hover:bg-[#5a0010] text-white font-medium text-xs sm:text-sm px-6 py-2.5 h-auto shadow-sm"
+            className="w-full sm:w-auto bg-brand-maroon hover:bg-brand-maroon-hover text-white font-medium text-xs sm:text-sm px-6 py-2.5 h-auto shadow-sm"
           >
             {isUpdating ? (
               <>

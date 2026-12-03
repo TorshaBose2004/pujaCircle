@@ -82,7 +82,7 @@ export const BookingTimelineCard: React.FC<BookingTimelineCardProps> = ({
     <div className="w-full bg-linear-to-b from-amber-50/40 via-white to-amber-50/20 border border-amber-300 rounded-xl p-4 sm:p-5 shadow-xs">
       <div className="flex items-center justify-between mb-3.5">
         <h3 className="text-xs font-bold text-stone-800 uppercase tracking-wider flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#780016] animate-pulse" />
+          <span className="h-2 w-2 rounded-full bg-brand-maroon animate-pulse" />
           <span>Ceremony Appointment Progress</span>
         </h3>
         <span className="text-[11px] font-semibold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded border border-amber-200">
@@ -99,13 +99,13 @@ export const BookingTimelineCard: React.FC<BookingTimelineCardProps> = ({
           let titleColor = 'text-stone-700';
 
           if (step.isCompleted) {
-            badgeBg = 'bg-[#780016] text-white border-amber-400 shadow-xs';
+            badgeBg = 'bg-brand-maroon text-white border-amber-400 shadow-xs';
             cardBg = 'border border-amber-300 bg-linear-to-br from-amber-50/60 to-white shadow-2xs';
             titleColor = 'text-stone-900 font-bold';
           } else if (step.isCurrent) {
             badgeBg = 'bg-amber-400 text-stone-950 border-amber-500 shadow-xs ring-2 ring-amber-300/60';
             cardBg = 'border-2 border-amber-400 bg-amber-50/70 shadow-xs ring-2 ring-amber-400/20';
-            titleColor = 'text-[#780016] font-extrabold';
+            titleColor = 'text-brand-maroon font-extrabold';
           } else if (step.isFailed) {
             badgeBg = 'bg-red-700 text-white border-red-800';
             cardBg = 'border border-red-300 bg-red-50/50';

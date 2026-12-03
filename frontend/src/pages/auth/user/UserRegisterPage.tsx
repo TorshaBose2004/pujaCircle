@@ -360,7 +360,7 @@ export const UserRegisterPage: React.FC = () => {
                   <div
                     className={`h-6 w-6 rounded-full flex items-center justify-center text-[11px] font-bold ${
                       step >= 1
-                        ? "bg-[#780016] text-white"
+                        ? "bg-brand-maroon text-white"
                         : "bg-stone-100 text-stone-500 border border-stone-300"
                     }`}
                   >
@@ -372,14 +372,14 @@ export const UserRegisterPage: React.FC = () => {
                 </div>
 
                 <div
-                  className={`h-1 flex-1 rounded-full ${step >= 2 ? "bg-[#780016]" : "bg-stone-200"}`}
+                  className={`h-1 flex-1 rounded-full ${step >= 2 ? "bg-brand-maroon" : "bg-stone-200"}`}
                 />
 
                 <div className="flex items-center gap-1.5">
                   <div
                     className={`h-6 w-6 rounded-full flex items-center justify-center text-[11px] font-bold ${
                       step >= 2
-                        ? "bg-[#780016] text-white"
+                        ? "bg-brand-maroon text-white"
                         : "bg-stone-100 text-stone-500 border border-stone-300"
                     }`}
                   >
@@ -391,14 +391,14 @@ export const UserRegisterPage: React.FC = () => {
                 </div>
 
                 <div
-                  className={`h-1 flex-1 rounded-full ${step >= 3 ? "bg-[#780016]" : "bg-stone-200"}`}
+                  className={`h-1 flex-1 rounded-full ${step >= 3 ? "bg-brand-maroon" : "bg-stone-200"}`}
                 />
 
                 <div className="flex items-center gap-1.5">
                   <div
                     className={`h-6 w-6 rounded-full flex items-center justify-center text-[11px] font-bold ${
                       step >= 3
-                        ? "bg-[#780016] text-white"
+                        ? "bg-brand-maroon text-white"
                         : "bg-stone-100 text-stone-500 border border-stone-300"
                     }`}
                   >
@@ -454,7 +454,7 @@ export const UserRegisterPage: React.FC = () => {
                         10-digit Indian mobile
                       </span>
                     </div>
-                    <div className="flex rounded-md border border-amber-300 focus-within:ring-2 focus-within:ring-[#780016] focus-within:border-amber-400 overflow-hidden bg-white shadow-2xs">
+                    <div className="flex rounded-md border border-amber-300 focus-within:ring-2 focus-within:ring-brand-maroon focus-within:border-amber-400 overflow-hidden bg-white shadow-2xs">
                       <div className="flex items-center gap-1.5 px-3 bg-amber-50/80 border-r border-amber-200 text-xs font-bold text-stone-900 select-none shrink-0">
                         <span className="text-sm">🇮🇳</span>
                         <span>+91</span>
@@ -533,7 +533,7 @@ export const UserRegisterPage: React.FC = () => {
                   <Button
                     type="submit"
                     disabled={!isStep1Valid}
-                    className="w-full text-xs font-bold bg-[#780016] hover:bg-[#600012] text-white h-11 rounded-md shadow-md cursor-pointer gap-2 disabled:opacity-50"
+                    className="w-full text-xs font-bold bg-brand-maroon hover:bg-brand-maroon-hover text-white h-11 rounded-md shadow-md cursor-pointer gap-2 disabled:opacity-50"
                   >
                     <span>Continue to Verification</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -590,7 +590,7 @@ export const UserRegisterPage: React.FC = () => {
                     type="submit"
                     size="sm"
                     disabled={!isStep2Valid}
-                    className="text-xs font-bold bg-[#780016] hover:bg-[#600012] text-white h-10 px-5 rounded-md shadow-md cursor-pointer gap-1 disabled:opacity-50"
+                    className="text-xs font-bold bg-brand-maroon hover:bg-brand-maroon-hover text-white h-10 px-5 rounded-md shadow-md cursor-pointer gap-1 disabled:opacity-50"
                   >
                     <span>Verify & Continue</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -749,7 +749,7 @@ export const UserRegisterPage: React.FC = () => {
                   <Button
                     type="submit"
                     size="sm"
-                    className="text-xs font-bold bg-[#780016] hover:bg-[#600012] text-white h-10 px-5 rounded-md shadow-md cursor-pointer gap-1 disabled:opacity-50"
+                    className="text-xs font-bold bg-brand-maroon hover:bg-brand-maroon-hover text-white h-10 px-5 rounded-md shadow-md cursor-pointer gap-1 disabled:opacity-50"
                     disabled={isSubmitting || !isStep3Valid}
                   >
                     {isSubmitting
@@ -767,7 +767,7 @@ export const UserRegisterPage: React.FC = () => {
             Already have an account?{" "}
             <Link
               to="/user/login"
-              className="text-[#780016] font-bold hover:underline"
+              className="text-brand-maroon font-bold hover:underline"
             >
               Sign In to Devotee Account →
             </Link>

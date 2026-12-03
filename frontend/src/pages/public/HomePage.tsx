@@ -47,10 +47,10 @@ export const HomePage: React.FC = () => {
           {/* Sacred Mantra Tag with Shimmer Border */}
           <motion.div
             variants={itemVariants}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-[#C59A3F]/50 text-[#991B1B] text-xs font-bold shadow-xs hover:border-[#C59A3F] hover:shadow-md transition-all cursor-default select-none"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-brand-gold/50 text-brand-crimson text-xs font-bold shadow-xs hover:border-brand-gold hover:shadow-md transition-all cursor-default select-none"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#B45309] animate-pulse" />
-            <span className="font-serif tracking-wide text-[#780016]">
+            <Sparkles className="h-3.5 w-3.5 text-brand-gold-deep animate-pulse" />
+            <span className="font-serif tracking-wide text-brand-maroon">
               ॥ शुभं करोति कल्याणम् ॥
             </span>
             <span className="text-stone-300">|</span>
@@ -65,10 +65,10 @@ export const HomePage: React.FC = () => {
           {/* Main Display Headline */}
           <motion.h1
             variants={itemVariants}
-            className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#991B1B] font-serif leading-[1.15] max-w-4xl"
+            className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-brand-crimson font-serif leading-[1.15] max-w-4xl"
           >
             Authentic Vedic Pujas, <br />
-            <span className="text-[#1A0507]">
+            <span className="text-foreground">
               Conducted with Sanctity at Your Home
             </span>
           </motion.h1>
@@ -79,7 +79,7 @@ export const HomePage: React.FC = () => {
             className="text-stone-800 font-medium text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed"
           >
             Browse sacred Vedic ceremonies, prepare complete samagri offerings with authentic vidhi guidance, and book verified{" "}
-            <span className="font-semibold text-[#780016]">
+            <span className="font-semibold text-brand-maroon">
               Gurukul Purohits
             </span>{" "}
             across West Bengal with direct in-person cash dakshina.
@@ -93,7 +93,7 @@ export const HomePage: React.FC = () => {
             <Link to="/priests" className="w-full sm:w-auto flex-1">
               <Button
                 size="lg"
-                className="w-full h-13 text-base font-bold gap-2.5 bg-linear-to-r from-[#991B1B] via-[#851313] to-[#6E0E0E] hover:from-[#780016] hover:to-[#550808] text-amber-100 px-8 py-3.5 rounded-md border-2 border-amber-400/50 shadow-[0_10px_25px_-5px_rgba(153,27,27,0.45)] hover:shadow-[0_14px_30px_-4px_rgba(153,27,27,0.6)] active:scale-[0.98] transition-all duration-300 cursor-pointer group"
+                className="w-full h-13 text-base font-bold gap-2.5 bg-linear-to-r from-brand-crimson via-brand-maroon to-brand-maroon-deep hover:from-brand-maroon hover:to-brand-maroon-deep text-amber-100 px-8 py-3.5 rounded-md border-2 border-amber-400/50 shadow-[0_10px_25px_-5px_hsl(var(--brand-crimson)/0.45)] hover:shadow-[0_14px_30px_-4px_hsl(var(--brand-crimson)/0.6)] active:scale-[0.98] transition-all duration-300 cursor-pointer group"
               >
                 <Users className="h-4 w-4 text-amber-300 transition-transform duration-300 group-hover:scale-110" />
                 <span className="tracking-wide">Browse Priests</span>
@@ -105,9 +105,9 @@ export const HomePage: React.FC = () => {
               <Button
                 size="lg"
                 variant="outline"
-                className="w-full h-13 px-7 text-sm sm:text-base font-bold border-2 border-[#C59A3F]/50 text-stone-800 bg-white/90 hover:bg-amber-50/90 hover:border-[#C59A3F] hover:text-[#780016] rounded-md shadow-sm hover:shadow-md active:scale-[0.98] transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 group"
+                className="w-full h-13 px-7 text-sm sm:text-base font-bold border-2 border-brand-gold/50 text-stone-800 bg-white/90 hover:bg-amber-50/90 hover:border-brand-gold hover:text-brand-maroon rounded-md shadow-sm hover:shadow-md active:scale-[0.98] transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 group"
               >
-                <BookOpen className="h-4 w-4 text-[#991B1B] transition-transform duration-300 group-hover:scale-110" />
+                <BookOpen className="h-4 w-4 text-brand-crimson transition-transform duration-300 group-hover:scale-110" />
                 <span>Explore Ceremonies</span>
               </Button>
             </a>
@@ -131,7 +131,7 @@ export const HomePage: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full bg-[#780016] border border-[#C59A3F]/60 ring-2 ring-[#C59A3F]/20 text-white rounded-2xl p-8 sm:p-12 md:p-14 shadow-2xl relative overflow-hidden"
+          className="w-full bg-brand-maroon border border-brand-gold/60 ring-2 ring-brand-gold/20 text-white rounded-2xl p-8 sm:p-12 md:p-14 shadow-2xl relative overflow-hidden"
         >
           {/* Background Decorative Accent Ring */}
           <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full border border-amber-400/10 pointer-events-none" />
@@ -158,7 +158,7 @@ export const HomePage: React.FC = () => {
               transition={{ duration: 0.2 }}
               className="flex flex-col items-center text-center p-6 rounded-xl bg-black/20 hover:bg-black/30 border border-amber-400/20 hover:border-amber-400/40 backdrop-blur-xs transition-all shadow-md group cursor-default"
             >
-              <div className="w-14 h-14 rounded-full bg-linear-to-br from-amber-100 to-amber-200 border-2 border-[#C59A3F] text-[#780016] font-serif font-black text-2xl flex items-center justify-center shadow-lg shrink-0 group-hover:scale-105 transition-transform duration-300">
+              <div className="w-14 h-14 rounded-full bg-linear-to-br from-amber-100 to-amber-200 border-2 border-brand-gold text-brand-maroon font-serif font-black text-2xl flex items-center justify-center shadow-lg shrink-0 group-hover:scale-105 transition-transform duration-300">
                 1
               </div>
               <span className="text-[10px] uppercase font-bold tracking-widest text-amber-300 mt-4">
@@ -178,7 +178,7 @@ export const HomePage: React.FC = () => {
               transition={{ duration: 0.2 }}
               className="flex flex-col items-center text-center p-6 rounded-xl bg-black/20 hover:bg-black/30 border border-amber-400/20 hover:border-amber-400/40 backdrop-blur-xs transition-all shadow-md group cursor-default"
             >
-              <div className="w-14 h-14 rounded-full bg-linear-to-br from-amber-100 to-amber-200 border-2 border-[#C59A3F] text-[#780016] font-serif font-black text-2xl flex items-center justify-center shadow-lg shrink-0 group-hover:scale-105 transition-transform duration-300">
+              <div className="w-14 h-14 rounded-full bg-linear-to-br from-amber-100 to-amber-200 border-2 border-brand-gold text-brand-maroon font-serif font-black text-2xl flex items-center justify-center shadow-lg shrink-0 group-hover:scale-105 transition-transform duration-300">
                 2
               </div>
               <span className="text-[10px] uppercase font-bold tracking-widest text-amber-300 mt-4">
@@ -198,7 +198,7 @@ export const HomePage: React.FC = () => {
               transition={{ duration: 0.2 }}
               className="flex flex-col items-center text-center p-6 rounded-xl bg-black/20 hover:bg-black/30 border border-amber-400/20 hover:border-amber-400/40 backdrop-blur-xs transition-all shadow-md group cursor-default"
             >
-              <div className="w-14 h-14 rounded-full bg-linear-to-br from-amber-100 to-amber-200 border-2 border-[#C59A3F] text-[#780016] font-serif font-black text-2xl flex items-center justify-center shadow-lg shrink-0 group-hover:scale-105 transition-transform duration-300">
+              <div className="w-14 h-14 rounded-full bg-linear-to-br from-amber-100 to-amber-200 border-2 border-brand-gold text-brand-maroon font-serif font-black text-2xl flex items-center justify-center shadow-lg shrink-0 group-hover:scale-105 transition-transform duration-300">
                 3
               </div>
               <span className="text-[10px] uppercase font-bold tracking-widest text-amber-300 mt-4">
@@ -228,9 +228,9 @@ export const HomePage: React.FC = () => {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="w-full space-y-6"
         >
-          <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-2 border-b border-[hsl(var(--border))] pb-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-2 border-b border-border pb-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#991B1B] uppercase tracking-wider mb-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-crimson uppercase tracking-wider mb-1">
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>Sacred Puja Catalog</span>
               </div>
@@ -240,7 +240,7 @@ export const HomePage: React.FC = () => {
             </div>
             <Link
               to="/priests"
-              className="text-xs font-semibold text-[#991B1B] hover:text-[#780016] hover:underline inline-flex items-center gap-1 group"
+              className="text-xs font-semibold text-brand-crimson hover:text-brand-maroon hover:underline inline-flex items-center gap-1 group"
             >
               <span>Explore all ceremonies & purohits</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />

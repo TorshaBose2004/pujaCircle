@@ -61,7 +61,7 @@ export const UserHomePage: React.FC = () => {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
       {/* 1. Unified Sacred Welcome Hero */}
-      <div className="rounded-2xl bg-linear-to-r from-[#780016] via-[#630012] to-[#4A000D] text-white p-6 sm:p-8 border-2 border-amber-400/60 shadow-lg relative overflow-hidden">
+      <div className="rounded-2xl bg-linear-to-r from-brand-maroon via-brand-maroon-deep to-brand-maroon-deep text-white p-6 sm:p-8 border-2 border-amber-400/60 shadow-lg relative overflow-hidden">
         <div className="absolute -right-12 -top-12 w-48 h-48 bg-amber-400/10 rounded-full blur-2xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -136,7 +136,7 @@ export const UserHomePage: React.FC = () => {
           /* Rich Sacred Appointment Card */
           <div className="w-full bg-white border-2 border-amber-300 rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg">
             {/* Header: Maroon Accent Bar */}
-            <div className="bg-[#780016] text-white px-5 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="bg-brand-maroon text-white px-5 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="h-9 w-9 rounded-md bg-amber-400 text-stone-950 flex items-center justify-center font-serif font-black text-lg shrink-0 shadow-xs">
                   ॐ
@@ -190,7 +190,7 @@ export const UserHomePage: React.FC = () => {
                         upcomingBooking.priest?.fullName ||
                         'Assigned Gurukul Acharya';
                       return (
-                        <div className="relative h-8 w-8 rounded-full bg-[#780016] text-amber-200 flex items-center justify-center font-serif font-bold text-xs ring-2 ring-amber-400 shrink-0 overflow-hidden">
+                        <div className="relative h-8 w-8 rounded-full bg-brand-maroon text-amber-200 flex items-center justify-center font-serif font-bold text-xs ring-2 ring-amber-400 shrink-0 overflow-hidden">
                           {priestImg ? (
                             <img
                               src={priestImg}
@@ -267,7 +267,7 @@ export const UserHomePage: React.FC = () => {
                 </div>
 
                 <Link to={`/user/bookings/${upcomingBooking.id}`} className="w-full sm:w-auto shrink-0">
-                  <Button className="bg-[#780016] hover:bg-[#5C0011] text-white font-bold text-xs h-10 px-6 rounded-md shadow-xs gap-2 w-full sm:w-auto cursor-pointer transition-transform active:scale-95">
+                  <Button className="bg-brand-maroon hover:bg-brand-maroon-hover text-white font-bold text-xs h-10 px-6 rounded-md shadow-xs gap-2 w-full sm:w-auto cursor-pointer transition-transform active:scale-95">
                     <BookOpen className="w-3.5 h-3.5" />
                     <span>View Sacred Details & Samagri</span>
                     <ArrowRight className="w-3.5 h-3.5" />

@@ -34,7 +34,7 @@ export const SacredBackground: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none overflow-hidden select-none -z-10 bg-[#FCF9F2] dark:bg-[#0C0A10] transition-colors duration-500"
+      className="fixed inset-0 pointer-events-none overflow-hidden select-none -z-10 bg-brand-ivory dark:bg-[#0C0A10] transition-colors duration-500"
     >
       {/* 1. Divine Golden Aarti Ambient Aura (Top-center gentle morning sanctum glow) */}
       <div
@@ -72,7 +72,7 @@ export const SacredBackground: React.FC = () => {
 
       {/* 4. Top-Right Grand Solar Lotus Chakra (First Chakra - Made light, radiating & graceful like the Second Chakra) */}
       <div
-        className="absolute -top-24 -right-24 md:-top-32 md:-right-32 w-105 h-105 md:w-150 md:h-150 opacity-[0.24] md:opacity-[0.28] dark:opacity-[0.20] text-[#B45309] dark:text-[#FBBF24] animate-spin-mandala-cw transition-all duration-500 drop-shadow-[0_0_10px_rgba(217,119,6,0.18)]"
+        className="absolute -top-24 -right-24 md:-top-32 md:-right-32 w-105 h-105 md:w-150 md:h-150 opacity-[0.24] md:opacity-[0.28] dark:opacity-[0.20] text-brand-gold-deep dark:text-[#FBBF24] animate-spin-mandala-cw transition-all duration-500 drop-shadow-[0_0_10px_rgba(217,119,6,0.18)]"
       >
         <svg
           viewBox="0 0 400 400"
@@ -124,7 +124,7 @@ export const SacredBackground: React.FC = () => {
 
       {/* 5. Top-Left Sacred Temple Kolam / Mangal Alpana Chakra (Counter-Clockwise - Light & Eye-Pleasing) */}
       <div
-        className="absolute -top-20 -left-20 md:-top-28 md:-left-28 w-96 h-96 md:w-140 md:h-140 opacity-[0.23] md:opacity-[0.27] dark:opacity-[0.19] text-[#B45309] dark:text-[#FBBF24] animate-spin-mandala-ccw transition-all duration-500 drop-shadow-[0_0_10px_rgba(217,119,6,0.18)]"
+        className="absolute -top-20 -left-20 md:-top-28 md:-left-28 w-96 h-96 md:w-140 md:h-140 opacity-[0.23] md:opacity-[0.27] dark:opacity-[0.19] text-brand-gold-deep dark:text-[#FBBF24] animate-spin-mandala-ccw transition-all duration-500 drop-shadow-[0_0_10px_rgba(217,119,6,0.18)]"
       >
         <svg
           viewBox="0 0 400 400"
@@ -186,7 +186,7 @@ export const SacredBackground: React.FC = () => {
 
       {/* 6. Middle-Right Auspicious Solar Lotus Wheel (Second Chakra) */}
       <div
-        className="hidden md:block absolute top-1/2 -right-28 md:-right-36 w-88 h-88 md:w-120 md:h-120 opacity-[0.24] md:opacity-[0.28] dark:opacity-[0.20] text-[#B45309] dark:text-[#FBBF24] animate-spin-mandala-cw transition-all duration-500 drop-shadow-[0_0_10px_rgba(217,119,6,0.18)]"
+        className="hidden md:block absolute top-1/2 -right-28 md:-right-36 w-88 h-88 md:w-120 md:h-120 opacity-[0.24] md:opacity-[0.28] dark:opacity-[0.20] text-brand-gold-deep dark:text-[#FBBF24] animate-spin-mandala-cw transition-all duration-500 drop-shadow-[0_0_10px_rgba(217,119,6,0.18)]"
       >
         <svg
           viewBox="0 0 400 400"
@@ -216,7 +216,7 @@ export const SacredBackground: React.FC = () => {
 
       {/* 7. Bottom-Left Auspicious Mangal Kolam */}
       <div
-        className="hidden lg:block absolute -bottom-28 -left-24 w-84 h-84 md:w-115 md:h-115 opacity-[0.24] md:opacity-[0.28] dark:opacity-[0.20] text-[#B45309] dark:text-[#FBBF24] animate-spin-mandala-cw transition-all duration-500 drop-shadow-[0_0_10px_rgba(217,119,6,0.18)]"
+        className="hidden lg:block absolute -bottom-28 -left-24 w-84 h-84 md:w-115 md:h-115 opacity-[0.24] md:opacity-[0.28] dark:opacity-[0.20] text-brand-gold-deep dark:text-[#FBBF24] animate-spin-mandala-cw transition-all duration-500 drop-shadow-[0_0_10px_rgba(217,119,6,0.18)]"
       >
         <svg
           viewBox="0 0 400 400"

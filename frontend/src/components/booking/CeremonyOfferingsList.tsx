@@ -24,7 +24,7 @@ export const CeremonyOfferingsList: React.FC<CeremonyOfferingsListProps> = ({
     <div className="space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-1.5 pb-2 border-b border-amber-100">
         <div className="flex items-center gap-2">
-          <span className="flex items-center justify-center h-6 w-6 rounded-full bg-[#780016] text-white font-bold text-xs shrink-0">
+          <span className="flex items-center justify-center h-6 w-6 rounded-full bg-brand-maroon text-white font-bold text-xs shrink-0">
             1
           </span>
           <h2 className="text-sm sm:text-base font-bold font-serif text-stone-900">
@@ -50,7 +50,7 @@ export const CeremonyOfferingsList: React.FC<CeremonyOfferingsListProps> = ({
                 onClick={() => onSelectService(srv)}
                 className={`p-4 rounded-xl border-2 cursor-pointer transition-all flex flex-col justify-between gap-3 text-left ${
                   isSelected
-                    ? 'border-[#780016] ring-2 ring-red-700/20 bg-amber-50/40 shadow-xs'
+                    ? 'border-brand-maroon ring-2 ring-red-700/20 bg-amber-50/40 shadow-xs'
                     : 'border-amber-200 hover:border-amber-400 bg-white'
                 }`}
               >
@@ -60,7 +60,7 @@ export const CeremonyOfferingsList: React.FC<CeremonyOfferingsListProps> = ({
                       {srv.serviceName}
                     </h3>
                     {isSelected && (
-                      <span className="h-5 w-5 rounded-full bg-[#780016] text-white flex items-center justify-center shrink-0">
+                      <span className="h-5 w-5 rounded-full bg-brand-maroon text-white flex items-center justify-center shrink-0">
                         <Check className="h-3 w-3 stroke-3" />
                       </span>
                     )}
@@ -72,7 +72,7 @@ export const CeremonyOfferingsList: React.FC<CeremonyOfferingsListProps> = ({
 
                 <div className="flex items-center justify-between pt-2 border-t border-amber-100 text-xs">
                   <span className="text-stone-500 font-medium">Dakshina:</span>
-                  <strong className="text-base font-serif font-bold text-[#780016]">
+                  <strong className="text-base font-serif font-bold text-brand-maroon">
                     {formatCurrency(srv.price)}
                   </strong>
                 </div>

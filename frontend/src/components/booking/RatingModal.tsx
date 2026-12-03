@@ -157,7 +157,7 @@ export const RatingModal: React.FC<RatingModalProps> = ({
               type="submit"
               size="sm"
               disabled={isLoading || isSubmitting || !selectedRating || selectedRating < 1}
-              className="flex-1 sm:flex-initial sm:w-auto text-xs font-bold bg-[#780016] hover:bg-[#600012] text-white h-9 px-6 rounded-md shadow-xs border border-amber-400 cursor-pointer disabled:opacity-50"
+              className="flex-1 sm:flex-initial sm:w-auto text-xs font-bold bg-brand-maroon hover:bg-brand-maroon-hover text-white h-9 px-6 rounded-md shadow-xs border border-amber-400 cursor-pointer disabled:opacity-50"
             >
               {isLoading || isSubmitting ? "Submitting..." : "Submit Review"}
             </Button>

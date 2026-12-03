@@ -223,7 +223,7 @@ export const ProfilePage: React.FC = () => {
               </Button>
             </Link>
             <Link to="/user/bookings" className="w-full sm:w-auto">
-              <Button className="w-full sm:w-auto bg-[#780016] hover:bg-red-800 text-white border border-amber-400 h-11 px-4 text-xs font-bold rounded-md shadow-xs transition-all flex items-center justify-center cursor-pointer">
+              <Button className="w-full sm:w-auto bg-brand-maroon hover:bg-red-800 text-white border border-amber-400 h-11 px-4 text-xs font-bold rounded-md shadow-xs transition-all flex items-center justify-center cursor-pointer">
                 <BookOpen className="w-4 h-4 mr-1.5 text-amber-300" />
                 <span>Puja Bookings</span>
               </Button>
@@ -251,7 +251,7 @@ export const ProfilePage: React.FC = () => {
                         className="object-cover"
                       />
                     ) : null}
-                    <AvatarFallback className="bg-[#780016] text-white font-serif text-2xl font-bold">
+                    <AvatarFallback className="bg-brand-maroon text-white font-serif text-2xl font-bold">
                       {initials}
                     </AvatarFallback>
                   </Avatar>
@@ -326,13 +326,13 @@ export const ProfilePage: React.FC = () => {
           <TabsList className="bg-amber-100/60 p-1 rounded-lg border border-amber-300 w-full sm:w-auto inline-flex">
             <TabsTrigger
               value="general"
-              className="text-xs font-bold py-2 px-4 rounded-md data-[state=active]:bg-white data-[state=active]:text-[#780016] data-[state=active]:shadow-xs cursor-pointer"
+              className="text-xs font-bold py-2 px-4 rounded-md data-[state=active]:bg-white data-[state=active]:text-brand-maroon data-[state=active]:shadow-xs cursor-pointer"
             >
               General Information
             </TabsTrigger>
             <TabsTrigger
               value="security"
-              className="text-xs font-bold py-2 px-4 rounded-md data-[state=active]:bg-white data-[state=active]:text-[#780016] data-[state=active]:shadow-xs cursor-pointer"
+              className="text-xs font-bold py-2 px-4 rounded-md data-[state=active]:bg-white data-[state=active]:text-brand-maroon data-[state=active]:shadow-xs cursor-pointer"
             >
               Security & Credentials
             </TabsTrigger>
@@ -420,7 +420,7 @@ export const ProfilePage: React.FC = () => {
                 <Button
                   type="submit"
                   disabled={isSavingProfile}
-                  className="bg-[#780016] hover:bg-red-800 text-white font-bold border border-amber-400 w-full sm:w-auto h-11 px-6 text-xs rounded-md shadow-xs cursor-pointer puja-btn-tap"
+                  className="bg-brand-maroon hover:bg-red-800 text-white font-bold border border-amber-400 w-full sm:w-auto h-11 px-6 text-xs rounded-md shadow-xs cursor-pointer puja-btn-tap"
                 >
                   <Save className="w-4 h-4 mr-2" />
                   {isSavingProfile

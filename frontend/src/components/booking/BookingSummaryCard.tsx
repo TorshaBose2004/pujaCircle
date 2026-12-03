@@ -106,7 +106,7 @@ export const BookingSummaryCard: React.FC<BookingSummaryCardProps> = ({
         <div className="pt-3 border-t border-amber-200">
           <div className="flex items-center justify-between text-stone-900">
             <span className="font-bold text-sm">Service Dakshina:</span>
-            <strong className="font-serif text-xl font-bold text-[#780016]">
+            <strong className="font-serif text-xl font-bold text-brand-maroon">
               {formatCurrency(selectedService?.price || 0)}
             </strong>
           </div>
@@ -122,7 +122,7 @@ export const BookingSummaryCard: React.FC<BookingSummaryCardProps> = ({
           type="button"
           onClick={onReviewAndBook}
           disabled={!selectedSlot || !selectedService}
-          className="w-full bg-[#780016] hover:bg-red-800 text-white font-bold text-xs sm:text-sm py-2.5 h-auto rounded-md shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+          className="w-full bg-brand-maroon hover:bg-red-800 text-white font-bold text-xs sm:text-sm py-2.5 h-auto rounded-md shadow-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
         >
           <span>{isAuthenticated ? 'Review & Request Booking' : 'Sign In to Book'}</span>
           <ArrowRight className="w-4 h-4" />

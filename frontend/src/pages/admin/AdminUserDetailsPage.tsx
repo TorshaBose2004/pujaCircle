@@ -77,7 +77,7 @@ export const AdminUserDetailsPage: React.FC = () => {
       <div className="container max-w-3xl py-12 space-y-6 text-stone-900">
         <Link
           to="/admin/users"
-          className="inline-flex items-center gap-1.5 text-xs text-stone-600 hover:text-[#780016] font-bold transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-stone-600 hover:text-brand-maroon font-bold transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Devotees Directory
         </Link>
@@ -96,7 +96,7 @@ export const AdminUserDetailsPage: React.FC = () => {
           <Link to="/admin/users">
             <Button
               size="sm"
-              className="text-xs mt-2 bg-[#780016] hover:bg-red-800 text-white font-bold rounded-md border border-amber-400 h-10 px-5"
+              className="text-xs mt-2 bg-brand-maroon hover:bg-red-800 text-white font-bold rounded-md border border-amber-400 h-10 px-5"
             >
               Return to Devotees Directory
             </Button>
@@ -166,7 +166,7 @@ export const AdminUserDetailsPage: React.FC = () => {
       {/* Top Back Navigation */}
       <Link
         to="/admin/users"
-        className="inline-flex items-center gap-1.5 text-xs text-stone-600 hover:text-[#780016] font-bold transition-colors"
+        className="inline-flex items-center gap-1.5 text-xs text-stone-600 hover:text-brand-maroon font-bold transition-colors"
       >
         <ArrowLeft className="w-4 h-4 shrink-0" />
         <span>Back to Devotee Accounts Directory</span>
@@ -185,7 +185,7 @@ export const AdminUserDetailsPage: React.FC = () => {
                     className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-white shadow-xs shrink-0"
                   />
                 ) : (
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#780016] text-white border-2 border-white flex items-center justify-center font-bold text-xl sm:text-2xl font-serif shrink-0 shadow-xs">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-maroon text-white border-2 border-white flex items-center justify-center font-bold text-xl sm:text-2xl font-serif shrink-0 shadow-xs">
                     {initials}
                   </div>
                 )}
@@ -398,7 +398,7 @@ export const AdminUserDetailsPage: React.FC = () => {
                   </div>
 
                   <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center border-t sm:border-t-0 pt-2 sm:pt-0 border-stone-200/80 shrink-0">
-                    <div className="text-base sm:text-sm font-bold text-[#780016] font-serif">
+                    <div className="text-base sm:text-sm font-bold text-brand-maroon font-serif">
                       ₹{Number(booking.totalPrice || 0).toLocaleString("en-IN")}
                     </div>
                     <span className="text-[10px] text-stone-500 font-mono">

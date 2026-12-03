@@ -156,7 +156,7 @@ export const BookingDetailsPage: React.FC = () => {
     return (
       <div className="w-full min-h-[60vh] flex items-center justify-center bg-background px-4">
         <div className="max-w-md w-full text-center space-y-4 p-8 rounded-2xl border-2 border-amber-300 bg-white shadow-lg">
-          <div className="h-12 w-12 mx-auto rounded-xl bg-[#780016] text-white flex items-center justify-center font-serif font-bold text-2xl shadow-sm">
+          <div className="h-12 w-12 mx-auto rounded-xl bg-brand-maroon text-white flex items-center justify-center font-serif font-bold text-2xl shadow-sm">
             ॐ
           </div>
           <h2 className="text-xl font-bold font-serif text-stone-900">
@@ -169,7 +169,7 @@ export const BookingDetailsPage: React.FC = () => {
           <Link to="/user/bookings">
             <Button
               size="sm"
-              className="gap-1.5 text-xs bg-[#780016] hover:bg-red-800 text-white font-bold rounded-lg h-10 px-5 border border-amber-400"
+              className="gap-1.5 text-xs bg-brand-maroon hover:bg-red-800 text-white font-bold rounded-lg h-10 px-5 border border-amber-400"
             >
               <ArrowLeft className="w-3.5 h-3.5" /> Back to My Bookings
             </Button>
@@ -261,9 +261,9 @@ export const BookingDetailsPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
           <Link
             to="/user/bookings"
-            className="inline-flex items-center gap-2 text-xs font-bold text-stone-700 hover:text-[#780016] transition-colors group"
+            className="inline-flex items-center gap-2 text-xs font-bold text-stone-700 hover:text-brand-maroon transition-colors group"
           >
-            <div className="h-7 w-7 rounded-md bg-stone-100 group-hover:bg-amber-100 text-stone-700 group-hover:text-[#780016] flex items-center justify-center transition-colors">
+            <div className="h-7 w-7 rounded-md bg-stone-100 group-hover:bg-amber-100 text-stone-700 group-hover:text-brand-maroon flex items-center justify-center transition-colors">
               <ArrowLeft className="w-4 h-4" />
             </div>
             <span>Back to My Bookings</span>
@@ -296,7 +296,7 @@ export const BookingDetailsPage: React.FC = () => {
         {/* Master Sacred Pass Container */}
         <div className="w-full bg-white border border-amber-300 rounded-xl sm:rounded-2xl shadow-md overflow-hidden">
           {/* Grand Regal Header Banner */}
-          <div className="relative p-4 sm:p-7 md:p-8 bg-linear-to-r from-[#50000e] via-[#780016] to-[#45000c] text-white border-b-2 border-amber-400">
+          <div className="relative p-4 sm:p-7 md:p-8 bg-linear-to-r from-brand-maroon-deep via-brand-maroon to-brand-maroon-deep text-white border-b-2 border-amber-400">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
               <div className="flex items-start gap-3 sm:gap-5 min-w-0">
                 {/* ॐ Sacred Medallion */}
@@ -447,7 +447,7 @@ export const BookingDetailsPage: React.FC = () => {
               <div className="flex-1 space-y-3 p-3 sm:p-5 rounded-xl border border-amber-300 bg-linear-to-b from-amber-50/30 to-white shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-1.5 pb-1 border-b border-amber-200">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900 flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-[#780016] shrink-0" />
+                    <Calendar className="w-4 h-4 text-brand-maroon shrink-0" />
                     <span>Auspicious Muhurat & Venue</span>
                   </h3>
                   <span className="text-[10px] font-semibold text-stone-600 bg-white px-2 py-0.5 rounded border border-amber-200 shrink-0">
@@ -458,7 +458,7 @@ export const BookingDetailsPage: React.FC = () => {
                 <div className="space-y-2.5 sm:space-y-3 text-xs">
                   {/* Date Card */}
                   <div className="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-white border border-amber-200 shadow-2xs">
-                    <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-lg bg-amber-100 text-[#780016] flex items-center justify-center shrink-0">
+                    <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-lg bg-amber-100 text-brand-maroon flex items-center justify-center shrink-0">
                       <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                     <div className="min-w-0">
@@ -490,7 +490,7 @@ export const BookingDetailsPage: React.FC = () => {
                   <div className="p-2.5 sm:p-3.5 rounded-lg bg-white border border-amber-200 shadow-2xs space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <div className="flex items-center gap-1.5 text-stone-900 font-bold text-xs">
-                        <MapPin className="w-4 h-4 text-[#780016] shrink-0" />
+                        <MapPin className="w-4 h-4 text-brand-maroon shrink-0" />
                         <span>Ceremony Venue (Sanctum)</span>
                       </div>
                       <button
@@ -498,7 +498,7 @@ export const BookingDetailsPage: React.FC = () => {
                         onClick={() =>
                           handleCopyText(addressString, "Sanctum address")
                         }
-                        className="text-[11px] text-[#780016] hover:text-red-800 font-bold flex items-center gap-1 cursor-pointer bg-amber-50 hover:bg-amber-100 px-2 py-0.5 rounded border border-amber-200 transition-colors shrink-0"
+                        className="text-[11px] text-brand-maroon hover:text-red-800 font-bold flex items-center gap-1 cursor-pointer bg-amber-50 hover:bg-amber-100 px-2 py-0.5 rounded border border-amber-200 transition-colors shrink-0"
                       >
                         <Copy className="w-3 h-3" /> Copy Address
                       </button>
@@ -511,7 +511,7 @@ export const BookingDetailsPage: React.FC = () => {
                   {/* Special Devotee Instructions & Gotra Card */}
                   <div className="p-2.5 sm:p-3.5 rounded-lg bg-amber-50/70 border border-amber-200 space-y-1.5">
                     <div className="flex items-center gap-1.5 text-stone-900 font-bold text-xs">
-                      <FileText className="w-4 h-4 text-[#780016] shrink-0" />
+                      <FileText className="w-4 h-4 text-brand-maroon shrink-0" />
                       <span>Special Instructions & Gotra</span>
                     </div>
                     {booking.specialInstructions ||
@@ -538,7 +538,7 @@ export const BookingDetailsPage: React.FC = () => {
               <div className="flex-1 space-y-3 p-3 sm:p-5 rounded-xl border border-amber-300 bg-linear-to-b from-amber-50/30 to-white shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-1.5 pb-1 border-b border-amber-200">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900 flex items-center gap-1.5">
-                    <UserCheck className="w-4 h-4 text-[#780016] shrink-0" />
+                    <UserCheck className="w-4 h-4 text-brand-maroon shrink-0" />
                     <span>Appointed Purohit & Dakshina</span>
                   </h3>
                   <span className="text-[10px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 shrink-0">
@@ -550,7 +550,7 @@ export const BookingDetailsPage: React.FC = () => {
                   {/* Resilient Priest Profile Card */}
                   <div className="p-3 sm:p-4 rounded-lg bg-white border border-amber-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
-                      <div className="relative h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-linear-to-br from-[#780016] to-[#50000e] text-amber-300 flex items-center justify-center font-serif font-black text-base sm:text-lg border-2 border-amber-400 shadow-sm shrink-0 overflow-hidden">
+                      <div className="relative h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-linear-to-br from-brand-maroon to-brand-maroon-deep text-amber-300 flex items-center justify-center font-serif font-black text-base sm:text-lg border-2 border-amber-400 shadow-sm shrink-0 overflow-hidden">
                         {priestAvatar ? (
                           <img
                             src={priestAvatar}
@@ -614,7 +614,7 @@ export const BookingDetailsPage: React.FC = () => {
                         </span>
                       </div>
                       <div className="text-right shrink-0">
-                        <span className="text-2xl sm:text-3xl font-extrabold font-serif text-[#780016]">
+                        <span className="text-2xl sm:text-3xl font-extrabold font-serif text-brand-maroon">
                           {formatINR(
                             booking.servicePrice ||
                               booking.totalPrice ||
@@ -784,7 +784,7 @@ export const BookingDetailsPage: React.FC = () => {
                         isSubmittingReview || (!manualRating && !booking.rating)
                       }
                       onClick={handleManualReviewSubmit}
-                      className="w-full sm:w-auto text-xs font-bold bg-[#780016] hover:bg-red-800 text-white rounded-lg h-9 px-5 shadow-xs cursor-pointer border border-amber-400 disabled:opacity-50"
+                      className="w-full sm:w-auto text-xs font-bold bg-brand-maroon hover:bg-red-800 text-white rounded-lg h-9 px-5 shadow-xs cursor-pointer border border-amber-400 disabled:opacity-50"
                     >
                       {isSubmittingReview
                         ? "Submitting Review..."
@@ -818,7 +818,7 @@ export const BookingDetailsPage: React.FC = () => {
                 }`}
               >
                 <strong className="font-bold flex items-center gap-1.5 text-stone-900">
-                  <Ban className="w-4 h-4 text-[#780016] shrink-0" />
+                  <Ban className="w-4 h-4 text-brand-maroon shrink-0" />
                   {booking.cancelledBy === "USER"
                     ? "Cancelled by You (Devotee):"
                     : "Appointment Cancellation Reason:"}

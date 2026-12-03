@@ -54,7 +54,7 @@ export const PriestVedicBioCard: React.FC<PriestVedicBioCardProps> = ({
           type="button"
           onClick={onSave}
           disabled={isSaving}
-          className="bg-[#780016] hover:bg-red-800 text-white font-bold border border-amber-400 text-xs px-5 h-9 rounded-md shadow-xs cursor-pointer"
+          className="bg-brand-maroon hover:bg-red-800 text-white font-bold border border-amber-400 text-xs px-5 h-9 rounded-md shadow-xs cursor-pointer"
         >
           {isSaving ? (
             <>

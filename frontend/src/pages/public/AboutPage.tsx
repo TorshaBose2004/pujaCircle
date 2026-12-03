@@ -12,7 +12,7 @@ export const AboutPage: React.FC = () => {
     <div className="w-full text-stone-900">
       <section className="w-full pt-8 sm:pt-14 pb-10 sm:pb-12 px-4">
         <div className="container max-w-4xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-sm bg-[#780016] text-white text-xs font-bold tracking-wide uppercase shadow-sm border border-amber-400">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-sm bg-brand-maroon text-white text-xs font-bold tracking-wide uppercase shadow-sm border border-amber-400">
             <span className="text-amber-300 font-serif font-black text-sm">
               ॐ
             </span>
@@ -34,8 +34,8 @@ export const AboutPage: React.FC = () => {
 
       <section className="w-full pt-8 sm:pt-14 pb-10 sm:pb-12 px-4">
         <div className="container max-w-4xl mx-auto">
-          <div className="p-5 sm:p-6 rounded-lg border border-[#C59A3F]/50 bg-white shadow-xs flex items-start gap-4">
-            <div className="h-10 w-10 rounded-md bg-amber-100 text-[#780016] flex items-center justify-center shrink-0 border border-amber-300 mt-0.5">
+          <div className="p-5 sm:p-6 rounded-lg border border-brand-gold/50 bg-white shadow-xs flex items-start gap-4">
+            <div className="h-10 w-10 rounded-md bg-amber-100 text-brand-maroon flex items-center justify-center shrink-0 border border-amber-300 mt-0.5">
               <Info className="h-5 w-5" />
             </div>
             <div className="space-y-1.5 text-xs sm:text-sm text-stone-700 leading-relaxed">
@@ -118,7 +118,7 @@ export const AboutPage: React.FC = () => {
               <Link to="/priests">
                 <Button
                   size="sm"
-                  className="bg-[#991B1B] hover:bg-[#780016] text-white font-bold gap-1.5 rounded-md"
+                  className="bg-brand-crimson hover:bg-brand-maroon text-white font-bold gap-1.5 rounded-md"
                 >
                   <span>Browse Priests</span>
                   <ArrowRight className="w-3.5 h-3.5 ml-1" />
