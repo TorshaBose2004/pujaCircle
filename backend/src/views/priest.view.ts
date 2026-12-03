@@ -1,3 +1,5 @@
+import { stripPinPrefix } from '@/utils/format.util.js';
+
 // Presentation ViewModel for verified Purohit priest profiles
 export interface PriestViewModel {
   id: string;
@@ -40,4 +42,36 @@ export interface PriestServiceViewModel {
   isCustom: boolean;
   pujaCatalogId?: string | null;
   durationMinutes?: number | null;
+}
+
+export function toPriestViewModel(p: any, services?: any[]): PriestViewModel {
+  const cleanedAreas = (p.serviceAreas || [])
+    .map((a: string) => stripPinPrefix(a))
+    .filter(Boolean);
+
+  const formatted: PriestViewModel = {
+    ...p,
+    serviceAreas: Array.from(new Set(cleanedAreas)),
+    isPhoneVerified: true,
+    rating: Number(p.rating || 0),
+    completedPujas: Number(p.completedPujas || 0),
+    createdAt: p.createdAt ? new Date(p.createdAt).toISOString() : new Date().toISOString(),
+  };
+
+  if (services) {
+    formatted.services = services.map((s) => ({
+      id: s.id,
+      priestId: s.priestId,
+      serviceName: s.serviceName,
+      price: s.price,
+      category: s.category,
+      samagriList: s.samagriList,
+      isActive: s.isActive,
+      isCustom: s.isCustom,
+      pujaCatalogId: s.pujaCatalogId,
+      durationMinutes: s.durationMinutes,
+    }));
+  }
+
+  return formatted;
 }

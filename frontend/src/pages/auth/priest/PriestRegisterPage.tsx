@@ -7,7 +7,9 @@ import {
   RegisterPriestPersonalInput,
 } from "@/schemas/auth.schema";
 import { authApi } from "@/api/auth.api";
-import { addressApi, PincodeLocation } from "@/api/address.api";
+import { PincodeLocation } from "@/types/address.types";
+import { usePincodeLookup } from "@/hooks/usePincodeLookup";
+import { normalizePhoneNumber } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -86,10 +88,9 @@ export const PriestRegisterPage: React.FC = () => {
   const [pincode, setPincode] = useState("");
   const [city, setCity] = useState("");
   const [state, setState] = useState("West Bengal");
-  const [locations, setLocations] = useState<PincodeLocation[]>([]);
+  const { locations, isSearching: isSearchingPin, lookup: lookupPin } = usePincodeLookup();
   const [selectedLocation, setSelectedLocation] =
     useState<PincodeLocation | null>(null);
-  const [isSearchingPin, setIsSearchingPin] = useState(false);
 
   const [languages, setLanguages] = useState<string[]>([
     "Sanskrit",
@@ -179,22 +180,11 @@ export const PriestRegisterPage: React.FC = () => {
 
   // Step 3: Auto-detect City from PIN Code
   const handleLookupPin = async (pinToSearch: string) => {
-    const cleanPin = pinToSearch.trim().replace(/\D/g, "");
-    if (cleanPin.length !== 6) return;
-
-    setIsSearchingPin(true);
-    try {
-      const res = await addressApi.lookupPincode(cleanPin);
-      setLocations(res.locations);
-      if (res.locations.length > 0) {
-        setSelectedLocation(res.locations[0]);
-        setCity(res.locations[0].city);
-        setState(res.locations[0].state);
-      }
-    } catch {
-      toast.error("Could not fetch PIN details. Enter service base manually.");
-    } finally {
-      setIsSearchingPin(false);
+    const found = await lookupPin(pinToSearch);
+    if (found.length > 0) {
+      setSelectedLocation(found[0]);
+      setCity(found[0].city);
+      setState(found[0].state);
     }
   };
 
@@ -217,9 +207,7 @@ export const PriestRegisterPage: React.FC = () => {
     try {
       const res = await authApi.registerPriest({
         fullName: personal.fullName,
-        phoneNumber: personal.phoneNumber.startsWith("+")
-          ? personal.phoneNumber
-          : `+91${personal.phoneNumber}`,
+        phoneNumber: normalizePhoneNumber(personal.phoneNumber),
         email: personal.email,
         password: personal.password,
         experienceYears: Number(experienceYears) || 0,

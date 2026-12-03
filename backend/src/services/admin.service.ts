@@ -573,24 +573,49 @@ export class AdminService {
         )
       );
 
-    if (activeBookings.length > 0) {
-      await db
-        .update(bookings)
-        .set({
-          status: 'CANCELLED',
-          cancelledBy: 'ADMIN',
-          cancelledAt: new Date(),
-          cancellationReason: `Cancelled by platform administrator due to devotee account deletion: ${deleteReason}`,
-        })
-        .where(
-          and(
-            eq(bookings.userId, userId),
-            inArray(bookings.status, ['PENDING', 'CONFIRMED'])
-          )
-        );
-    }
+    await db.transaction(async (tx) => {
+      if (activeBookings.length > 0) {
+        await tx
+          .update(bookings)
+          .set({
+            status: 'CANCELLED',
+            cancelledBy: 'ADMIN',
+            cancelledAt: new Date(),
+            cancellationReason: `Cancelled by platform administrator due to devotee account deletion: ${deleteReason}`,
+          })
+          .where(
+            and(
+              eq(bookings.userId, userId),
+              inArray(bookings.status, ['PENDING', 'CONFIRMED'])
+            )
+          );
+      }
 
-    // 2. Dispatch notification email to devotee informing them of deletion and booking cancellations
+      // Find all address IDs belonging to this user
+      const userAddresses = await tx
+        .select({ id: addresses.id })
+        .from(addresses)
+        .where(eq(addresses.userId, userId));
+      const addressIds = userAddresses.map((a) => a.id);
+
+      // Disassociate bookings from this user and this user's addresses to preserve booking financial/audit history
+      await tx
+        .update(bookings)
+        .set({ userId: null, addressId: null })
+        .where(eq(bookings.userId, userId));
+
+      if (addressIds.length > 0) {
+        await tx
+          .update(bookings)
+          .set({ addressId: null })
+          .where(inArray(bookings.addressId, addressIds));
+      }
+
+      // Delete user from application users table (cascades cleanly to addresses)
+      await tx.delete(users).where(eq(users.id, userId));
+    });
+
+    // Dispatch notification email after DB commit
     if (user.email) {
       await brevoEmailService
         .sendAccountStatusEmail(
@@ -605,29 +630,6 @@ export class AdminService {
           console.warn('[AdminService] Failed to dispatch user deletion email notification:', err);
         });
     }
-
-    // Find all address IDs belonging to this user
-    const userAddresses = await db
-      .select({ id: addresses.id })
-      .from(addresses)
-      .where(eq(addresses.userId, userId));
-    const addressIds = userAddresses.map((a) => a.id);
-
-    // Disassociate bookings from this user and this user's addresses to preserve booking financial/audit history
-    await db
-      .update(bookings)
-      .set({ userId: null, addressId: null })
-      .where(eq(bookings.userId, userId));
-
-    if (addressIds.length > 0) {
-      await db
-        .update(bookings)
-        .set({ addressId: null })
-        .where(inArray(bookings.addressId, addressIds));
-    }
-
-    // Delete user from application users table (cascades cleanly to addresses)
-    await db.delete(users).where(eq(users.id, userId));
 
     // Purge user avatar from Cloudinary if hosted there
     if (user.avatarUrl && user.avatarUrl.startsWith('http')) {
@@ -697,45 +699,63 @@ export class AdminService {
         )
       );
 
-    if (activeBookings.length > 0) {
-      await db
-        .update(bookings)
-        .set({
-          status: 'CANCELLED',
-          cancelledBy: 'ADMIN',
-          cancelledAt: new Date(),
-          cancellationReason: `Cancelled by platform administrator due to Purohit account deletion: ${deleteReason}`,
-        })
-        .where(
-          and(
-            eq(bookings.priestId, priest.id),
-            inArray(bookings.status, ['PENDING', 'CONFIRMED'])
-          )
-        );
-
-      // Notify all affected devotees that their ceremony has been cancelled
-      for (const b of activeBookings) {
-        if (b.userEmail) {
-          await brevoEmailService
-            .sendBookingCancelledDueToPriestStatusEmail({
-              userEmail: b.userEmail,
-              userName: b.userName || 'Devotee',
-              bookingReference: b.bookingReference || b.id,
-              serviceName: b.serviceName || 'Puja Ceremony',
-              bookingDate: b.bookingDate ? String(b.bookingDate) : 'Scheduled Date',
-              slotTime: b.startTime && b.endTime ? `${b.startTime} - ${b.endTime}` : 'Scheduled Muhurat',
-              priestName: priestUser?.name || 'Assigned Purohit',
-              action: 'DELETED',
-              reason: deleteReason,
-            })
-            .catch((err) => {
-              console.warn(`[AdminService] Failed to notify devotee ${b.userEmail} of priest deletion:`, err);
-            });
-        }
+    await db.transaction(async (tx) => {
+      if (activeBookings.length > 0) {
+        await tx
+          .update(bookings)
+          .set({
+            status: 'CANCELLED',
+            cancelledBy: 'ADMIN',
+            cancelledAt: new Date(),
+            cancellationReason: `Cancelled by platform administrator due to Purohit account deletion: ${deleteReason}`,
+          })
+          .where(
+            and(
+              eq(bookings.priestId, priest.id),
+              inArray(bookings.status, ['PENDING', 'CONFIRMED'])
+            )
+          );
       }
+
+      // Disassociate bookings from this priest to preserve booking audit history
+      await tx
+        .update(bookings)
+        .set({ priestId: null, priestServiceId: null })
+        .where(eq(bookings.priestId, priest.id));
+
+      // Delete priestProfile (cascades to priest_services and priest_availability_exceptions)
+      await tx.delete(priestProfiles).where(eq(priestProfiles.id, priest.id));
+
+      // Delete the linked user account
+      await tx.delete(users).where(eq(users.id, priest.userId));
+    });
+
+    // Notify all affected devotees in parallel after DB commit
+    if (activeBookings.length > 0) {
+      await Promise.allSettled(
+        activeBookings
+          .filter((b) => Boolean(b.userEmail))
+          .map((b) =>
+            brevoEmailService
+              .sendBookingCancelledDueToPriestStatusEmail({
+                userEmail: b.userEmail!,
+                userName: b.userName || 'Devotee',
+                bookingReference: b.bookingReference || b.id,
+                serviceName: b.serviceName || 'Puja Ceremony',
+                bookingDate: b.bookingDate ? String(b.bookingDate) : 'Scheduled Date',
+                slotTime: b.startTime && b.endTime ? `${b.startTime} - ${b.endTime}` : 'Scheduled Muhurat',
+                priestName: priestUser?.name || 'Assigned Purohit',
+                action: 'DELETED',
+                reason: deleteReason,
+              })
+              .catch((err) => {
+                console.warn(`[AdminService] Failed to notify devotee ${b.userEmail} of priest deletion:`, err);
+              })
+          )
+      );
     }
 
-    // 2. Dispatch notification email to priest with deletion and cancellation details
+    // Dispatch notification email to priest after DB commit
     if (priestUser?.email) {
       await brevoEmailService
         .sendAccountStatusEmail(
@@ -750,18 +770,6 @@ export class AdminService {
           console.warn('[AdminService] Failed to dispatch priest deletion email notification:', err);
         });
     }
-
-    // 3. Disassociate bookings from this priest to preserve booking audit history
-    await db
-      .update(bookings)
-      .set({ priestId: null, priestServiceId: null })
-      .where(eq(bookings.priestId, priest.id));
-
-    // Delete priestProfile (cascades to priest_services and priest_availability_exceptions)
-    await db.delete(priestProfiles).where(eq(priestProfiles.id, priest.id));
-
-    // Delete the linked user account
-    await db.delete(users).where(eq(users.id, priest.userId));
 
     // Clean up priest Cloudinary images
     if (priest.profileImageUrl && priest.profileImageUrl.startsWith('http')) {

@@ -7,7 +7,9 @@ import {
   RegisterUserPersonalInput,
 } from "@/schemas/auth.schema";
 import { authApi } from "@/api/auth.api";
-import { addressApi, PincodeLocation } from "@/api/address.api";
+import { PincodeLocation } from "@/types/address.types";
+import { usePincodeLookup } from "@/hooks/usePincodeLookup";
+import { normalizePhoneNumber } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth.store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -89,13 +91,16 @@ export const UserRegisterPage: React.FC = () => {
 
   // Step 3: Address setup state
   const [pincode, setPincode] = useState("");
-  const [locations, setLocations] = useState<PincodeLocation[]>([]);
+  const {
+    locations,
+    isSearching: isSearchingPin,
+    lookup: lookupPin,
+  } = usePincodeLookup();
   const [selectedLocation, setSelectedLocation] =
     useState<PincodeLocation | null>(null);
   const [houseNo, setHouseNo] = useState("");
   const [street, setStreet] = useState("");
   const [landmark, setLandmark] = useState("");
-  const [isSearchingPin, setIsSearchingPin] = useState(false);
 
   const isStep3Valid =
     pincode.trim().length === 6 &&
@@ -104,7 +109,8 @@ export const UserRegisterPage: React.FC = () => {
 
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [savedPersonal, setSavedPersonal] = useState<RegisterUserPersonalInput | null>(null);
+  const [savedPersonal, setSavedPersonal] =
+    useState<RegisterUserPersonalInput | null>(null);
 
   // Step 1: Proceed to Email OTP verification
   const onPersonalSubmit = async () => {
@@ -116,14 +122,19 @@ export const UserRegisterPage: React.FC = () => {
       const otpRes = await authApi.sendEmailOtp({ email: values.email });
 
       if (!otpRes.success) {
-        setErrorMessage(otpRes.message || "Failed to dispatch verification code. Please try again.");
+        setErrorMessage(
+          otpRes.message ||
+            "Failed to dispatch verification code. Please try again.",
+        );
         return;
       }
 
       setStep(2);
       toast.info("Verification code dispatched to your email address.");
     } catch {
-      setErrorMessage("Failed to dispatch verification code. Please try again.");
+      setErrorMessage(
+        "Failed to dispatch verification code. Please try again.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -154,7 +165,9 @@ export const UserRegisterPage: React.FC = () => {
       setStep(3);
       toast.success("Email verified successfully!");
     } catch {
-      setErrorMessage("Verification failed. Please check your verification code and try again.");
+      setErrorMessage(
+        "Verification failed. Please check your verification code and try again.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -179,20 +192,9 @@ export const UserRegisterPage: React.FC = () => {
 
   // Step 3: PIN Code Lookup
   const handleLookupPin = async (pinToSearch: string) => {
-    const cleanPin = pinToSearch.trim().replace(/\D/g, "");
-    if (cleanPin.length !== 6) return;
-
-    setIsSearchingPin(true);
-    try {
-      const res = await addressApi.lookupPincode(cleanPin);
-      setLocations(res.locations);
-      if (res.locations.length > 0) {
-        setSelectedLocation(res.locations[0]);
-      }
-    } catch {
-      toast.error("Could not auto-fetch PIN details. Please fill manually.");
-    } finally {
-      setIsSearchingPin(false);
+    const found = await lookupPin(pinToSearch);
+    if (found.length > 0) {
+      setSelectedLocation(found[0]);
     }
   };
 
@@ -210,7 +212,9 @@ export const UserRegisterPage: React.FC = () => {
     const personalData = savedPersonal || getValues();
 
     if (!personalData.fullName || !personalData.phoneNumber) {
-      setErrorMessage("Personal details were lost. Please return to Step 1 and verify your information.");
+      setErrorMessage(
+        "Personal details were lost. Please return to Step 1 and verify your information.",
+      );
       setIsSubmitting(false);
       return;
     }
@@ -219,22 +223,29 @@ export const UserRegisterPage: React.FC = () => {
       const res = await authApi.registerUser({
         fullName: personalData.fullName,
         email: personalData.email,
-        phoneNumber: personalData.phoneNumber.startsWith("+")
-          ? personalData.phoneNumber
-          : `+91${personalData.phoneNumber}`,
+        phoneNumber: normalizePhoneNumber(personalData.phoneNumber),
         password: personalData.password,
         address: {
           houseNo: houseNo,
           street: street,
           locality: selectedLocation
-            ? (selectedLocation.locality || selectedLocation.villageTown || selectedLocation.city || "Central Locality")
+            ? selectedLocation.locality ||
+              selectedLocation.villageTown ||
+              selectedLocation.city ||
+              "Central Locality"
             : "Central Locality",
           villageTown: selectedLocation
-            ? (selectedLocation.villageTown || selectedLocation.city || "Kolkata")
+            ? selectedLocation.villageTown || selectedLocation.city || "Kolkata"
             : "Kolkata",
-          city: selectedLocation ? (selectedLocation.city || "Kolkata") : "Kolkata",
-          district: selectedLocation ? (selectedLocation.district || selectedLocation.city || "Kolkata") : "Kolkata",
-          state: selectedLocation ? (selectedLocation.state || "West Bengal") : "West Bengal",
+          city: selectedLocation
+            ? selectedLocation.city || "Kolkata"
+            : "Kolkata",
+          district: selectedLocation
+            ? selectedLocation.district || selectedLocation.city || "Kolkata"
+            : "Kolkata",
+          state: selectedLocation
+            ? selectedLocation.state || "West Bengal"
+            : "West Bengal",
           pincode: pincode,
         },
       });
@@ -256,7 +267,6 @@ export const UserRegisterPage: React.FC = () => {
       setIsSubmitting(false);
     }
   };
-
 
   return (
     <div className="w-full min-h-[calc(100vh-140px)] flex items-center justify-center py-6 sm:py-10 px-3 sm:px-4 max-w-full overflow-x-hidden">
@@ -454,7 +464,7 @@ export const UserRegisterPage: React.FC = () => {
                         10-digit Indian mobile
                       </span>
                     </div>
-                    <div className="flex rounded-md border border-amber-300 focus-within:ring-2 focus-within:ring-brand-maroon focus-within:border-amber-400 overflow-hidden bg-white shadow-2xs">
+                    <div className="flex rounded-md border border-amber-300 focus-within:ring-2 focus-within:ring-brand-maroon overflow-hidden bg-white shadow-2xs">
                       <div className="flex items-center gap-1.5 px-3 bg-amber-50/80 border-r border-amber-200 text-xs font-bold text-stone-900 select-none shrink-0">
                         <span className="text-sm">🇮🇳</span>
                         <span>+91</span>
@@ -464,7 +474,7 @@ export const UserRegisterPage: React.FC = () => {
                         maxLength={10}
                         placeholder="98765 43210"
                         {...register("phoneNumber")}
-                        className="w-full px-3 text-xs h-11 bg-white focus:outline-none text-stone-900 placeholder:text-stone-400 font-mono tracking-wide"
+                        className="w-full px-3 text-xs h-11 bg-white focus:outline-none text-stone-900 font-mono tracking-wide"
                       />
                     </div>
                     {errors.phoneNumber && (

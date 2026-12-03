@@ -45,4 +45,15 @@ if (!parsed.success) {
   process.exit(1);
 }
 
+if (parsed.data.NODE_ENV === 'production') {
+  if (parsed.data.JWT_SECRET === 'default-super-secret-pujacircle-jwt-key') {
+    console.error('❌ JWT_SECRET must be set to a strong secret in production.');
+    process.exit(1);
+  }
+  if (parsed.data.COOKIE_SECRET === 'default-cookie-secret-key') {
+    console.error('❌ COOKIE_SECRET must be set to a strong secret in production.');
+    process.exit(1);
+  }
+}
+
 export const env = parsed.data;

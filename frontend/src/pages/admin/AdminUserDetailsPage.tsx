@@ -23,6 +23,7 @@ import { DeleteConfirmDialog } from "@/components/admin/PriestActionDialogs";
 import { BookingStatusBadge } from "@/components/booking/BookingStatusBadge";
 
 import { adminApi } from "@/api/admin.api";
+import { AdminUserDetails } from "@/types/admin.types";
 import { formatDate, formatFullDate, formatTime, formatDisplayPhone } from "@/lib/utils";
 
 /**
@@ -35,7 +36,7 @@ export const AdminUserDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
-  const [devotee, setDevotee] = useState<any | null>(null);
+  const [devotee, setDevotee] = useState<AdminUserDetails | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   // Action Dialog states

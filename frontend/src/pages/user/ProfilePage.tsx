@@ -37,7 +37,7 @@ import { formatDisplayPhone } from "@/lib/utils";
 export const ProfilePage: React.FC = () => {
   const { user, setUser } = useAuthStore();
 
-  const devoteeId = user?.id || "user-devotee-1";
+  const devoteeId = user?.id || "";
 
   const [addressCount, setAddressCount] = useState<number>(0);
   const [bookingCount, setBookingCount] = useState<number>(0);
@@ -50,9 +50,8 @@ export const ProfilePage: React.FC = () => {
   const [fullName, setFullName] = useState<string>(user?.name || "Devotee");
   const [isSavingProfile, setIsSavingProfile] = useState<boolean>(false);
 
-  const email = user?.email || "devotee@pujacircle.com";
-  const phoneNumber =
-    formatDisplayPhone(user?.phoneNumber) || "+91 98765 43210";
+  const email = user?.email || "Not provided";
+  const phoneNumber = formatDisplayPhone(user?.phoneNumber) || "Not provided";
 
   useEffect(() => {
     if (user?.name) {
@@ -64,6 +63,7 @@ export const ProfilePage: React.FC = () => {
   }, [user]);
 
   useEffect(() => {
+    if (!devoteeId) return;
     async function loadDevoteeStats() {
       try {
         const [addrList, bookList] = await Promise.all([
@@ -95,7 +95,7 @@ export const ProfilePage: React.FC = () => {
         month: "long",
         year: "numeric",
       })
-    : "January 2026";
+    : "Member";
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import { markDayOffSchema, blockHoursSchema } from '@/schemas/availability.schema.js';
+import { markDayOffSchema, blockHoursSchema, slotsQuerySchema } from '@/schemas/availability.schema.js';
+import { priestFilterParamsSchema } from '@/schemas/priest.schema.js';
+import { createBookingSchema } from '@/schemas/booking.schema.js';
+import { stripPinPrefix } from '@/utils/format.util.js';
 import {
   AvailabilityService,
   parseISTDateTime,
@@ -73,6 +76,35 @@ async function runTests() {
   assert.equal(geoService.areDistrictsEquivalent('Kolkata', 'Calcutta'), true);
   assert.equal(geoService.areDistrictsEquivalent('Gurugram', 'Gurgaon'), true);
   assert.equal(geoService.areDistrictsEquivalent('Kolkata', 'Mumbai'), false);
+
+  // Test 6: PIN prefix stripping utility
+  console.log('✔ Test 6: stripPinPrefix helper formatting');
+  assert.equal(stripPinPrefix('700001 - B.B.D. Bagh'), 'B.B.D. Bagh');
+  assert.equal(stripPinPrefix('700091: Salt Lake'), 'Salt Lake');
+  assert.equal(stripPinPrefix('Howrah'), 'Howrah');
+
+  // Test 7: slotsQuerySchema & priestFilterParamsSchema UUID validation
+  console.log('✔ Test 7: slotsQuerySchema & priestFilterParamsSchema validations');
+  const validSlotsQuery = slotsQuerySchema.parse({ date: '2026-11-05', duration: '90' });
+  assert.equal(validSlotsQuery.duration, 90);
+  assert.throws(() => slotsQuerySchema.parse({ date: '05-11-2026' }), /YYYY-MM-DD/);
+  assert.throws(() => priestFilterParamsSchema.parse({ catalogId: 'not-a-uuid' }), /Invalid catalog ID/);
+
+  // Test 8: createBookingSchema validations
+  console.log('✔ Test 8: createBookingSchema validations');
+  const sampleUuid = '11111111-1111-4111-8111-111111111111';
+  const validBooking = createBookingSchema.parse({
+    priestId: sampleUuid,
+    priestServiceId: sampleUuid,
+    addressId: sampleUuid,
+    bookingDate: '2026-11-10',
+  });
+  assert.equal(validBooking.bookingDate, '2026-11-10');
+  assert.throws(() => createBookingSchema.parse({
+    priestId: 'bad-id',
+    addressId: sampleUuid,
+    bookingDate: '2026-11-10',
+  }), /Invalid Priest ID/);
 
   console.log('\n🎉 ALL PUJACIRCLE LOGIC TESTS PASSED SUCCESSFULLY! (100% OK)\n');
 }

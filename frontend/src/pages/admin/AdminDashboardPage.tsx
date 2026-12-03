@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { adminApi } from '@/api/admin.api';
 import { catalogApi } from '@/api/catalog.api';
+import { AdminDashboardStats } from '@/types/admin.types';
 import { StatCard } from '@/components/common/StatCard';
 import {
   Users,
@@ -22,7 +23,7 @@ import {
 // 5. Total Purohits
 // Full management tables removed (managed under /admin/priests and /admin/users).
 export const AdminDashboardPage: React.FC = () => {
-  const [stats, setStats] = useState<any>(null);
+  const [stats, setStats] = useState<AdminDashboardStats | null>(null);
   const [catalogSize, setCatalogSize] = useState<number>(0);
 
   useEffect(() => {
@@ -72,9 +73,9 @@ export const AdminDashboardPage: React.FC = () => {
         <StatCard
           label="Pending Priest Approvals"
           value={stats?.pendingPriests ?? 0}
-          subtext={stats?.pendingPriests > 0 ? 'Applications awaiting credential audit' : 'Queue clear'}
+          subtext={(stats?.pendingPriests ?? 0) > 0 ? 'Applications awaiting credential audit' : 'Queue clear'}
           icon={Clock}
-          accentColor={stats?.pendingPriests > 0 ? 'red' : 'emerald'}
+          accentColor={(stats?.pendingPriests ?? 0) > 0 ? 'red' : 'emerald'}
         />
 
         <StatCard

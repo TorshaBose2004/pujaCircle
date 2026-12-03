@@ -7,8 +7,9 @@ import { CreateBookingInput, RatingInput } from '@/schemas/booking.schema.js';
 import { AppError } from '@/utils/AppError.js';
 import { availabilityService, parseISTDateTime, toISTDateString, toISTTimeString } from '@/services/availability.service.js';
 import { resolvePriestProfileId, areDistrictsEquivalent } from '@/services/priest.service.js';
-import { BookingViewModel } from '@/views/booking.view.js';
+import { BookingViewModel, toBookingViewModel } from '@/views/booking.view.js';
 import { getPagination } from '@/utils/pagination.js';
+import { stripPinPrefix } from '@/utils/format.util.js';
 import { brevoEmailService } from '@/services/email.service.js';
 
 function addMinutesToTime(time: string, minutes: number): string {
@@ -40,60 +41,7 @@ type RawBookingRecord = typeof bookings.$inferSelect & {
 export class BookingService {
   // Format raw database record and joins into consistent BookingViewModel
   private formatBookingResponse(b: RawBookingRecord): BookingViewModel {
-    return {
-      id: b.id,
-      bookingReference: b.bookingReference,
-      userId: b.userId,
-      priestId: b.priestId,
-      serviceName: b.serviceName,
-      servicePrice: b.servicePrice,
-      totalPrice: b.totalPrice,
-      bookingDate: b.bookingDate,
-      startTime: b.startTime,
-      endTime: b.endTime,
-      status: b.status,
-      paymentStatus: b.paymentStatus,
-      specialInstructions: b.specialInstructions,
-      completionCode: b.completionCode,
-      rejectionReason: b.rejectionReason,
-      cancellationReason: b.cancellationReason,
-      cancelledBy: b.cancelledBy,
-      rating: b.rating,
-      review: b.review,
-      scheduledDate: b.scheduledDate,
-      cancelledAt: b.cancelledAt,
-      completedAt: b.completedAt,
-      createdAt: b.createdAt ? new Date(b.createdAt).toISOString() : new Date().toISOString(),
-      updatedAt: b.updatedAt ? new Date(b.updatedAt).toISOString() : undefined,
-      priest: b.priestProfile
-        ? {
-            id: b.priestProfile.id,
-            displayName: b.priestProfile.user?.name || 'Assigned Purohit',
-            fullName: b.priestProfile.user?.name || 'Assigned Purohit',
-            phoneNumber: b.priestProfile.user?.phoneNumber,
-            email: b.priestProfile.user?.email || undefined,
-            profileImageUrl: b.priestProfile.profileImageUrl || b.priestProfile.user?.avatarUrl || '',
-            avatarUrl: b.priestProfile.profileImageUrl || b.priestProfile.user?.avatarUrl || '',
-          }
-        : undefined,
-      ritual: b.catalog || undefined,
-      slot: {
-        startTime: b.startTime,
-        endTime: b.endTime,
-      },
-      venueAddressSnapshot: b.address || undefined,
-      address: b.address || undefined,
-      userName: b.user?.name,
-      userPhone: b.user?.phoneNumber,
-      user: b.user
-        ? {
-            id: b.user.id,
-            name: b.user.name,
-            phoneNumber: b.user.phoneNumber,
-            email: b.user.email || undefined,
-          }
-        : undefined,
-    };
+    return toBookingViewModel(b);
   }
 
   // Query bookings with optional devotee and priest filters
@@ -213,9 +161,7 @@ export class BookingService {
       const cleanVenuePin = addr.pincode.trim().replace(/\D/g, '');
       const priestHomePin = (priestProfile.pincode || '').trim().replace(/\D/g, '');
       const rawAreas: string[] = priestProfile.serviceAreas || [];
-      const cleanAreas = rawAreas.map((a) =>
-        String(a).replace(/^\d{6}\s*[-–—:]\s*/, '').trim().toLowerCase()
-      ).filter(Boolean);
+      const cleanAreas = rawAreas.map((a) => stripPinPrefix(a).toLowerCase()).filter(Boolean);
       const rawAreasStr = JSON.stringify(rawAreas).toLowerCase();
 
       // 1. Same home PIN

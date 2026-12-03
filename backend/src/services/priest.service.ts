@@ -12,8 +12,9 @@ import {
 import { cloudinaryService } from '@/services/cloudinary.service.js';
 import { toISTDateString, toISTTimeString } from '@/services/availability.service.js';
 import { AppError } from '@/utils/AppError.js';
-import { PriestViewModel, PriestServiceViewModel } from '@/views/priest.view.js';
+import { PriestViewModel, PriestServiceViewModel, toPriestViewModel } from '@/views/priest.view.js';
 import { getPagination } from '@/utils/pagination.js';
+import { stripPinPrefix } from '@/utils/format.util.js';
 import { geoService, normalizeDistrictTokens, areDistrictsEquivalent } from '@/services/geo.service.js';
 
 // Re-export district helpers for any callers relying on priest.service
@@ -362,35 +363,7 @@ export class PriestService {
 
   // Helper to format consistent PriestViewModel records across queries
   private formatPriestViewModel(p: any, services?: any[]): PriestViewModel {
-    const cleanedAreas = (p.serviceAreas || [])
-      .map((a: string) => String(a).replace(/^\d{6}\s*[-–—:]\s*/, '').trim())
-      .filter(Boolean);
-
-    const formatted: PriestViewModel = {
-      ...p,
-      serviceAreas: Array.from(new Set(cleanedAreas)),
-      isPhoneVerified: true,
-      rating: Number(p.rating || 0),
-      completedPujas: Number(p.completedPujas || 0),
-      createdAt: p.createdAt ? new Date(p.createdAt).toISOString() : new Date().toISOString(),
-    };
-
-    if (services) {
-      formatted.services = services.map((s) => ({
-        id: s.id,
-        priestId: s.priestId,
-        serviceName: s.serviceName,
-        price: s.price,
-        category: s.category,
-        samagriList: s.samagriList,
-        isActive: s.isActive,
-        isCustom: s.isCustom,
-        pujaCatalogId: s.pujaCatalogId,
-        durationMinutes: s.durationMinutes,
-      }));
-    }
-
-    return formatted;
+    return toPriestViewModel(p, services);
   }
 
   // Retrieve current authenticated priest profile
@@ -465,7 +438,7 @@ export class PriestService {
       profileUpdates.serviceAreas = Array.from(
         new Set(
           profileUpdates.serviceAreas
-            .map((area: string) => String(area).replace(/^\d{6}\s*[-–—:]\s*/, '').trim())
+            .map((area: string) => stripPinPrefix(area))
             .filter(Boolean)
         )
       );
