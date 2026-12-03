@@ -42,14 +42,17 @@ export const ProfilePage: React.FC = () => {
   const [addressCount, setAddressCount] = useState<number>(0);
   const [bookingCount, setBookingCount] = useState<number>(0);
 
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(user?.avatarUrl || null);
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(
+    user?.avatarUrl || null,
+  );
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [fullName, setFullName] = useState<string>(user?.name || "Devotee");
   const [isSavingProfile, setIsSavingProfile] = useState<boolean>(false);
 
   const email = user?.email || "devotee@pujacircle.com";
-  const phoneNumber = formatDisplayPhone(user?.phoneNumber) || "+91 98765 43210";
+  const phoneNumber =
+    formatDisplayPhone(user?.phoneNumber) || "+91 98765 43210";
 
   useEffect(() => {
     if (user?.name) {
@@ -111,7 +114,9 @@ export const ProfilePage: React.FC = () => {
         setUser({ ...user, avatarUrl: dataUrl });
       }
       try {
-        const res = await userApi.updateProfile(devoteeId, { avatarUrl: dataUrl });
+        const res = await userApi.updateProfile(devoteeId, {
+          avatarUrl: dataUrl,
+        });
         const finalUrl = res?.data?.avatarUrl || dataUrl;
         setAvatarUrl(finalUrl);
         if (user) {
@@ -156,7 +161,9 @@ export const ProfilePage: React.FC = () => {
 
     setIsSavingProfile(true);
     try {
-      const res = await userApi.updateProfile(devoteeId, { name: parseResult.data.fullName });
+      const res = await userApi.updateProfile(devoteeId, {
+        name: parseResult.data.fullName,
+      });
 
       if (res.success && res.data) {
         setUser({
@@ -319,13 +326,13 @@ export const ProfilePage: React.FC = () => {
           <TabsList className="bg-amber-100/60 p-1 rounded-lg border border-amber-300 w-full sm:w-auto inline-flex">
             <TabsTrigger
               value="general"
-              className="text-xs font-bold py-2 px-4 rounded-md data-[state=active]:bg-white data-[state=active]:text-[#780016] data-[state=active]:shadow-xs text-stone-700 cursor-pointer"
+              className="text-xs font-bold py-2 px-4 rounded-md data-[state=active]:bg-white data-[state=active]:text-[#780016] data-[state=active]:shadow-xs cursor-pointer"
             >
               General Information
             </TabsTrigger>
             <TabsTrigger
               value="security"
-              className="text-xs font-bold py-2 px-4 rounded-md data-[state=active]:bg-white data-[state=active]:text-[#780016] data-[state=active]:shadow-xs text-stone-700 cursor-pointer"
+              className="text-xs font-bold py-2 px-4 rounded-md data-[state=active]:bg-white data-[state=active]:text-[#780016] data-[state=active]:shadow-xs cursor-pointer"
             >
               Security & Credentials
             </TabsTrigger>
@@ -382,8 +389,8 @@ export const ProfilePage: React.FC = () => {
                       />
                     </div>
                     <p className="text-[11px] text-stone-500">
-                      Primary email address is verified and permanently linked to
-                      your account.
+                      Primary email address is verified and permanently linked
+                      to your account.
                     </p>
                   </div>
 
@@ -416,7 +423,9 @@ export const ProfilePage: React.FC = () => {
                   className="bg-[#780016] hover:bg-red-800 text-white font-bold border border-amber-400 w-full sm:w-auto h-11 px-6 text-xs rounded-md shadow-xs cursor-pointer puja-btn-tap"
                 >
                   <Save className="w-4 h-4 mr-2" />
-                  {isSavingProfile ? "Saving Changes..." : "Save Profile Details"}
+                  {isSavingProfile
+                    ? "Saving Changes..."
+                    : "Save Profile Details"}
                 </Button>
               </form>
             </div>
@@ -428,7 +437,11 @@ export const ProfilePage: React.FC = () => {
               title="Account Security & Credentials"
               description="Update your devotee account password and ensure your sacred reservation records remain protected."
               buttonLabel="Update Devotee Password"
-              onUpdatePassword={async ({ currentPassword, newPassword, confirmPassword }) => {
+              onUpdatePassword={async ({
+                currentPassword,
+                newPassword,
+                confirmPassword,
+              }) => {
                 return userApi.changePassword({
                   currentPassword,
                   newPassword,

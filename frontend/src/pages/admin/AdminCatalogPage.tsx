@@ -1,5 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { Plus, Search, Filter, Trash2, Loader2, AlertTriangle } from "lucide-react";
+import {
+  Plus,
+  Search,
+  Filter,
+  Trash2,
+  Loader2,
+  AlertTriangle,
+} from "lucide-react";
 import { PujaCatalogEntry } from "@/types/catalog.types";
 import { catalogApi } from "@/api/catalog.api";
 import { toast } from "sonner";
@@ -33,20 +40,26 @@ export const AdminCatalogPage: React.FC = () => {
 
   // Modal states for Create / Edit
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingEntry, setEditingEntry] = useState<PujaCatalogEntry | null>(null);
+  const [editingEntry, setEditingEntry] = useState<PujaCatalogEntry | null>(
+    null,
+  );
 
   // Custom Delete Modal State
-  const [entryToDelete, setEntryToDelete] = useState<{ id: string; name: string } | null>(null);
+  const [entryToDelete, setEntryToDelete] = useState<{
+    id: string;
+    name: string;
+  } | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const normalizeCat = (c: string) => (c || "").toLowerCase().replace(/[\s_-]+/g, "");
+  const normalizeCat = (c: string) =>
+    (c || "").toLowerCase().replace(/[\s_-]+/g, "");
 
   const filteredCatalog = catalog.filter((entry) => {
     const matchesSearch =
       entry.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       entry.deity.toLowerCase().includes(searchQuery.toLowerCase()) ||
       entry.intentTags.some((tag) =>
-        tag.toLowerCase().includes(searchQuery.toLowerCase())
+        tag.toLowerCase().includes(searchQuery.toLowerCase()),
       );
 
     const matchesCategory =
@@ -119,7 +132,8 @@ export const AdminCatalogPage: React.FC = () => {
               Vedic Puja Catalog
             </h1>
             <p className="text-xs text-stone-600 mt-1 leading-relaxed">
-              Standardized ritual definitions, authentic samagri lists, and vidhi steps for Purohit offerings.
+              Standardized ritual definitions, authentic samagri lists, and
+              vidhi steps for Purohit offerings.
             </p>
           </div>
         </div>
@@ -143,7 +157,7 @@ export const AdminCatalogPage: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by ceremony name, presiding deity, or intent tag..."
-            className="w-full pl-10 pr-4 py-2 text-xs rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-white"
+            className="w-full pl-10 pr-4 py-2 text-xs rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white"
           />
         </div>
 
@@ -220,16 +234,20 @@ export const AdminCatalogPage: React.FC = () => {
               </DialogTitle>
             </div>
             <DialogDescription className="text-xs text-stone-600 leading-relaxed pt-1">
-              Are you sure you want to remove{' '}
-              <strong className="text-stone-900 font-semibold">"{entryToDelete?.name}"</strong> from the central catalog?
-              Priests will no longer be able to select and offer this ceremony.
+              Are you sure you want to remove{" "}
+              <strong className="text-stone-900 font-semibold">
+                "{entryToDelete?.name}"
+              </strong>{" "}
+              from the central catalog? Priests will no longer be able to select
+              and offer this ceremony.
             </DialogDescription>
           </DialogHeader>
 
           <div className="p-3 bg-amber-50 rounded-lg border border-amber-200 text-xs text-amber-900 flex items-start gap-2 my-2">
             <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
             <span>
-              Existing priest offerings and completed bookings associated with this ceremony will remain preserved in historical records.
+              Existing priest offerings and completed bookings associated with
+              this ceremony will remain preserved in historical records.
             </span>
           </div>
 
