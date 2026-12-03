@@ -2,24 +2,23 @@
 
 > **"Traditional Vedic rituals, made accessible, authentic, and seamless for modern India."**
 
-PujaCircle is an enterprise-grade, full-stack web platform engineered to connect devotees with verified, Gurukul-trained Vedic Purohits (priests) for sacred home ceremonies across West Bengal and India. Built with a structured **MVC architecture** on the backend and a modern **React 19 + Tailwind CSS v4** single-page application on the frontend, PujaCircle delivers authenticated ceremonial booking, transparent priest-defined pricing, immutable price-locking snapshots, exception-based Muhurat scheduling, pure cookie-based session security, and a verified ceremony completion handshake.
+PujaCircle is a full-stack web platform connecting devotees with verified Vedic Purohits (priests) for home ceremonies across West Bengal and India. Built with a layered **Express + TypeScript + Drizzle ORM** backend and a **React 19 + Tailwind CSS v4** frontend, PujaCircle provides authenticated ceremony booking, priest-defined pricing with booking-time price snapshots, exception-based Muhurat scheduling, cookie-based session auth, and a 4-digit ceremony completion verification flow.
 
 ---
 
-## 📊 Engineering Highlights & Metrics
+## 📊 Project Snapshot
 
-| Engineering Metric | Specification / Measurement | Technical Implementation & Impact |
+| Area | Current State | Implementation Details |
 | :--- | :--- | :--- |
-| **Frontend Production Bundle** | **377.1 kB** (Main Chunk gzip: 115.9 kB) | Vite 6 + Rollup `manualChunks` splitting (`vendor-react`, `vendor-motion`, `vendor-base-ui`, `vendor-icons`) |
-| **Type Safety & Rigor** | **100% Strict TypeScript** | End-to-end type safety across backend and frontend with Zod schema validation on all API input boundaries |
-| **Code Quality Audit** | **0 Errors, 0 Warnings** | Clean compilation across `npm run typecheck:frontend`, `npm run typecheck:backend`, and production builds |
-| **Automated Test Suite** | **100% Passing (5/5)** | Automated regression tests for calendar availability, timezone parsing (`Asia/Kolkata`), and district normalization |
-| **Session Security Model** | **Pure Cookie Architecture (7-Day TTL)** | 100% free of insecure `localStorage` auth tokens; HTTP-only & client cookies with 7-day expiration and CSRF protection |
-| **Database Encryption & SSL** | **Enforced TLS/SSL Pooling** | Parameterized SQL queries via Drizzle ORM; explicit `ssl: 'require'` for cloud connection poolers |
-| **Transactional Email Engine** | **Brevo REST API v3** | Port-agnostic HTTPS email delivery (Render-safe; eliminates blocked outbound SMTP ports 25/465/587) |
-| **Media Cloud Storage** | **Cloudinary Direct Upload** | Secure signed media uploads & automated asset lifecycle management (< 2MB file size guard) |
-| **Muhurat Scheduling Engine** | **Dynamic Exception Windows** | Working-hours window calculation subtracting full-day leaves, partial blackouts, and active ceremony bookings |
-| **Dakshina Settlement Model** | **Offline Cash & Completion Handshake** | Immutable price snapshot locking at booking; 4-digit completion code verification protects devotee & priest |
+| **Frontend Production Bundle** | **~378.5 kB** (Main Chunk gzip: 116.3 kB) | Vite 6 + Rollup `manualChunks` splitting (`vendor-react`, `vendor-motion`, `vendor-base-ui`, `vendor-icons`) |
+| **Type Safety & Validation** | **Strict TypeScript + Zod** | `tsc --noEmit` across backend and frontend with Zod schema validation on API boundaries and forms |
+| **Backend Logic Tests** | **8/8 Passing** | Unit tests in `backend/src/tests/availability.test.ts` covering schemas, `Asia/Kolkata` helpers, district normalization, and PIN formatting |
+| **Session Auth** | **Cookie + Bearer Auth (7-Day TTL)** | `httpOnly` `access_token` + `pc_token` cookies (`withCredentials: true`) with 7-day JWT expiration |
+| **Database & ORM** | **PostgreSQL + Drizzle ORM** | Parameterized queries via Drizzle ORM and `postgres.js` pooling (`ssl: 'require'` in production/cloud) |
+| **Transactional Email** | **Brevo REST API v3** | HTTPS email delivery with 10s timeout (avoids blocked outbound SMTP ports) |
+| **Media Uploads** | **Cloudinary SDK** | Server-side & signed media uploads with 2 MB size and magic-byte validation |
+| **Muhurat Scheduling** | **Working Hours + Exceptions** | Working-hours window calculation subtracting full-day leaves, blackout hours, and active bookings |
+| **Dakshina Settlement** | **Offline Cash + 4-Digit Code** | Price snapshot saved at booking time; 4-digit completion code verified by priest upon ceremony completion |
 
 ---
 
@@ -553,7 +552,7 @@ PujaCircle operates as an independent, cloud-deployable full-stack application. 
 3. **Operations Staff (`ADMIN`)**: Platform governance team. Capabilities: priest background credential verification, profile approval/rejection, user account moderation/banning, sacred catalog management, and platform analytics.
 
 #### 2.3 General Constraints
-* **Layout Discipline**: Strict **100% Flexbox layout** architecture (zero CSS Grid layouts) across all application viewports.
+* **Responsive Layout**: Responsive Flexbox and CSS Grid layouts across desktop and mobile viewports.
 * **Timezone Invariance**: All Muhurat date/time computations are anchored to `Asia/Kolkata` (IST) regardless of the client machine's local clock.
 * **12-Hour Notice Window**: Booking requests submitted with less than 12 hours notice prior to the start slot are rejected by system policy.
 * **Address Quota**: Devotees may store a maximum of two primary ceremony sanctums (addresses).
@@ -613,20 +612,15 @@ PujaCircle operates as an independent, cloud-deployable full-stack application. 
 * **API Protection**: Helmet security headers, rate limiting (general: 100 req/15min, auth: 20 req/15min, OTP: 5 req/10min), strict CORS credentials matching.
 * **SQL Injection Immunity**: Zero raw string concatenation in SQL queries; all database operations use Drizzle ORM parameterized queries.
 
-#### 4.2 Performance & Responsiveness
-* **API Latency**: 95% of standard read endpoints (`/catalog`, `/priests`, `/availability`) respond within < 150ms under normal load.
-* **Frontend Bundle**: Production main bundle chunk maintained under 400 kB (currently **377.1 kB**) with aggressive code splitting.
-* **First Contentful Paint (FCP)**: Sub-1.2s on standard 4G networks.
-
-#### 4.3 Availability & Reliability
-* **System Uptime**: 99.9% target operational availability with graceful shutdown handling on `SIGTERM` / `SIGINT`.
-* **Fault Isolation**: Centralized `AppError` and global error handling prevent database schema details or stack traces from leaking to client responses.
+#### 4.2 Performance & Reliability
+* **Frontend Bundle**: Production main bundle chunk is ~378.5 kB (116.3 kB gzipped) using lazy-loaded routes and Rollup vendor chunking.
+* **Graceful Lifecycle & Error Isolation**: Graceful shutdown handling on `SIGTERM` / `SIGINT`, and centralized `AppError` / global error middleware preventing raw database errors or stack traces from leaking to clients.
 
 ---
 
 ## 🛡️ Core Architectural Principles & Business Rules
 
-1. **Strict MVC Pattern**: The backend adheres strictly to the Model-View-Controller pattern. Models define Drizzle ORM entities, Controllers handle HTTP transport, Services execute domain logic and calculations, Repositories provide query encapsulation, and ViewModels sanitize outgoing JSON payloads.
+1. **Layered Express Architecture**: Routes delegate to Controllers, Services execute domain logic and database transactions, Drizzle Models define tables and relations, and ViewModels format outgoing JSON payloads.
 2. **Pure Cookie Authentication (Zero localStorage)**: Authentication tokens are stored exclusively in secure browser cookies with a 1-week (7-day) TTL. Cross-origin credential sharing uses `withCredentials: true` with strict CORS policies.
 3. **Immutable Price Snapshots**: Priests configure individual pricing per ritual offering. When a devotee requests a ceremony, the price is snapshot-locked into the booking record (`servicePrice` and `totalPrice`). Any future price adjustments by the priest never alter ongoing or past bookings.
 4. **4-Digit Completion Handshake**: When a ceremony is confirmed, an authentic cryptographically random 4-digit code is generated and displayed **only to the devotee**. The priest must enter this code upon performing the vidhi to mark the ceremony `COMPLETED`.
@@ -644,7 +638,7 @@ PujaCircle operates as an independent, cloud-deployable full-stack application. 
 - **Build Tooling**: Vite 6 + Rollup Manual Chunk Splitting
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite` + `@plugin "tailwindcss-animate"`)
 - **UI Primitives**: `@base-ui/react` (Headless accessible primitives) + Lucide React icons
-- **Typography**: `@fontsource/fraunces` (Sacred Serif headings) + `@fontsource/inter` (Clean Sans body)
+- **Typography**: `Lora` (Serif headings) + `Plus Jakarta Sans` (Sans-serif UI) + `Noto Sans Devanagari` (Sanskrit text)
 - **Motion & Animations**: Framer Motion with app-wide reduced-motion support
 - **Routing**: React Router v7 with declarative role guards (`RoleRouteGuard`, `GuestOnlyRoute`, `PublicRouteGuard`)
 - **State Management**: Zustand (Session & Client state store)
@@ -683,11 +677,11 @@ PujaCircle operates as an independent, cloud-deployable full-stack application. 
 | **Bookings** | `POST` | `/api/v1/bookings/:id/reject` | Purohit rejects booking (reason required) | Yes (Priest) |
 | **Bookings** | `POST` | `/api/v1/bookings/:id/cancel` | Cancel ceremony (devotee or priest) | Yes |
 | **Bookings** | `POST` | `/api/v1/bookings/:id/complete` | Verify 4-digit code & complete ceremony | Yes (Priest) |
-| **Bookings** | `POST` | `/api/v1/bookings/rating` | Submit 1–5 star verified ceremony review | Yes (User) |
+| **Bookings** | `POST` | `/api/v1/bookings/:id/rating` | Submit 1–5 star verified ceremony review | Yes (User) |
 | **Priests** | `GET` | `/api/v1/priests` | Public directory search with locality/city filters | No |
 | **Priests** | `GET` | `/api/v1/priests/:id` | Public verified Purohit profile dossier | No |
 | **Priests** | `GET` | `/api/v1/priests/me/profile` | Retrieve active priest workspace profile | Yes (Priest) |
-| **Priests** | `PUT` | `/api/v1/priests/profile` | Update priest bio, languages, and settlement UPI | Yes (Priest) |
+| **Priests** | `PUT` | `/api/v1/priests/me/profile` | Update priest bio, languages, and profile details | Yes (Priest) |
 | **Availability**| `GET` | `/api/v1/availability/slots` | Calculate dynamic Muhurat slots for date | No |
 | **Availability**| `POST` | `/api/v1/availability/day-off` | Mark full-day leave on calendar | Yes (Priest) |
 | **Availability**| `POST` | `/api/v1/availability/block-hours` | Mark partial-day blackout window | Yes (Priest) |
@@ -719,6 +713,7 @@ pujaCircle/
 │   │   │   ├── legal/            # Terms, privacy, and cookie policy modals
 │   │   │   ├── priest/           # Service form, block time, complete booking modals
 │   │   │   └── ui/               # Base UI primitives (dialog, sheet, select, tabs, button)
+│   │   ├── hooks/                # Custom hooks (usePincodeLookup.ts)
 │   │   ├── lib/                  # Utilities (cookies, errorHandler, availabilityUtils, config)
 │   │   ├── motion/               # Framer Motion animation variants & accessibility
 │   │   ├── pages/                # Modular page orchestrators (Devotee, Priest, Admin)
@@ -730,21 +725,20 @@ pujaCircle/
 │   ├── tsconfig.json
 │   └── vite.config.ts
 │
-├── backend/                      # Express 4 + Drizzle ORM MVC Backend
+├── backend/                      # Express 4 + Drizzle ORM Backend
 │   ├── drizzle/                  # Drizzle SQL migrations
 │   ├── src/
-│   │   ├── config/               # Environment validation (env.ts), Cloudinary, Supabase
-│   │   ├── controllers/          # Controllers (auth, admin, user, priest, booking, catalog)
-│   │   ├── db/                   # Database client (index.ts) with SSL pooling & seed script
+│   │   ├── config/               # Environment validation (env.ts) and Cloudinary config
+│   │   ├── controllers/          # Controllers (auth, admin, user, priest, booking, catalog, geo, media)
+│   │   ├── db/                   # Database client (index.ts) with SSL pooling
 │   │   ├── middlewares/          # Auth, role-based guard, rate limiters, validation, global error
 │   │   ├── models/               # Drizzle table definitions & entity relations
-│   │   ├── repositories/         # Canonical data access helpers (priest.repository.ts)
 │   │   ├── routes/               # Modular Express routers (11 domain subrouters)
 │   │   ├── schemas/              # Zod input validation schemas
 │   │   ├── services/             # Business logic layer (auth, booking, availability, priest, admin)
 │   │   ├── tests/                # Automated backend tests (availability.test.ts)
 │   │   ├── types/                # Express request extensions & role types
-│   │   ├── utils/                # AppError, pagination helpers, auth utilities
+│   │   ├── utils/                # AppError, pagination, formatters, auth utilities
 │   │   ├── views/                # Presentation ViewModels & JSON serializers
 │   │   ├── app.ts                # Express application factory & middleware stack
 │   │   └── server.ts             # Server entry point & graceful shutdown
@@ -826,9 +820,6 @@ VITE_API_BASE_URL=http://localhost:5000/api/v1
 # Push schema directly to PostgreSQL database via Drizzle Kit:
 cd backend
 npm run db:push
-
-# (Optional) Seed the database with catalog pujas and sample accounts:
-npm run db:seed
 cd ..
 ```
 
@@ -858,15 +849,16 @@ npm run build
 
 ## 🎨 Sacred Vedic Design System
 
-PujaCircle adheres to an intentional, culturally resonant design system defined in `frontend/src/index.css`:
+PujaCircle uses a centralized theme token system defined in `frontend/src/index.css`:
 
-* **Sacred Vermilion / Maroon (`#780016` / `#991B1B`)**: Vedic heritage, sacred sanctity, and auspicious authority.
-* **Haldi Gold (`amber-600` / `amber-700`)**: Divine illumination, sacred turmeric, and prosperity.
-* **Chandan Cream (`#FAF7F2` / `amber-50`)**: Clean, calm, temple-canvas readability.
+* **Brand Maroon (`--brand-maroon`: `#780016`, `--brand-crimson`: `#991B1B`)**: Primary brand accents, headers, and action buttons.
+* **Sacred Gold (`--brand-gold`: `#C59A3F`)**: Borders, badges, and highlights.
+* **Warm Ivory (`--background` / `--brand-ivory`: `#FAF7F2`)**: Main page canvas.
 * **Typography**:
-  - Headings & Ceremonies: **Fraunces** (`--font-serif` / variable serif)
-  - UI Controls, Timelines & Data: **Inter** (`--font-sans` / clean modern sans-serif)
-* **Layout Rule**: 100% Flexbox layout architecture across all screens for seamless responsiveness and zero grid collisions.
+  - Headings & Ceremonies: **Lora** (`--font-serif`)
+  - UI Controls, Timelines & Data: **Plus Jakarta Sans** (`--font-sans`)
+  - Sanskrit Shlokas: **Noto Sans Devanagari**
+* **Layout**: Responsive Flexbox and CSS Grid layouts across desktop and mobile viewports.
 
 ---
 
