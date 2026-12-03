@@ -45,6 +45,7 @@ export class BrevoEmailService {
             'api-key': this.apiKey,
             'content-type': 'application/json',
           },
+          signal: AbortSignal.timeout(10000),
           body: JSON.stringify({
             sender: {
               name: this.senderName,
@@ -63,15 +64,16 @@ export class BrevoEmailService {
           return { success: true, messageId: data.messageId };
         } else {
           console.warn(`[BREVO NOTICE] Failed to send ${payload.logLabel} via Brevo API:`, data.message || JSON.stringify(data));
+          return { success: false };
         }
       } catch (err: any) {
         console.warn(`[BREVO EXCEPTION] Failed to connect to Brevo API:`, err.message);
+        return { success: false };
       }
     } else {
       console.log(payload.fallbackLogMessage || `ℹ️ Brevo: BREVO_API_KEY not configured. Dispatched ${payload.logLabel} to ${cleanEmail} (Simulated).`);
+      return { success: true };
     }
-
-    return { success: true };
   }
 
   /**

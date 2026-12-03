@@ -280,8 +280,8 @@ export class PriestService {
     return records.map((p) => this.formatPriestViewModel(p, servicesByPriest.get(p.id) || []));
   }
 
-  // Retrieve a single priest public profile with configured services
-  async getPriestById(priestId: string): Promise<PriestViewModel | null> {
+  // Retrieve a single priest profile with configured services
+  async getPriestById(priestId: string, options?: { publicOnly?: boolean }): Promise<PriestViewModel | null> {
     const [record] = await db
       .select({
         id: priestProfiles.id,
@@ -318,7 +318,15 @@ export class PriestService {
       })
       .from(priestProfiles)
       .innerJoin(users, eq(priestProfiles.userId, users.id))
-      .where(or(eq(priestProfiles.id, priestId), eq(priestProfiles.userId, priestId)))
+      .where(
+        options?.publicOnly
+          ? and(
+              or(eq(priestProfiles.id, priestId), eq(priestProfiles.userId, priestId)),
+              eq(priestProfiles.approvalStatus, 'APPROVED'),
+              eq(users.accountStatus, 'ACTIVE')
+            )
+          : or(eq(priestProfiles.id, priestId), eq(priestProfiles.userId, priestId))
+      )
       .limit(1);
 
     if (!record) return null;
@@ -342,7 +350,14 @@ export class PriestService {
       .leftJoin(pujaCatalog, eq(priestServices.pujaCatalogId, pujaCatalog.id))
       .where(eq(priestServices.priestId, record.id));
 
-    return this.formatPriestViewModel(record, services);
+    const viewModel = this.formatPriestViewModel(record, services);
+    if (options?.publicOnly) {
+      delete (viewModel as any).phoneNumber;
+      delete (viewModel as any).email;
+      delete (viewModel as any).banReason;
+      delete (viewModel as any).rejectionReason;
+    }
+    return viewModel;
   }
 
   // Helper to format consistent PriestViewModel records across queries
@@ -398,39 +413,15 @@ export class PriestService {
     // 1. Handle Cloudinary Upload & Avatar Sync for users + priestProfiles tables
     if (profileImageUrl !== undefined) {
       const oldImageUrl = existing.profileImageUrl || existing.avatarUrl;
-
-      if (typeof profileImageUrl === 'string' && profileImageUrl.trim().length > 0) {
-        const trimmed = profileImageUrl.trim();
-
-        // Case A: Base64 Data URI from file picker -> Upload to Cloudinary
-        if (trimmed.startsWith('data:image/') || trimmed.startsWith('data:')) {
-          try {
-            const uploadResult = await cloudinaryService.uploadImage(trimmed, 'pujacircle/priests');
-            finalImageUrl = uploadResult.secure_url || uploadResult.url;
-          } catch (uploadError: any) {
-            console.error('[PriestService] Cloudinary avatar upload failed:', uploadError);
-            throw new AppError(500, 'Failed to upload profile picture to cloud storage.');
-          }
-        }
-        // Case B: Already a hosted URL (e.g. from Cloudinary or external)
-        else if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
-          finalImageUrl = trimmed;
-        }
-
-        // Cleanup: Purge previous image from Cloudinary if different
-        if (oldImageUrl && oldImageUrl.startsWith('http') && oldImageUrl !== finalImageUrl) {
-          await cloudinaryService.deleteImageByUrl(oldImageUrl).catch((err) => {
-            console.warn('[PriestService] Failed to clean up previous Cloudinary asset:', err);
-          });
-        }
-      } else {
-        // Case C: Photo removed (empty string or null) -> Clean up Cloudinary
-        if (oldImageUrl && oldImageUrl.startsWith('http')) {
-          await cloudinaryService.deleteImageByUrl(oldImageUrl).catch((err) => {
-            console.warn('[PriestService] Failed to clean up previous Cloudinary asset:', err);
-          });
-        }
-        finalImageUrl = null;
+      try {
+        finalImageUrl = await cloudinaryService.processAvatarUpload(
+          profileImageUrl,
+          oldImageUrl,
+          'pujacircle/priests'
+        );
+      } catch (uploadError: any) {
+        console.error('[PriestService] Cloudinary avatar upload failed:', uploadError);
+        throw new AppError(500, 'Failed to upload profile picture to cloud storage.');
       }
 
       // Sync to priest_profiles table (profile_image_url defaults to empty string)

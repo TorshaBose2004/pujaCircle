@@ -7,6 +7,7 @@ import {
 import { PincodeLookupResponse } from '@/types/address.types';
 import { apiClient } from '@/api/client';
 import { catalogApi } from '@/api/catalog.api';
+import { geoApi } from '@/api/geo.api';
 import { userApi } from '@/api/user.api';
 import { logAppError, getUserFriendlyErrorMessage } from '@/lib/errorHandler';
 import { CalculatedSlot } from '@/lib/availabilityUtils';
@@ -14,11 +15,17 @@ import { CalculatedSlot } from '@/lib/availabilityUtils';
 // Frontend API service for Purohit profiles, rituals, services, and availability slots
 export const priestApi = {
   // Public Approved Priests listing
-  getPriests: async (params?: PriestFilterParams): Promise<Priest[]> => {
+  getPriests: async (
+    params?: PriestFilterParams,
+    options?: { signal?: AbortSignal }
+  ): Promise<Priest[]> => {
     try {
-      const res = await apiClient.get('/priests', { params });
+      const res = await apiClient.get('/priests', { params, signal: options?.signal });
       return (res as any).data || res;
-    } catch (error) {
+    } catch (error: any) {
+      if (error?.name === 'CanceledError' || error?.code === 'ERR_CANCELED') {
+        throw error;
+      }
       logAppError('priestApi.getPriests', error, { params });
       return [];
     }
@@ -268,12 +275,6 @@ export const priestApi = {
   },
 
   lookupPincode: async (pincode: string): Promise<PincodeLookupResponse> => {
-    try {
-      const res = await apiClient.get(`/geo/pincode/${pincode}`);
-      return (res as any).data || res;
-    } catch (error) {
-      logAppError('priestApi.lookupPincode', error, { pincode });
-      return { pincode, locations: [] };
-    }
+    return geoApi.lookupPincode(pincode);
   },
 };

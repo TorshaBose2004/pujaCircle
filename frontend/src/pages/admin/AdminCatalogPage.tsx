@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { Plus, Search, Filter, Trash2, Loader2, AlertTriangle } from "lucide-react";
 import { PujaCatalogEntry } from "@/types/catalog.types";
 import { catalogApi } from "@/api/catalog.api";
-import { apiClient } from "@/api/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -92,7 +91,11 @@ export const AdminCatalogPage: React.FC = () => {
     if (!entryToDelete) return;
     setIsDeleting(true);
     try {
-      await apiClient.delete(`/catalog/${entryToDelete.id}`);
+      const res = await catalogApi.deleteCatalogEntry(entryToDelete.id);
+      if (!res.success) {
+        toast.error(res.message || "Failed to delete catalog entry.");
+        return;
+      }
       toast.success(`"${entryToDelete.name}" removed from catalog.`);
       setEntryToDelete(null);
       loadCatalog();

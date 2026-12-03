@@ -174,11 +174,6 @@ export class AdminController {
       const name = req.body?.name || req.body?.fullName;
       const avatarUrl = req.body?.avatarUrl;
 
-      if (name !== undefined && (typeof name !== 'string' || name.trim().length < 2)) {
-        sendError(res, 'Full name must be at least 2 characters long.', 400);
-        return;
-      }
-
       const updated = await adminService.updateAdminProfile(req.user!.id, {
         name: typeof name === 'string' ? name : undefined,
         avatarUrl: typeof avatarUrl === 'string' || avatarUrl === null ? avatarUrl : undefined,

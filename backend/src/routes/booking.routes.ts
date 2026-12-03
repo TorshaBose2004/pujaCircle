@@ -23,7 +23,7 @@ router.get('/:id', requireAuth, validate(uuidParamSchema, 'params'), bookingCont
 router.post('/:id/accept', requireAuth, validate(uuidParamSchema, 'params'), bookingController.acceptBooking);
 router.post('/:id/reject', requireAuth, validate(uuidParamSchema, 'params'), validate(bookingActionReasonSchema), bookingController.rejectBooking);
 router.post('/:id/cancel', requireAuth, validate(uuidParamSchema, 'params'), validate(bookingActionReasonSchema), bookingController.cancelBooking);
-router.post('/:id/complete', requireAuth, validate(uuidParamSchema, 'params'), bookingController.completeBooking);
+router.post('/:id/complete', requireAuth, validate(uuidParamSchema, 'params'), validate(bookingActionReasonSchema), bookingController.completeBooking);
 router.post('/:id/rating', requireAuth, validate(uuidParamSchema, 'params'), validate(ratingSchema), bookingController.submitRating);
 
 export const bookingRoutes = router;

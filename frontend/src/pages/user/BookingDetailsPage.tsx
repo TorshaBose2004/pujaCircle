@@ -223,7 +223,7 @@ export const BookingDetailsPage: React.FC = () => {
     booking.priest?.fullName ||
     (booking as any).priestName ||
     (booking as any).priestProfile?.user?.name ||
-    "Acharya Rebortak Roy";
+    "Assigned Purohit";
 
   const priestPhone =
     booking.priest?.phoneNumber ||

@@ -37,7 +37,7 @@ export const priestFilterParamsSchema = z.object({
   pincode: z.string().trim().regex(/^\d{6}$/, 'PIN code must be a 6-digit number').optional().or(z.literal('')),
   locality: z.string().optional(),
   city: z.string().optional(),
-  catalogId: z.string().optional(),
+  catalogId: z.string().uuid('Invalid catalog ID format').optional().or(z.literal('')),
   serviceName: z.string().optional(),
   ritualSlug: z.string().optional(),
   language: z.string().optional(),

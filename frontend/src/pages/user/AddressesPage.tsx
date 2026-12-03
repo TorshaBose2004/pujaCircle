@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useAuthStore } from "@/store/auth.store";
 import { addressApi } from "@/api/address.api";
+import { geoApi } from "@/api/geo.api";
 import { Address, PincodeLocation } from "@/types/address.types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,14 +64,16 @@ export const AddressesPage: React.FC = () => {
     fetchAddresses();
   }, [user]);
 
-  // Handle PIN Code Auto-Lookup on 6 digits
+  // Handle PIN Code Auto-Lookup on 6 digits with stale-request cancellation
   useEffect(() => {
     const clean = pinCode.trim();
     if (clean.length === 6 && /^\d{6}$/.test(clean)) {
+      const controller = new AbortController();
       setIsLookingUpPin(true);
-      addressApi
-        .lookupPincode(clean)
+      geoApi
+        .lookupPincode(clean, { signal: controller.signal })
         .then((res) => {
+          if (controller.signal.aborted) return;
           if (res.locations && res.locations.length > 0) {
             setPinLocations(res.locations);
             const first = res.locations[0];
@@ -84,8 +87,20 @@ export const AddressesPage: React.FC = () => {
             }
           }
         })
-        .catch(() => toast.error("PIN code lookup failed"))
-        .finally(() => setIsLookingUpPin(false));
+        .catch((err: any) => {
+          if (err?.name !== "CanceledError" && err?.code !== "ERR_CANCELED") {
+            toast.error("PIN code lookup failed");
+          }
+        })
+        .finally(() => {
+          if (!controller.signal.aborted) {
+            setIsLookingUpPin(false);
+          }
+        });
+
+      return () => {
+        controller.abort();
+      };
     } else {
       if (!editingAddress) {
         setPinLocations([]);

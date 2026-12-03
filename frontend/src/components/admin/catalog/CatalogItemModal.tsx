@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, UploadCloud, Loader2, AlertCircle } from 'lucide-react';
 import { PujaCatalogEntry } from '@/types/catalog.types';
 import { modalTransition } from '@/motion/variants';
-import { apiClient } from '@/api/client';
+import { catalogApi } from '@/api/catalog.api';
+import { mediaApi } from '@/api/media.api';
 import { toast } from 'sonner';
 
 interface CatalogItemModalProps {
@@ -111,22 +112,7 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
       });
 
       const base64Data = await base64Promise;
-
-      const response: any = await apiClient.post('/media/upload', {
-        file: base64Data,
-        image: base64Data,
-        folder: 'pujacircle/catalog',
-      });
-
-      const uploadedUrl =
-        response?.data?.secure_url ||
-        response?.data?.url ||
-        response?.secure_url ||
-        response?.url;
-
-      if (!uploadedUrl) {
-        throw new Error('Upload server did not return a valid asset URL.');
-      }
+      const uploadedUrl = await mediaApi.uploadImage(base64Data, 'pujacircle/catalog');
 
       setCoverImage(uploadedUrl);
       toast.success('Ceremony picture uploaded to Cloudinary successfully!');
@@ -178,10 +164,18 @@ export const CatalogItemModal: React.FC<CatalogItemModalProps> = ({
 
     try {
       if (editingEntry) {
-        await apiClient.put(`/catalog/${editingEntry.id}`, payload);
+        const res = await catalogApi.updateCatalogEntry(editingEntry.id, payload);
+        if (!res.success) {
+          toast.error(res.message || 'Failed to update catalog entry.');
+          return;
+        }
         toast.success(`"${name}" updated successfully.`);
       } else {
-        await apiClient.post('/catalog', payload);
+        const res = await catalogApi.createCatalogEntry(payload);
+        if (!res.success) {
+          toast.error(res.message || 'Failed to create catalog entry.');
+          return;
+        }
         toast.success(`"${name}" added to catalog.`);
       }
       onSaved();

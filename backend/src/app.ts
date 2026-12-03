@@ -28,35 +28,42 @@ const allowedOrigins = [
   'http://127.0.0.1:3000',
 ];
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow requests with no origin (like mobile apps, curl, or Postman)
-      if (!origin) {
-        return callback(null, true);
-      }
+const corsOptions: cors.CorsOptions = {
+  origin: (origin, callback) => {
+    // Allow requests with no origin (like mobile apps, curl, or Postman)
+    if (!origin) {
+      return callback(null, true);
+    }
 
-      const cleanOrigin = origin.replace(/\/$/, '');
-
-      if (
-        allowedOrigins.includes(cleanOrigin) ||
-        cleanOrigin.endsWith('.vercel.app') ||
-        cleanOrigin.includes('localhost') ||
-        env.NODE_ENV === 'development'
-      ) {
-        return callback(null, true);
-      }
+    const cleanOrigin = origin.replace(/\/$/, '');
+    let hostname = '';
+    try {
+      hostname = new URL(cleanOrigin).hostname;
+    } catch {
       return callback(new AppError(403, `CORS policy: Origin ${origin} not allowed`));
-    },
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
-    exposedHeaders: ['Set-Cookie'],
-  })
-);
+    }
 
-// Explicit preflight handler for all routes
-app.options('*', cors());
+    if (
+      allowedOrigins.includes(cleanOrigin) ||
+      hostname.endsWith('.vercel.app') ||
+      hostname === 'localhost' ||
+      hostname === '127.0.0.1' ||
+      env.NODE_ENV === 'development'
+    ) {
+      return callback(null, true);
+    }
+    return callback(new AppError(403, `CORS policy: Origin ${origin} not allowed`));
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
+  exposedHeaders: ['Set-Cookie'],
+};
+
+app.use(cors(corsOptions));
+
+// Explicit preflight handler for all routes using the same CORS policy
+app.options('*', cors(corsOptions));
 
 // Body and Cookie Parsers (10mb limit for Cloudinary media uploads strictly under 2mb)
 app.use(express.json({ limit: '10mb' }));

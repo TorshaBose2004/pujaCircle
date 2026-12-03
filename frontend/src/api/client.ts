@@ -1,7 +1,20 @@
-import axios, { AxiosInstance } from 'axios';
+import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
 import { config } from '@/lib/config';
 import { useAuthStore } from '@/store/auth.store';
 import { getAuthTokenCookie } from '@/lib/cookies';
+import { ApiResponse } from '@/types/api.types';
+
+export class ApiError extends Error {
+  status?: number;
+  isNetworkError: boolean;
+
+  constructor(message: string, status?: number, isNetworkError: boolean = false) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.isNetworkError = isNetworkError;
+  }
+}
 
 /**
  * Axios HTTP Client
@@ -51,11 +64,17 @@ apiClient.interceptors.response.use(
             !currentPath.includes('/register') &&
             currentPath !== '/'
           ) {
-            if (currentPath.startsWith('/priest')) {
+            if (currentPath.startsWith('/priest') && !currentPath.startsWith('/priests')) {
               window.location.href = '/priest/login';
             } else if (currentPath.startsWith('/admin')) {
               window.location.href = '/admin/login';
-            } else if (currentPath.startsWith('/user')) {
+            } else if (
+              currentPath.startsWith('/user') ||
+              currentPath.startsWith('/priests') ||
+              currentPath.startsWith('/bookings') ||
+              currentPath.startsWith('/addresses') ||
+              currentPath.startsWith('/profile')
+            ) {
               window.location.href = '/user/login';
             }
           }
@@ -65,21 +84,60 @@ apiClient.interceptors.response.use(
       }
     }
 
+    // Preserve Axios cancellation errors so callers can ignore aborted requests
+    if (axios.isCancel(error) || error?.code === 'ERR_CANCELED') {
+      return Promise.reject(error);
+    }
+
+    const status: number | undefined = error.response?.status;
+
     // 1. Sanitized server-returned operational message
     if (error.response?.data?.message && typeof error.response.data.message === 'string') {
-      return Promise.reject(new Error(error.response.data.message));
+      return Promise.reject(new ApiError(error.response.data.message, status, false));
     }
 
     // 2. Network connectivity issue
     if (!error.response) {
       return Promise.reject(
-        new Error('Unable to connect to the PujaCircle server. Please check your internet connection.')
+        new ApiError(
+          'Unable to connect to the PujaCircle server. Please check your internet connection.',
+          undefined,
+          true
+        )
       );
     }
 
     // 3. Fallback for 500 or unexpected exceptions
     return Promise.reject(
-      new Error('An unexpected server error occurred. Please try again in a few moments.')
+      new ApiError(
+        'An unexpected server error occurred. Please try again in a few moments.',
+        status,
+        false
+      )
     );
   }
 );
+
+export const apiGet = <T = unknown>(url: string, reqConfig?: AxiosRequestConfig): Promise<ApiResponse<T>> =>
+  apiClient.get(url, reqConfig) as Promise<ApiResponse<T>>;
+
+export const apiPost = <T = unknown>(
+  url: string,
+  data?: unknown,
+  reqConfig?: AxiosRequestConfig
+): Promise<ApiResponse<T>> => apiClient.post(url, data, reqConfig) as Promise<ApiResponse<T>>;
+
+export const apiPut = <T = unknown>(
+  url: string,
+  data?: unknown,
+  reqConfig?: AxiosRequestConfig
+): Promise<ApiResponse<T>> => apiClient.put(url, data, reqConfig) as Promise<ApiResponse<T>>;
+
+export const apiPatch = <T = unknown>(
+  url: string,
+  data?: unknown,
+  reqConfig?: AxiosRequestConfig
+): Promise<ApiResponse<T>> => apiClient.patch(url, data, reqConfig) as Promise<ApiResponse<T>>;
+
+export const apiDelete = <T = unknown>(url: string, reqConfig?: AxiosRequestConfig): Promise<ApiResponse<T>> =>
+  apiClient.delete(url, reqConfig) as Promise<ApiResponse<T>>;

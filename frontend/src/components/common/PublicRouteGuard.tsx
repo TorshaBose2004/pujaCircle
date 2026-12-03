@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuthStore } from '@/store/auth.store';
+import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 
 interface PublicRouteGuardProps {
   children: React.ReactNode;
@@ -18,7 +19,7 @@ export const PublicRouteGuard: React.FC<PublicRouteGuardProps> = ({ children }) 
   const { user, isAuthenticated, isInitialized } = useAuthStore();
 
   if (!isInitialized) {
-    return null;
+    return <LoadingSpinner fullscreen />;
   }
 
   if (isAuthenticated && user) {

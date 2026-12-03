@@ -31,6 +31,13 @@ export const calendarQuerySchema = z.object({
   endDate: z.string().regex(dateRegex, 'endDate must be in YYYY-MM-DD format').optional(),
 });
 
+export const slotsQuerySchema = z.object({
+  priestId: z.string().uuid('Invalid Priest ID format').optional(),
+  date: z.string().regex(dateRegex, 'date must be in YYYY-MM-DD format'),
+  duration: z.coerce.number().int().min(15).max(720).optional(),
+});
+
 export type MarkDayOffInput = z.infer<typeof markDayOffSchema>;
 export type BlockHoursInput = z.infer<typeof blockHoursSchema>;
 export type CalendarQueryInput = z.infer<typeof calendarQuerySchema>;
+export type SlotsQueryInput = z.infer<typeof slotsQuerySchema>;

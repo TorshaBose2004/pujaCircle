@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, Navigate, RouterProvider, useParams } from 'react-router-dom';
 import { PublicLayout } from '@/components/layout/PublicLayout';
 import { PriestLayout } from '@/components/layout/PriestLayout';
 import { AdminLayout } from '@/components/layout/AdminLayout';
@@ -12,6 +12,11 @@ import { PublicRouteGuard } from '@/components/common/PublicRouteGuard';
 import { GuestOnlyRoute } from '@/components/common/GuestOnlyRoute';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { RouteErrorElement } from '@/components/common/RouteErrorElement';
+
+const PriestIdRedirect: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
+  return <Navigate to={id ? `/priests/${id}` : '/priests'} replace />;
+};
 
 const LazyPage = (Component: React.ComponentType) => (
   <Suspense
@@ -115,7 +120,7 @@ const appRouter = createBrowserRouter([
       { path: 'priests', element: <UserRouteGuard>{LazyPage(PriestListingPage)}</UserRouteGuard> },
       { path: 'priests/:id', element: <UserRouteGuard>{LazyPage(PriestDetailsPage)}</UserRouteGuard> },
       { path: 'user/priests', element: <Navigate to="/priests" replace /> },
-      { path: 'user/priests/:id', element: <Navigate to="/priests" replace /> },
+      { path: 'user/priests/:id', element: <PriestIdRedirect /> },
 
       // URL Aliases & Convenience Redirects
       { path: 'bookings', element: <Navigate to="/user/bookings" replace /> },

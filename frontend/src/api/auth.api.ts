@@ -9,7 +9,7 @@ import {
   ForgotPasswordRequest,
   ResetPasswordRequest,
 } from '@/types/auth.types';
-import { apiClient } from '@/api/client';
+import { apiClient, ApiError } from '@/api/client';
 import { logAppError, getUserFriendlyErrorMessage } from '@/lib/errorHandler';
 import { setAuthTokenCookie, removeAuthTokenCookie } from '@/lib/cookies';
 
@@ -72,11 +72,14 @@ export const authApi = {
       return res as any;
     } catch (error: any) {
       logAppError('authApi.getMe', error);
-      const isUnauthorized = error?.response?.status === 401;
+      const isUnauthorized =
+        error instanceof ApiError ? error.status === 401 : error?.response?.status === 401;
+      const isNetworkError =
+        error instanceof ApiError ? error.isNetworkError : !isUnauthorized;
       return {
         success: false,
         message: isUnauthorized ? 'Session expired.' : 'Unable to reach authentication server.',
-        isNetworkError: !isUnauthorized,
+        isNetworkError,
       };
     }
   },

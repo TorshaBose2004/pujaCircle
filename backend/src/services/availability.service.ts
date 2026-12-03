@@ -87,31 +87,33 @@ export class AvailabilityService {
     const dayStart = parseISTDateTime(date, '00:00');
     const dayEnd = parseISTDateTime(date, '23:59');
 
-    // Remove existing exceptions on this date
-    await db
-      .delete(priestAvailabilityExceptions)
-      .where(
-        and(
-          eq(priestAvailabilityExceptions.priestId, targetPriestId),
-          gte(priestAvailabilityExceptions.startAt, dayStart),
-          lte(priestAvailabilityExceptions.endAt, dayEnd)
-        )
-      );
-
     const startAt = parseISTDateTime(date, startTime);
     const endAt = parseISTDateTime(date, endTime);
 
-    const [record] = await db
-      .insert(priestAvailabilityExceptions)
-      .values({
-        priestId: targetPriestId,
-        exceptionType: 'BLOCK',
-        isFullDay: true,
-        startAt,
-        endAt,
-        reason: reason || 'Full Day Off / Leave',
-      })
-      .returning();
+    const [record] = await db.transaction(async (tx) => {
+      // Remove existing exceptions on this date
+      await tx
+        .delete(priestAvailabilityExceptions)
+        .where(
+          and(
+            eq(priestAvailabilityExceptions.priestId, targetPriestId),
+            gte(priestAvailabilityExceptions.startAt, dayStart),
+            lte(priestAvailabilityExceptions.endAt, dayEnd)
+          )
+        );
+
+      return tx
+        .insert(priestAvailabilityExceptions)
+        .values({
+          priestId: targetPriestId,
+          exceptionType: 'BLOCK',
+          isFullDay: true,
+          startAt,
+          endAt,
+          reason: reason || 'Full Day Off / Leave',
+        })
+        .returning();
+    });
 
     return {
       id: record.id,
@@ -179,42 +181,44 @@ export class AvailabilityService {
     const startAt = parseISTDateTime(date, sTime);
     const endAt = parseISTDateTime(date, eTime);
 
-    if (exceptionType === 'CUSTOM_HOURS') {
-      const dayStart = parseISTDateTime(date, '00:00');
-      const dayEnd = parseISTDateTime(date, '23:59');
+    const [record] = await db.transaction(async (tx) => {
+      if (exceptionType === 'CUSTOM_HOURS') {
+        const dayStart = parseISTDateTime(date, '00:00');
+        const dayEnd = parseISTDateTime(date, '23:59');
 
-      // When setting custom working hours, remove prior custom hours or conflicting blocks for this date
-      await db
-        .delete(priestAvailabilityExceptions)
-        .where(
-          and(
-            eq(priestAvailabilityExceptions.priestId, targetPriestId),
-            or(
-              eq(priestAvailabilityExceptions.exceptionType, 'CUSTOM_HOURS'),
-              eq(priestAvailabilityExceptions.isFullDay, true)
-            ),
-            gte(priestAvailabilityExceptions.startAt, dayStart),
-            lte(priestAvailabilityExceptions.endAt, dayEnd)
-          )
-        );
-    } else {
-      const hasExceptionOverlap = await this.checkExceptionOverlap(targetPriestId, startAt, endAt);
-      if (hasExceptionOverlap) {
-        throw new AppError(409, 'An availability block already exists that overlaps with this time range.');
+        // When setting custom working hours, remove prior custom hours or conflicting blocks for this date
+        await tx
+          .delete(priestAvailabilityExceptions)
+          .where(
+            and(
+              eq(priestAvailabilityExceptions.priestId, targetPriestId),
+              or(
+                eq(priestAvailabilityExceptions.exceptionType, 'CUSTOM_HOURS'),
+                eq(priestAvailabilityExceptions.isFullDay, true)
+              ),
+              gte(priestAvailabilityExceptions.startAt, dayStart),
+              lte(priestAvailabilityExceptions.endAt, dayEnd)
+            )
+          );
+      } else {
+        const hasExceptionOverlap = await this.checkExceptionOverlap(targetPriestId, startAt, endAt);
+        if (hasExceptionOverlap) {
+          throw new AppError(409, 'An availability block already exists that overlaps with this time range.');
+        }
       }
-    }
 
-    const [record] = await db
-      .insert(priestAvailabilityExceptions)
-      .values({
-        priestId: targetPriestId,
-        exceptionType: exceptionType || 'BLOCK',
-        isFullDay: false,
-        startAt,
-        endAt,
-        reason: reason || (exceptionType === 'CUSTOM_HOURS' ? 'Specific Working Hours' : 'Blocked Hours'),
-      })
-      .returning();
+      return tx
+        .insert(priestAvailabilityExceptions)
+        .values({
+          priestId: targetPriestId,
+          exceptionType: exceptionType || 'BLOCK',
+          isFullDay: false,
+          startAt,
+          endAt,
+          reason: reason || (exceptionType === 'CUSTOM_HOURS' ? 'Specific Working Hours' : 'Blocked Hours'),
+        })
+        .returning();
+    });
 
     return {
       id: record.id,
@@ -520,6 +524,7 @@ export class AvailabilityService {
       const endStr = minsToTime(currentEnd);
 
       const matchingBlackout = exceptions.find((e) => {
+        if (e.exceptionType !== 'BLOCK') return false;
         const boStart = timeToMins(toISTTimeString(new Date(e.startAt)));
         const boEnd = timeToMins(toISTTimeString(new Date(e.endAt)));
         return currentStart < boEnd && currentEnd > boStart;

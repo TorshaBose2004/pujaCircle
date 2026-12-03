@@ -89,8 +89,8 @@ export const Navbar: React.FC = () => {
         .slice(0, 2)
     : 'DV';
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     setMobileMenuOpen(false);
     setProfileDropdownOpen(false);
     navigate('/');

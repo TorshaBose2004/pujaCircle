@@ -59,8 +59,8 @@ export const DashboardSidebarShell: React.FC<DashboardSidebarShellProps> = ({
     return () => mql.removeEventListener('change', handleMediaChange);
   }, []);
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     navigate(logoutPath);
   };
 

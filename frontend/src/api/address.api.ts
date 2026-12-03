@@ -1,5 +1,6 @@
 import { Address, CreateAddressRequest, UpdateAddressRequest, PincodeLookupResponse, PincodeLocation } from '@/types/address.types';
 import { apiClient } from '@/api/client';
+import { geoApi } from '@/api/geo.api';
 import { useAuthStore } from '@/store/auth.store';
 import { logAppError, getUserFriendlyErrorMessage } from '@/lib/errorHandler';
 
@@ -75,17 +76,6 @@ export const addressApi = {
    * Proxied through backend GeoService with TTL caching and fallback
    */
   lookupPincode: async (pincode: string): Promise<PincodeLookupResponse> => {
-    const cleanPin = (pincode || '').trim().replace(/\D/g, '');
-    if (cleanPin.length !== 6) {
-      return { pincode: cleanPin, locations: [] };
-    }
-
-    try {
-      const res = await apiClient.get(`/geo/pincode/${cleanPin}`);
-      return (res as any).data || res;
-    } catch (error) {
-      logAppError('addressApi.lookupPincode', error, { cleanPin });
-      return { pincode: cleanPin, locations: [] };
-    }
+    return geoApi.lookupPincode(pincode);
   },
 };

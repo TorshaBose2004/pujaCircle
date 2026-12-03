@@ -43,7 +43,10 @@ export const priestServices = pgTable('priest_services', {
   isActive: boolean('is_active').default(true).notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull().$onUpdateFn(() => new Date()),
-});
+}, (table) => [
+  index('priest_services_priest_id_idx').on(table.priestId),
+  index('priest_services_catalog_id_idx').on(table.pujaCatalogId),
+]);
 
 // Model for blocked dates, full day off, and custom hours overrides for priests
 export const priestAvailabilityExceptions = pgTable('priest_availability_exceptions', {
@@ -56,7 +59,9 @@ export const priestAvailabilityExceptions = pgTable('priest_availability_excepti
   reason: varchar('reason', { length: 255 }),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull().$onUpdateFn(() => new Date()),
-});
+}, (table) => [
+  index('priest_availability_priest_start_idx').on(table.priestId, table.startAt),
+]);
 
 export type PriestProfile = typeof priestProfiles.$inferSelect;
 export type NewPriestProfile = typeof priestProfiles.$inferInsert;

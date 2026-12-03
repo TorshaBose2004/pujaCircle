@@ -1,11 +1,11 @@
 import { randomInt } from 'crypto';
-import { eq, and, or, desc } from 'drizzle-orm';
+import { eq, and, or, desc, inArray, sql } from 'drizzle-orm';
 import { nanoid } from 'nanoid';
 import { db } from '@/db/index.js';
 import { bookings, priestProfiles, priestServices, pujaCatalog, addresses, users } from '@/models/index.js';
 import { CreateBookingInput, RatingInput } from '@/schemas/booking.schema.js';
 import { AppError } from '@/utils/AppError.js';
-import { availabilityService, toISTDateString, toISTTimeString } from '@/services/availability.service.js';
+import { availabilityService, parseISTDateTime, toISTDateString, toISTTimeString } from '@/services/availability.service.js';
 import { resolvePriestProfileId, areDistrictsEquivalent } from '@/services/priest.service.js';
 import { BookingViewModel } from '@/views/booking.view.js';
 import { getPagination } from '@/utils/pagination.js';
@@ -172,7 +172,7 @@ export class BookingService {
       throw new AppError(404, 'Priest profile not found.');
     }
 
-    // Validate venue address
+    // Validate venue address belongs to the requesting devotee
     const [addr] = await db
       .select({
         id: addresses.id,
@@ -183,26 +183,33 @@ export class BookingService {
         district: addresses.district,
       })
       .from(addresses)
-      .where(eq(addresses.id, data.addressId))
+      .where(and(eq(addresses.id, data.addressId), eq(addresses.userId, userId)))
       .limit(1);
 
     if (!addr) {
       throw new AppError(404, 'Ceremony venue address not found.');
     }
 
-    // Verify priest serves the venue address pincode or locality
+    // Verify priest is approved & active, and serves the venue address pincode or locality
     const [priestProfile] = await db
       .select({
         id: priestProfiles.id,
         pincode: priestProfiles.pincode,
         city: priestProfiles.city,
         serviceAreas: priestProfiles.serviceAreas,
+        approvalStatus: priestProfiles.approvalStatus,
+        accountStatus: users.accountStatus,
       })
       .from(priestProfiles)
+      .innerJoin(users, eq(priestProfiles.userId, users.id))
       .where(eq(priestProfiles.id, resolvedPriestId))
       .limit(1);
 
-    if (priestProfile && addr.pincode) {
+    if (!priestProfile || priestProfile.approvalStatus !== 'APPROVED' || priestProfile.accountStatus !== 'ACTIVE') {
+      throw new AppError(400, 'Selected Purohit is not currently available for bookings.');
+    }
+
+    if (addr.pincode) {
       const cleanVenuePin = addr.pincode.trim().replace(/\D/g, '');
       const priestHomePin = (priestProfile.pincode || '').trim().replace(/\D/g, '');
       const rawAreas: string[] = priestProfile.serviceAreas || [];
@@ -245,28 +252,31 @@ export class BookingService {
     // Generate collision-resistant unique booking reference e.g. PC-2026-X8K9M2
     const bookingReference = `PC-${new Date().getFullYear()}-${nanoid(6).toUpperCase()}`;
 
-    // Lock authoritative price snapshot: servicePrice = priestService.price, totalPrice = servicePrice
-    let servicePrice = data.servicePrice || 1001;
-    let totalPrice = data.totalPrice || servicePrice;
-    let serviceName = data.serviceName || 'Puja Ceremony';
-    let resolvedPujaCatalogId = data.pujaCatalogId;
-
-    if (data.priestServiceId) {
-      const [service] = await db
-        .select()
-        .from(priestServices)
-        .where(and(eq(priestServices.id, data.priestServiceId), eq(priestServices.priestId, resolvedPriestId)))
-        .limit(1);
-
-      if (service) {
-        servicePrice = service.price;
-        totalPrice = service.price;
-        serviceName = service.serviceName;
-        if (!resolvedPujaCatalogId && service.pujaCatalogId) {
-          resolvedPujaCatalogId = service.pujaCatalogId;
-        }
-      }
+    // Lock authoritative price snapshot from DB (never trust client-supplied price)
+    if (!data.priestServiceId) {
+      throw new AppError(400, 'A valid priest service offering must be selected.');
     }
+
+    const [service] = await db
+      .select()
+      .from(priestServices)
+      .where(
+        and(
+          eq(priestServices.id, data.priestServiceId),
+          eq(priestServices.priestId, resolvedPriestId),
+          eq(priestServices.isActive, true)
+        )
+      )
+      .limit(1);
+
+    if (!service) {
+      throw new AppError(404, 'Selected priest service offering was not found or is currently inactive.');
+    }
+
+    const servicePrice = service.price;
+    const totalPrice = service.price;
+    let serviceName = service.serviceName;
+    const resolvedPujaCatalogId = data.pujaCatalogId || service.pujaCatalogId || undefined;
 
     // If endTime missing: calculate endTime = startTime + pujaCatalog.durationMinutes
     const startTime = data.startTime || '09:00';
@@ -363,7 +373,7 @@ export class BookingService {
       throw new AppError(409, 'You already have an active booking for this ceremony with this priest at this date and time.');
     }
 
-    let scheduledDate = new Date(`${data.bookingDate}T${startTime.length === 5 ? startTime : '09:00'}:00`);
+    let scheduledDate = parseISTDateTime(data.bookingDate, startTime.length === 5 ? startTime : '09:00');
     if (isNaN(scheduledDate.getTime())) {
       scheduledDate = new Date();
     }
@@ -439,27 +449,34 @@ export class BookingService {
       throw new AppError(400, `Cannot accept booking. Current status is ${booking.status}.`);
     }
 
-    const hasOverlap = await availabilityService.checkBookingOverlap(
-      resolvedPriestId,
-      booking.bookingDate,
-      booking.startTime,
-      booking.endTime
-    );
-    if (hasOverlap) {
-      throw new AppError(409, 'Cannot accept booking: you already have a confirmed ceremony during this time slot.');
-    }
-
     // Cryptographically secure 4-digit completion code
     const completionCode = randomInt(1000, 9999).toString();
 
-    await db
-      .update(bookings)
-      .set({
-        status: 'CONFIRMED',
-        completionCode,
-        updatedAt: new Date(),
-      })
-      .where(eq(bookings.id, bookingId));
+    await db.transaction(async (tx) => {
+      const hasOverlap = await availabilityService.checkBookingOverlap(
+        resolvedPriestId,
+        booking.bookingDate,
+        booking.startTime,
+        booking.endTime
+      );
+      if (hasOverlap) {
+        throw new AppError(409, 'Cannot accept booking: you already have a confirmed ceremony during this time slot.');
+      }
+
+      const [updated] = await tx
+        .update(bookings)
+        .set({
+          status: 'CONFIRMED',
+          completionCode,
+          updatedAt: new Date(),
+        })
+        .where(and(eq(bookings.id, bookingId), eq(bookings.status, 'PENDING')))
+        .returning({ id: bookings.id });
+
+      if (!updated) {
+        throw new AppError(409, 'Booking status changed concurrently. Please refresh and try again.');
+      }
+    });
 
     const confirmedBooking = await this.getBookingById(bookingId);
 
@@ -511,14 +528,19 @@ export class BookingService {
 
     const finalReason = reason || 'Declined by priest due to schedule constraints';
 
-    await db
+    const [updated] = await db
       .update(bookings)
       .set({
         status: 'REJECTED',
         rejectionReason: finalReason,
         updatedAt: new Date(),
       })
-      .where(eq(bookings.id, bookingId));
+      .where(and(eq(bookings.id, bookingId), eq(bookings.status, 'PENDING')))
+      .returning({ id: bookings.id });
+
+    if (!updated) {
+      throw new AppError(409, 'Booking status changed concurrently. Please refresh and try again.');
+    }
 
     const rejectedBooking = await this.getBookingById(bookingId);
 
@@ -567,7 +589,7 @@ export class BookingService {
     const now = new Date();
     const finalReason = reason || (isDevotee ? 'Cancelled by devotee' : 'Cancelled by priest');
 
-    await db
+    const [updated] = await db
       .update(bookings)
       .set({
         status: 'CANCELLED',
@@ -576,7 +598,12 @@ export class BookingService {
         cancelledAt: now,
         updatedAt: now,
       })
-      .where(eq(bookings.id, bookingId));
+      .where(and(eq(bookings.id, bookingId), inArray(bookings.status, ['PENDING', 'CONFIRMED'])))
+      .returning({ id: bookings.id });
+
+    if (!updated) {
+      throw new AppError(409, 'Booking status changed concurrently. Please refresh and try again.');
+    }
 
     const cancelledBooking = await this.getBookingById(bookingId);
 
@@ -643,7 +670,7 @@ export class BookingService {
     }
 
     const now = new Date();
-    await db
+    const [updated] = await db
       .update(bookings)
       .set({
         status: 'COMPLETED',
@@ -651,7 +678,12 @@ export class BookingService {
         completedAt: now,
         updatedAt: now,
       })
-      .where(eq(bookings.id, bookingId));
+      .where(and(eq(bookings.id, bookingId), eq(bookings.status, 'CONFIRMED')))
+      .returning({ id: bookings.id });
+
+    if (!updated) {
+      throw new AppError(409, 'Booking status changed concurrently. Please refresh and try again.');
+    }
 
     const completedBooking = await this.getBookingById(bookingId);
 
@@ -708,49 +740,49 @@ export class BookingService {
     const now = new Date();
     const finalRating = data.rating;
     const finalReview = data.review ? data.review.trim() : null;
-    await db
-      .update(bookings)
-      .set({
-        rating: finalRating,
-        review: finalReview,
-        updatedAt: now,
-      })
-      .where(eq(bookings.id, data.bookingId));
 
     let avgRating = 0;
     let reviewCount = 0;
 
-    if (booking.priestId) {
-      const priestTargetId = booking.priestId;
-      // Recompute priest average rating & reviewCount
-      const priestCompletedBookings = await db
-        .select({ rating: bookings.rating })
-        .from(bookings)
-        .where(
-          and(
-            eq(bookings.priestId, priestTargetId),
-            eq(bookings.status, 'COMPLETED')
-          )
-        );
-
-      const validRatings = priestCompletedBookings
-        .map((b) => b.rating)
-        .filter((r): r is number => typeof r === 'number' && r > 0);
-
-      reviewCount = validRatings.length;
-      avgRating = reviewCount > 0
-        ? validRatings.reduce((acc, curr) => acc + curr, 0) / reviewCount
-        : 0;
-
-      await db
-        .update(priestProfiles)
+    await db.transaction(async (tx) => {
+      await tx
+        .update(bookings)
         .set({
-          rating: avgRating.toFixed(2),
-          reviewCount,
+          rating: finalRating,
+          review: finalReview,
           updatedAt: now,
         })
-        .where(eq(priestProfiles.id, priestTargetId));
-    }
+        .where(eq(bookings.id, data.bookingId!));
+
+      if (booking.priestId) {
+        const priestTargetId = booking.priestId;
+        const [stats] = await tx
+          .select({
+            avgRating: sql<number>`COALESCE(AVG(${bookings.rating}), 0)`,
+            reviewCount: sql<number>`COUNT(${bookings.rating})::int`,
+          })
+          .from(bookings)
+          .where(
+            and(
+              eq(bookings.priestId, priestTargetId),
+              eq(bookings.status, 'COMPLETED'),
+              sql`${bookings.rating} > 0`
+            )
+          );
+
+        reviewCount = Number(stats?.reviewCount || 0);
+        avgRating = Number(stats?.avgRating || 0);
+
+        await tx
+          .update(priestProfiles)
+          .set({
+            rating: avgRating.toFixed(2),
+            reviewCount,
+            updatedAt: now,
+          })
+          .where(eq(priestProfiles.id, priestTargetId));
+      }
+    });
 
     return {
       bookingId: data.bookingId,

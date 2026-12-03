@@ -243,53 +243,59 @@ export class AdminService {
         )
       );
 
-    if (activeBookings.length > 0) {
-      await db
-        .update(bookings)
-        .set({
-          status: 'CANCELLED',
-          cancelledBy: 'ADMIN',
-          cancelledAt: new Date(),
-          cancellationReason: `Cancelled by platform administrator due to Purohit account ban: ${banReason}`,
-        })
-        .where(
-          and(
-            eq(bookings.priestId, priest.id),
-            inArray(bookings.status, ['PENDING', 'CONFIRMED'])
-          )
-        );
-
-      // Notify all affected devotees that their ceremony has been cancelled
-      for (const b of activeBookings) {
-        if (b.userEmail) {
-          await brevoEmailService
-            .sendBookingCancelledDueToPriestStatusEmail({
-              userEmail: b.userEmail,
-              userName: b.userName || 'Devotee',
-              bookingReference: b.bookingReference || b.id,
-              serviceName: b.serviceName || 'Puja Ceremony',
-              bookingDate: b.bookingDate ? String(b.bookingDate) : 'Scheduled Date',
-              slotTime: b.startTime && b.endTime ? `${b.startTime} - ${b.endTime}` : 'Scheduled Muhurat',
-              priestName: priestUser?.name || 'Assigned Purohit',
-              action: 'BANNED',
-              reason: banReason,
-            })
-            .catch((err) => {
-              console.warn(`[AdminService] Failed to notify devotee ${b.userEmail} of priest ban:`, err);
-            });
-        }
+    await db.transaction(async (tx) => {
+      if (activeBookings.length > 0) {
+        await tx
+          .update(bookings)
+          .set({
+            status: 'CANCELLED',
+            cancelledBy: 'ADMIN',
+            cancelledAt: new Date(),
+            cancellationReason: `Cancelled by platform administrator due to Purohit account ban: ${banReason}`,
+          })
+          .where(
+            and(
+              eq(bookings.priestId, priest.id),
+              inArray(bookings.status, ['PENDING', 'CONFIRMED'])
+            )
+          );
       }
-    }
 
-    // 2. Update priest's user record to BANNED status
-    await db
-      .update(users)
-      .set({
-        accountStatus: 'BANNED',
-        banReason,
-        updatedAt: new Date(),
-      })
-      .where(eq(users.id, priest.userId));
+      // 2. Update priest's user record to BANNED status
+      await tx
+        .update(users)
+        .set({
+          accountStatus: 'BANNED',
+          banReason,
+          updatedAt: new Date(),
+        })
+        .where(eq(users.id, priest.userId));
+    });
+
+    // Notify all affected devotees in parallel after DB commit
+    if (activeBookings.length > 0) {
+      await Promise.allSettled(
+        activeBookings
+          .filter((b) => Boolean(b.userEmail))
+          .map((b) =>
+            brevoEmailService
+              .sendBookingCancelledDueToPriestStatusEmail({
+                userEmail: b.userEmail!,
+                userName: b.userName || 'Devotee',
+                bookingReference: b.bookingReference || b.id,
+                serviceName: b.serviceName || 'Puja Ceremony',
+                bookingDate: b.bookingDate ? String(b.bookingDate) : 'Scheduled Date',
+                slotTime: b.startTime && b.endTime ? `${b.startTime} - ${b.endTime}` : 'Scheduled Muhurat',
+                priestName: priestUser?.name || 'Assigned Purohit',
+                action: 'BANNED',
+                reason: banReason,
+              })
+              .catch((err) => {
+                console.warn(`[AdminService] Failed to notify devotee ${b.userEmail} of priest ban:`, err);
+              })
+          )
+      );
+    }
 
     // 3. Dispatch notification email to the priest with ban details and cancellation notice
     if (priestUser?.email) {
@@ -461,32 +467,34 @@ export class AdminService {
         )
       );
 
-    if (activeBookings.length > 0) {
-      await db
-        .update(bookings)
-        .set({
-          status: 'CANCELLED',
-          cancelledBy: 'ADMIN',
-          cancelledAt: new Date(),
-          cancellationReason: `Cancelled by platform administrator due to devotee account suspension: ${suspendReason}`,
-        })
-        .where(
-          and(
-            eq(bookings.userId, userId),
-            inArray(bookings.status, ['PENDING', 'CONFIRMED'])
-          )
-        );
-    }
+    await db.transaction(async (tx) => {
+      if (activeBookings.length > 0) {
+        await tx
+          .update(bookings)
+          .set({
+            status: 'CANCELLED',
+            cancelledBy: 'ADMIN',
+            cancelledAt: new Date(),
+            cancellationReason: `Cancelled by platform administrator due to devotee account suspension: ${suspendReason}`,
+          })
+          .where(
+            and(
+              eq(bookings.userId, userId),
+              inArray(bookings.status, ['PENDING', 'CONFIRMED'])
+            )
+          );
+      }
 
-    // 2. Set devotee user account status to BANNED
-    await db
-      .update(users)
-      .set({
-        accountStatus: 'BANNED',
-        banReason: suspendReason,
-        updatedAt: new Date(),
-      })
-      .where(eq(users.id, userId));
+      // 2. Set devotee user account status to BANNED
+      await tx
+        .update(users)
+        .set({
+          accountStatus: 'BANNED',
+          banReason: suspendReason,
+          updatedAt: new Date(),
+        })
+        .where(eq(users.id, userId));
+    });
 
     // 3. Dispatch notification email to devotee
     if (user.email) {

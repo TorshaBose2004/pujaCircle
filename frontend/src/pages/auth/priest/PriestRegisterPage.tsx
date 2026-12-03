@@ -113,7 +113,12 @@ export const PriestRegisterPage: React.FC = () => {
     try {
       const values = getValues();
       setSavedPersonal(values);
-      await authApi.sendEmailOtp({ email: values.email });
+      const otpRes = await authApi.sendEmailOtp({ email: values.email });
+
+      if (!otpRes.success) {
+        setErrorMessage(otpRes.message || "Failed to dispatch verification code. Please try again.");
+        return;
+      }
 
       setStep(2);
       toast.info("Verification code dispatched to your email address.");
@@ -159,7 +164,12 @@ export const PriestRegisterPage: React.FC = () => {
   const handleResendOtp = async () => {
     try {
       const { email } = getValues();
-      await authApi.sendEmailOtp({ email });
+      const otpRes = await authApi.sendEmailOtp({ email });
+
+      if (!otpRes.success) {
+        toast.error(otpRes.message || "Failed to resend verification code.");
+        return;
+      }
 
       toast.info("Fresh verification code dispatched to your email.");
     } catch {

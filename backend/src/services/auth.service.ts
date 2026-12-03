@@ -80,10 +80,10 @@ const verifyOtp = async (destination: string, code: string): Promise<boolean> =>
     return true;
   }
 
-  // Only increment attempt counter on incorrect code entry
+  // Only increment attempt counter atomically on incorrect code entry
   await db
     .update(otpCodes)
-    .set({ attempts: record.attempts + 1 })
+    .set({ attempts: sql`${otpCodes.attempts} + 1` })
     .where(eq(otpCodes.id, record.id));
 
   return false;
@@ -195,7 +195,7 @@ export class AuthService {
         .values({
           id: userId,
           name: input.fullName,
-          email: input.email,
+          email: input.email.trim().toLowerCase(),
           phoneNumber: formattedPhone,
           password: passwordHash,
           role: 'USER',
@@ -362,7 +362,7 @@ export class AuthService {
       const [dbUser] = await db
         .select({ id: users.id })
         .from(users)
-        .where(eq(users.email, cleanEmail))
+        .where(sql`LOWER(${users.email}) = ${cleanEmail}`)
         .limit(1);
 
       if (!dbUser) throw new AppError(404, 'No registered account found for this email.');
@@ -381,7 +381,7 @@ export class AuthService {
     const [existingUser] = await db
       .select()
       .from(users)
-      .where(eq(users.email, cleanEmail))
+      .where(sql`LOWER(${users.email}) = ${cleanEmail}`)
       .limit(1);
 
     if (!existingUser) {

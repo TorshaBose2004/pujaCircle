@@ -126,15 +126,18 @@ export const PriestListingPage: React.FC = () => {
 
       setIsLoading(true);
       try {
-        const data = await priestApi.getPriests({
-          searchQuery: searchQuery || undefined,
-          pincode: effectivePincode,
-          locality: effectiveLocality || undefined,
-          catalogId: activeCatalogId || undefined,
-          serviceName: activeServiceName || undefined,
-          language: activeLanguage !== 'All' ? activeLanguage : undefined,
-          minExperience: activeMinExp > 0 ? activeMinExp : undefined,
-        });
+        const data = await priestApi.getPriests(
+          {
+            searchQuery: searchQuery || undefined,
+            pincode: effectivePincode,
+            locality: effectiveLocality || undefined,
+            catalogId: activeCatalogId || undefined,
+            serviceName: activeServiceName || undefined,
+            language: activeLanguage !== 'All' ? activeLanguage : undefined,
+            minExperience: activeMinExp > 0 ? activeMinExp : undefined,
+          },
+          { signal: controller.signal }
+        );
 
         if (!controller.signal.aborted) {
           setPriests(data || []);

@@ -1,12 +1,13 @@
 import { Router } from 'express';
 import { availabilityController } from '@/controllers/availability.controller.js';
 import { requireAuth } from '@/middlewares/auth.middleware.js';
-import { requireRole } from '@/middlewares/role.middleware.js';
+import { requireApprovedPriest } from '@/middlewares/role.middleware.js';
 import { validate } from '@/middlewares/validate.middleware.js';
 import {
   markDayOffSchema,
   blockHoursSchema,
   calendarQuerySchema,
+  slotsQuerySchema,
 } from '@/schemas/availability.schema.js';
 
 const router = Router();
@@ -19,7 +20,7 @@ const router = Router();
 router.post(
   '/day-off',
   requireAuth,
-  requireRole('PRIEST'),
+  requireApprovedPriest,
   validate(markDayOffSchema),
   availabilityController.markFullDayOff
 );
@@ -28,7 +29,7 @@ router.post(
 router.post(
   '/block-hours',
   requireAuth,
-  requireRole('PRIEST'),
+  requireApprovedPriest,
   validate(blockHoursSchema),
   availabilityController.blockHours
 );
@@ -43,6 +44,7 @@ router.get(
 // GET /slots: Get available slots for a priest on a date
 router.get(
   '/slots',
+  validate(slotsQuerySchema, 'query'),
   availabilityController.getSlots
 );
 

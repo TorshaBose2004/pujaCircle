@@ -75,6 +75,7 @@ export const requireApprovedPriest = async (req: Request, res: Response, next: N
   try {
     const [profile] = await db
       .select({
+        id: priestProfiles.id,
         approvalStatus: priestProfiles.approvalStatus,
         rejectionReason: priestProfiles.rejectionReason,
       })
@@ -84,6 +85,11 @@ export const requireApprovedPriest = async (req: Request, res: Response, next: N
 
     if (!profile) {
       sendError(res, 'Priest profile record not found.', 404);
+      return;
+    }
+
+    if (req.params.id && req.params.id !== req.user.id && req.params.id !== profile.id) {
+      sendError(res, 'Access denied. You can only manage your own priest profile.', 403);
       return;
     }
 
