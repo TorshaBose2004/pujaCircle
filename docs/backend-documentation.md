@@ -23,26 +23,26 @@
 
 ```mermaid
 flowchart LR
-    Client["React 19 Frontend<br/>(withCredentials: true)"]
+    Client["React 19 Frontend\n(withCredentials: true)"]
     subgraph Express["Express App (backend/src/app.ts)"]
         direction TB
-        HP["trust proxy = 1<br/>Helmet Security Headers"]
-        CORS["CORS Policy + Preflight<br/>(Allowed Origins + *.vercel.app)"]
-        PARSERS["express.json (10mb)<br/>cookieParser(COOKIE_SECRET)"]
-        RL["generalRateLimiter<br/>(100 req / 15 min)"]
-        ROUTER["/api/v1 Subrouters<br/>(routes/index.ts)"]
-        ERR["404 Handler + Global errorHandler<br/>(middlewares/error.middleware.ts)"]
+        HP["trust proxy = 1\nHelmet Security Headers"]
+        CORS["CORS Policy + Preflight\n(Allowed Origins + *.vercel.app)"]
+        PARSERS["express.json (10mb)\ncookieParser(COOKIE_SECRET)"]
+        RL["generalRateLimiter\n(100 req / 15 min)"]
+        ROUTER["/api/v1 Subrouters\n(routes/index.ts)"]
+        ERR["404 Handler + Global errorHandler\n(middlewares/error.middleware.ts)"]
         HP --> CORS --> PARSERS --> RL --> ROUTER --> ERR
     end
     subgraph RoutePipeline["Per-Route Middleware Chain"]
-        AUTH["requireAuth<br/>(Cookie / Bearer JWT + DB Account Check)"]
-        ROLE["requireRole / requireAdmin /<br/>requireApprovedPriest (Ownership Check)"]
+        AUTH["requireAuth\n(Cookie / Bearer JWT + DB Account Check)"]
+        ROLE["requireRole / requireAdmin /\nrequireApprovedPriest (Ownership Check)"]
         VAL["validate(zodSchema, target)"]
         CTRL["Controller → Service → Drizzle DB"]
         AUTH --> ROLE --> VAL --> CTRL
     end
-    DB[("PostgreSQL<br/>(Drizzle ORM + postgres.js)")]
-    EXT["External Services<br/>Brevo API • Cloudinary • India Post API"]
+    DB[("PostgreSQL\n(Drizzle ORM + postgres.js)")]
+    EXT["External Services\nBrevo API • Cloudinary • India Post API"]
 
     Client --> Express
     ROUTER --> RoutePipeline
@@ -69,7 +69,7 @@ flowchart LR
     Devotee["Devotee (USER)"]
     Priest["Vedic Purohit (PRIEST)"]
     Admin["Operations Admin (ADMIN)"]
-    System(("PujaCircle<br/>Backend API<br/>(/api/v1)"))
+    System(("PujaCircle\nBackend API\n(/api/v1)"))
     Brevo["Brevo Email API"]
     Cloudinary["Cloudinary Media"]
     IndiaPost["India Post API"]
@@ -91,18 +91,18 @@ flowchart LR
 ### 3.2 DFD Level 1 — Core Subsystems & Data Stores
 ```mermaid
 flowchart TB
-    User(("External Actors<br/>(User / Priest / Admin)"))
+    User(("External Actors\n(User / Priest / Admin)"))
 
-    P1["1.0 Auth & OTP<br/>(auth.service)"]
-    P2["2.0 Priest & Catalog<br/>(priest + catalog + geo)"]
-    P3["3.0 Availability Engine<br/>(availability.service)"]
-    P4["4.0 Booking & Rating<br/>(booking.service)"]
-    P5["5.0 Admin Governance<br/>(admin.service)"]
+    P1["1.0 Auth & OTP\n(auth.service)"]
+    P2["2.0 Priest & Catalog\n(priest + catalog + geo)"]
+    P3["3.0 Availability Engine\n(availability.service)"]
+    P4["4.0 Booking & Rating\n(booking.service)"]
+    P5["5.0 Admin Governance\n(admin.service)"]
 
     D1[("D1: users & otp_codes")]
-    D2[("D2: priest_profiles &<br/>priest_services")]
+    D2[("D2: priest_profiles &\npriest_services")]
     D3[("D3: puja_catalog")]
-    D4[("D4: priest_availability_<br/>exceptions")]
+    D4[("D4: priest_availability_\nexceptions")]
     D5[("D5: addresses & bookings")]
 
     User <--> P1
@@ -134,14 +134,14 @@ flowchart TB
 ### 3.3 DFD Level 2 — Booking Creation & Completion Flow (Process 4.0)
 ```mermaid
 flowchart TD
-    Req["POST /api/v1/bookings<br/>(priestId, priestServiceId, addressId, bookingDate, startTime)"]
-    S1["4.1 Verify Address Ownership<br/>(addresses.id AND addresses.userId)"]
-    S2["4.2 Verify Approved & Active Priest<br/>+ Service Area / District Match"]
-    S3["4.3 Lock Authoritative Price<br/>(from priest_services where isActive = true)"]
-    S4["4.4 Validate IST Time &<br/>12-Hour Advance Notice"]
-    S5["4.5 Check Overlap & Availability<br/>(bookings + exceptions)"]
-    S6["4.6 Insert PENDING Booking<br/>(PC-YYYY-XXXXXX)"]
-    Notify["Async Email Dispatch<br/>(Brevo: Devotee + Priest)"]
+    Req["POST /api/v1/bookings\n(priestId, priestServiceId, addressId, bookingDate, startTime)"]
+    S1["4.1 Verify Address Ownership\n(addresses.id AND addresses.userId)"]
+    S2["4.2 Verify Approved & Active Priest\n+ Service Area / District Match"]
+    S3["4.3 Lock Authoritative Price\n(from priest_services where isActive = true)"]
+    S4["4.4 Validate IST Time &\n12-Hour Advance Notice"]
+    S5["4.5 Check Overlap & Availability\n(bookings + exceptions)"]
+    S6["4.6 Insert PENDING Booking\n(PC-YYYY-XXXXXX)"]
+    Notify["Async Email Dispatch\n(Brevo: Devotee + Priest)"]
 
     Req --> S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> Notify
 ```
@@ -394,7 +394,7 @@ sequenceDiagram
     P->>API: POST /api/v1/bookings/:id/accept
     API->>DB: BEGIN TX -> checkBookingOverlap()
     DB-->>API: No overlap
-    API->>DB: UPDATE bookings SET status='CONFIRMED', completionCode=randomInt(1000,9999)<br/>WHERE id=$1 AND status='PENDING'
+    API->>DB: UPDATE bookings SET status='CONFIRMED', completionCode (WHERE id=$1 AND status='PENDING')
     DB-->>API: Updated 1 row -> COMMIT
     API-->>Mail: sendBookingConfirmedEmail (with 4-digit code to Devotee)
     API-->>P: 200 OK (BookingViewModel, completionCode hidden)
@@ -402,10 +402,10 @@ sequenceDiagram
     D->>API: GET /api/v1/bookings/:id
     API-->>D: 200 OK (completionCode visible ONLY to Devotee)
 
-    Note over D,P: Ceremony performed in person; Devotee pays cash Dakshina & shares code
+    Note over D,P: Ceremony performed in person - Devotee pays cash Dakshina and shares code
 
-    P->>API: POST /api/v1/bookings/:id/complete { completionCode }
-    API->>DB: UPDATE bookings SET status='COMPLETED', paymentStatus='PAID_OFFLINE'<br/>WHERE id=$1 AND status='CONFIRMED'
+    P->>API: POST /api/v1/bookings/:id/complete (completionCode)
+    API->>DB: UPDATE bookings SET status='COMPLETED', paymentStatus='PAID_OFFLINE' (WHERE id=$1 AND status='CONFIRMED')
     DB-->>API: Updated 1 row
     API-->>Mail: sendBookingCompletedEmail (review invite)
     API-->>P: 200 OK

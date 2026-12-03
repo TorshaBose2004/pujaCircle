@@ -25,25 +25,25 @@
 ```mermaid
 flowchart TB
     subgraph Browser["Browser Runtime"]
-        HTML["index.html<br/>(Google Fonts: Lora, Plus Jakarta Sans, Noto Sans Devanagari)"]
-        MAIN["main.tsx + index.css<br/>(Tailwind v4 @theme Tokens)"]
-        APP["App.tsx<br/>(ErrorBoundary → MotionProvider → checkSession())"]
+        HTML["index.html\n(Google Fonts: Lora, Plus Jakarta Sans, Noto Sans Devanagari)"]
+        MAIN["main.tsx + index.css\n(Tailwind v4 @theme Tokens)"]
+        APP["App.tsx\n(ErrorBoundary → MotionProvider → checkSession())"]
     end
 
     subgraph Routing["Routing & Workspace Isolation (app-router.tsx)"]
-        PUB["PublicRouteGuard + PublicLayout<br/>(Marketing, Auth, Devotee Portal)"]
-        PRIEST["PriestRouteGuard + PriestLayout<br/>(DashboardSidebarShell)"]
-        ADMIN["AdminRouteGuard + AdminLayout<br/>(DashboardSidebarShell)"]
+        PUB["PublicRouteGuard + PublicLayout\n(Marketing, Auth, Devotee Portal)"]
+        PRIEST["PriestRouteGuard + PriestLayout\n(DashboardSidebarShell)"]
+        ADMIN["AdminRouteGuard + AdminLayout\n(DashboardSidebarShell)"]
     end
 
     subgraph StateAndHooks["State, Hooks & API Layer"]
-        STORE["useAuthStore (Zustand)<br/>user • isAuthenticated • isInitialized"]
-        HOOKS["Custom Hooks<br/>usePincodeLookup (AbortController)"]
-        API["Domain API Modules (api/*.ts)<br/>auth • booking • priest • user • address • catalog • admin • geo • media"]
-        CLIENT["apiClient (Axios)<br/>Request Bearer Cookie + 401 Eviction + ApiError"]
+        STORE["useAuthStore (Zustand)\nuser • isAuthenticated • isInitialized"]
+        HOOKS["Custom Hooks\nusePincodeLookup (AbortController)"]
+        API["Domain API Modules (api/*.ts)\nauth • booking • priest • user • address • catalog • admin • geo • media"]
+        CLIENT["apiClient (Axios)\nRequest Bearer Cookie + 401 Eviction + ApiError"]
     end
 
-    BACKEND["Express Backend API<br/>(/api/v1)"]
+    BACKEND["Express Backend API\n(/api/v1)"]
 
     HTML --> MAIN --> APP --> Routing
     Routing --> STORE
@@ -59,9 +59,9 @@ flowchart TB
 ```mermaid
 flowchart LR
     Visitor["Guest / Devotee / Priest / Admin"]
-    SPA(("PujaCircle<br/>React 19 SPA"))
+    SPA(("PujaCircle\nReact 19 SPA"))
     API["Express Backend (/api/v1)"]
-    BrowserStorage["Browser Cookies & localStorage<br/>(pc_token / access_token)"]
+    BrowserStorage["Browser Cookies & localStorage\n(pc_token / access_token)"]
 
     Visitor -->|"UI Clicks, Forms, File Picks"| SPA
     SPA -->|"Rendered Pages, Toasts, Modals"| Visitor
@@ -72,12 +72,12 @@ flowchart LR
 ### 3.2 DFD Level 1 — Frontend Data & State Flow
 ```mermaid
 flowchart TB
-    UI["Pages & Feature Components<br/>(pages/*, components/*)"]
-    Forms["React Hook Form + Zod<br/>(schemas/*.ts)"]
-    Hooks["Custom Hooks<br/>(usePincodeLookup)"]
-    Store["Zustand Store<br/>(auth.store.ts)"]
-    ApiLayer["API Modules<br/>(api/*.ts)"]
-    Client["Axios apiClient + ApiError<br/>(api/client.ts)"]
+    UI["Pages & Feature Components\n(pages/*, components/*)"]
+    Forms["React Hook Form + Zod\n(schemas/*.ts)"]
+    Hooks["Custom Hooks\n(usePincodeLookup)"]
+    Store["Zustand Store\n(auth.store.ts)"]
+    ApiLayer["API Modules\n(api/*.ts)"]
+    Client["Axios apiClient + ApiError\n(api/client.ts)"]
     Errors["errorHandler.ts + Sonner Toast"]
 
     UI --> Forms --> ApiLayer
@@ -91,12 +91,12 @@ flowchart TB
 ### 3.3 DFD Level 2 — Startup Session & Protected Navigation
 ```mermaid
 flowchart TD
-    Mount["App.tsx Mounts"] --> CheckCookie{"hasAuthCookie()?<br/>(lib/cookies.ts)"}
-    CheckCookie -->|"No"| SetAnon["isInitialized = true<br/>isAuthenticated = false"]
+    Mount["App.tsx Mounts"] --> CheckCookie{"hasAuthCookie()?\n(lib/cookies.ts)"}
+    CheckCookie -->|"No"| SetAnon["isInitialized = true\nisAuthenticated = false"]
     CheckCookie -->|"Yes"| CallMe["GET /api/v1/auth/me"]
-    CallMe -->|"200 OK { user }"| SetUser["user = data.user<br/>isAuthenticated = true<br/>isInitialized = true"]
-    CallMe -->|"401 ApiError"| ClearCookie["removeAuthTokenCookie()<br/>isAuthenticated = false<br/>isInitialized = true"]
-    CallMe -->|"Network / Cold Start Error"| KeepCookie["Keep cookie intact<br/>isInitialized = true"]
+    CallMe -->|"200 OK { user }"| SetUser["user = data.user\nisAuthenticated = true\nisInitialized = true"]
+    CallMe -->|"401 ApiError"| ClearCookie["removeAuthTokenCookie()\nisAuthenticated = false\nisInitialized = true"]
+    CallMe -->|"Network / Cold Start Error"| KeepCookie["Keep cookie intact\nisInitialized = true"]
 ```
 
 ---
