@@ -40,9 +40,9 @@ export const PriestCard: React.FC<PriestCardProps> = ({
   const displayName = priest.displayName || priest.fullName;
   const hasReviews = Boolean(
     priest.reviewCount &&
-      priest.reviewCount > 0 &&
-      priest.rating &&
-      Number(priest.rating) > 0
+    priest.reviewCount > 0 &&
+    priest.rating &&
+    Number(priest.rating) > 0
   );
   const ratingValue = hasReviews ? Number(priest.rating).toFixed(1) : null;
   const reviewTotal = priest.reviewCount || 0;
@@ -51,10 +51,10 @@ export const PriestCard: React.FC<PriestCardProps> = ({
   const serviceAreasPreview =
     priest.serviceAreas && priest.serviceAreas.length > 0
       ? priest.serviceAreas
-          .map(formatLocalityName)
-          .filter(Boolean)
-          .slice(0, 3)
-          .join(', ')
+        .map(formatLocalityName)
+        .filter(Boolean)
+        .slice(0, 3)
+        .join(', ')
       : priest.city;
 
   const topPujas = activeServices
@@ -64,8 +64,8 @@ export const PriestCard: React.FC<PriestCardProps> = ({
 
   const matchLabel =
     showMatchLabel &&
-    typeof priest.matchScore === 'number' &&
-    Number.isFinite(priest.matchScore)
+      typeof priest.matchScore === 'number' &&
+      Number.isFinite(priest.matchScore)
       ? priest.matchScore >= 80
         ? { text: 'Excellent Match', classes: 'bg-emerald-50 border-emerald-200 text-emerald-800' }
         : priest.matchScore >= 55
@@ -127,9 +127,9 @@ export const PriestCard: React.FC<PriestCardProps> = ({
             >
               {displayName}
             </Link>
-            {matchLabel && (
+            {matchLabel && typeof priest.matchScore === 'number' && (
               <span className={`px-2 py-0.5 rounded border text-[10px] font-semibold ${matchLabel.classes}`}>
-                {matchLabel.text}
+                {Math.round(priest.matchScore)}% {matchLabel.text}
               </span>
             )}
           </div>

@@ -36,7 +36,7 @@ export const PriestPendingApprovalPage: React.FC = () => {
     {
       title: 'Devotee Roster Activation',
       status: status === 'APPROVED' ? 'COMPLETED' : 'PENDING',
-      desc: 'Live booking availability in your city',
+      desc: 'booking availability in your city',
     },
   ];
 

@@ -4,6 +4,7 @@ import { priestService, resolvePriestProfileId } from '@/services/priest.service
 import { queryUnderstandingService } from '@/services/query-understanding.service.js';
 import { userService } from '@/services/user.service.js';
 import { AppError } from '@/utils/AppError.js';
+import { understandPriestQuerySchema } from '@/schemas/priest-understand.schema.js';
 
 // Resolve either explicit priest route parameter (:id) or authenticated session user ID
 const getTargetPriestId = (req: Request): string => req.params.id || req.user!.id;
@@ -43,10 +44,35 @@ export class PriestController {
   }
 
   // GET /api/v1/priests/understand
-  async understandQuery(req: Request, res: Response, next: NextFunction): Promise<void> {
+
+  // GET /api/v1/priests/understand
+  async understandQuery(
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> {
     try {
-      const q = typeof req.query.q === 'string' ? req.query.q : '';
-      const searchIntent = await queryUnderstandingService.understandQuery(q);
+      //  Validate the incoming search query
+      const parsedQuery = understandPriestQuerySchema.safeParse({
+        q: req.query.q,
+      });
+
+      // Return validation errors if the query is invalid
+      if (!parsedQuery.success) {
+        res.status(400).json({
+          success: false,
+          message: 'Invalid search query.',
+          errors: parsedQuery.error.flatten().fieldErrors,
+        });
+        return;
+      }
+
+      // Use the validated and trimmed query
+      const q = parsedQuery.data.q;
+
+      const searchIntent =
+        await queryUnderstandingService.understandQuery(q);
+
       sendSuccess(res, 'Query understood.', {
         understoodPreferences: searchIntent.understoodPreferences,
         semanticQuery: searchIntent.intent.semanticQuery,
