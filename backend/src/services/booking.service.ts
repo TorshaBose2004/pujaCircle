@@ -1,5 +1,5 @@
 import { randomInt } from 'crypto';
-import { eq, and, or, desc, inArray, sql } from 'drizzle-orm';
+import { eq, and, or, desc, inArray, sql, lt, gt } from 'drizzle-orm';
 import { nanoid } from 'nanoid';
 import { db } from '@/db/index.js';
 import { bookings, priestProfiles, priestServices, pujaCatalog, addresses, users } from '@/models/index.js';
@@ -250,9 +250,8 @@ export class BookingService {
         action: 'UNSUPPORTED_LOCATION',
         savedAddressCount: savedAddresses.length,
         savedAddresses,
-        message: `The selected Purohit does not serve ${
-          targetLoc.locality || targetLoc.city || targetLoc.pincode
-        }. Please choose a location within their service area.`,
+        message: `The selected Purohit does not serve ${targetLoc.locality || targetLoc.city || targetLoc.pincode
+          }. Please choose a location within their service area.`,
       };
     }
 
@@ -463,8 +462,44 @@ export class BookingService {
       .filter(Boolean)
       .join(', ');
 
+
     const newBooking = await db.transaction(async (tx) => {
-      // Prevent accidental duplicate bookings by the same devotee for the same priest and time slot
+      // Serialize booking requests for this priest.
+      // Every create and accept operation must acquire this same lock.
+      const [lockedPriest] = await tx
+        .select({ id: priestProfiles.id })
+        .from(priestProfiles)
+        .where(eq(priestProfiles.id, resolvedPriestId))
+        .for('update');
+
+      if (!lockedPriest) {
+        throw new AppError(404, 'Priest profile not found.');
+      }
+
+      // Pending requests are allowed.
+      // Only CONFIRMED bookings prevent another request.
+      const [confirmedOverlap] = await tx
+        .select({ id: bookings.id })
+        .from(bookings)
+        .where(
+          and(
+            eq(bookings.priestId, resolvedPriestId),
+            eq(bookings.bookingDate, data.bookingDate),
+            eq(bookings.status, 'CONFIRMED'),
+            lt(bookings.startTime, endTime),
+            gt(bookings.endTime, startTime)
+          )
+        )
+        .limit(1);
+
+      if (confirmedOverlap) {
+        throw new AppError(
+          409,
+          'The priest already has a confirmed ceremony during this time slot.'
+        );
+      }
+
+      // Prevent duplicate requests by the same devotee.
       const [existingDuplicate] = await tx
         .select({ id: bookings.id })
         .from(bookings)
@@ -474,13 +509,19 @@ export class BookingService {
             eq(bookings.priestId, resolvedPriestId),
             eq(bookings.bookingDate, data.bookingDate),
             eq(bookings.startTime, startTime),
-            or(eq(bookings.status, 'PENDING'), eq(bookings.status, 'CONFIRMED'))
+            or(
+              eq(bookings.status, 'PENDING'),
+              eq(bookings.status, 'CONFIRMED')
+            )
           )
         )
         .limit(1);
 
       if (existingDuplicate) {
-        throw new AppError(409, 'You already have an active booking for this ceremony with this priest at this date and time.');
+        throw new AppError(
+          409,
+          'You already have an active booking for this ceremony with this priest at this date and time.'
+        );
       }
 
       const [inserted] = await tx
@@ -515,7 +556,11 @@ export class BookingService {
           status: 'PENDING',
           paymentMethod: 'OFFLINE_CASH',
           paymentStatus: 'PENDING',
-          specialInstructions: data.specialInstructions || data.notes || (data as any).userNotes || null,
+          specialInstructions:
+            data.specialInstructions ||
+            data.notes ||
+            (data as any).userNotes ||
+            null,
         })
         .returning();
 
@@ -542,66 +587,134 @@ export class BookingService {
             createdBooking.venueAddressSnapshot?.city ||
             'Selected Sanctum',
         })
-        .catch(() => {});
+        .catch(() => { });
     }
 
     return createdBooking;
   }
 
   // Priest accepts a pending ceremony booking (status -> CONFIRMED)
-  async acceptBooking(bookingId: string, priestId: string): Promise<BookingViewModel> {
-    const resolvedPriestId = (await resolvePriestProfileId(priestId)) || priestId;
+  async acceptBooking(
+    bookingId: string,
+    priestId: string
+  ): Promise<BookingViewModel> {
+    const resolvedPriestId =
+      (await resolvePriestProfileId(priestId)) || priestId;
 
-    const [booking] = await db
-      .select()
-      .from(bookings)
-      .where(eq(bookings.id, bookingId))
-      .limit(1);
-
-    if (!booking) {
-      throw new AppError(404, `Booking with ID ${bookingId} not found.`);
-    }
-
-    if (booking.priestId !== resolvedPriestId) {
-      throw new AppError(403, 'You are not authorized to accept this ceremony booking.');
-    }
-
-    if (booking.status !== 'PENDING') {
-      throw new AppError(400, `Cannot accept booking. Current status is ${booking.status}.`);
-    }
-
-    // Cryptographically secure 4-digit completion code
     const completionCode = randomInt(1000, 9999).toString();
 
+    // IDs of other pending bookings rejected by this confirmation.
+    let rejectedBookingIds: string[] = [];
+
     await db.transaction(async (tx) => {
-      const hasOverlap = await availabilityService.checkBookingOverlap(
-        resolvedPriestId,
-        booking.bookingDate,
-        booking.startTime,
-        booking.endTime
-      );
-      if (hasOverlap) {
-        throw new AppError(409, 'Cannot accept booking: you already have a confirmed ceremony during this time slot.');
+      // Lock the priest row so simultaneous accept/create operations
+      // for this priest are processed one at a time.
+      const [lockedPriest] = await tx
+        .select({ id: priestProfiles.id })
+        .from(priestProfiles)
+        .where(eq(priestProfiles.id, resolvedPriestId))
+        .for('update');
+
+      if (!lockedPriest) {
+        throw new AppError(404, 'Priest profile not found.');
       }
 
-      const [updated] = await tx
+      // Read the booking after acquiring the lock.
+      const [booking] = await tx
+        .select()
+        .from(bookings)
+        .where(eq(bookings.id, bookingId))
+        .limit(1);
+
+      if (!booking) {
+        throw new AppError(404, `Booking with ID ${bookingId} not found.`);
+      }
+
+      if (booking.priestId !== resolvedPriestId) {
+        throw new AppError(
+          403,
+          'You are not authorized to accept this ceremony booking.'
+        );
+      }
+
+      if (booking.status !== 'PENDING') {
+        throw new AppError(
+          400,
+          `Cannot accept booking. Current status is ${booking.status}.`
+        );
+      }
+
+      // Check for an already confirmed overlapping booking.
+      const [confirmedOverlap] = await tx
+        .select({ id: bookings.id })
+        .from(bookings)
+        .where(
+          and(
+            eq(bookings.priestId, resolvedPriestId),
+            eq(bookings.bookingDate, booking.bookingDate),
+            eq(bookings.status, 'CONFIRMED'),
+            lt(bookings.startTime, booking.endTime),
+            gt(bookings.endTime, booking.startTime)
+          )
+        )
+        .limit(1);
+
+      if (confirmedOverlap) {
+        throw new AppError(
+          409,
+          'Cannot accept booking because another confirmed ceremony overlaps with this time.'
+        );
+      }
+
+      // Confirm the selected booking.
+      const [confirmed] = await tx
         .update(bookings)
         .set({
           status: 'CONFIRMED',
           completionCode,
           updatedAt: new Date(),
         })
-        .where(and(eq(bookings.id, bookingId), eq(bookings.status, 'PENDING')))
+        .where(
+          and(
+            eq(bookings.id, bookingId),
+            eq(bookings.status, 'PENDING')
+          )
+        )
         .returning({ id: bookings.id });
 
-      if (!updated) {
-        throw new AppError(409, 'Booking status changed concurrently. Please refresh and try again.');
+      if (!confirmed) {
+        throw new AppError(
+          409,
+          'Booking status changed concurrently. Please refresh and try again.'
+        );
       }
+
+      // Reject every OTHER pending request that overlaps the confirmed slot.
+      const rejected = await tx
+        .update(bookings)
+        .set({
+          status: 'REJECTED',
+          rejectionReason:
+            'Another booking for this priest was confirmed for an overlapping time slot.',
+          updatedAt: new Date(),
+        })
+        .where(
+          and(
+            eq(bookings.priestId, resolvedPriestId),
+            eq(bookings.bookingDate, booking.bookingDate),
+            eq(bookings.status, 'PENDING'),
+            lt(bookings.startTime, booking.endTime),
+            gt(bookings.endTime, booking.startTime)
+          )
+        )
+        .returning({ id: bookings.id });
+
+      rejectedBookingIds = rejected.map((b) => b.id);
     });
 
+    // Transaction has committed. Send emails outside the transaction.
     const confirmedBooking = await this.getBookingById(bookingId);
 
-    // Dispatch Brevo confirmation email with 4-digit code to Devotee
     if (confirmedBooking.user?.email) {
       brevoEmailService
         .sendBookingConfirmedEmail({
@@ -619,300 +732,41 @@ export class BookingService {
             confirmedBooking.venueAddressSnapshot?.city ||
             'Selected Sanctum',
         })
-        .catch(() => {});
+        .catch((error) => {
+          console.error('Failed to send booking confirmation email:', error);
+        });
     }
 
-    return confirmedBooking;
-  }
+    // Notify each devotee whose overlapping pending request was rejected.
+    for (const rejectedId of rejectedBookingIds) {
+      try {
+        const rejectedBooking = await this.getBookingById(rejectedId);
 
-  // Priest declines a pending ceremony booking (status -> REJECTED)
-  async rejectBooking(bookingId: string, priestId: string, reason?: string): Promise<BookingViewModel> {
-    const resolvedPriestId = (await resolvePriestProfileId(priestId)) || priestId;
+        if (!rejectedBooking.user?.email) {
+          continue;
+        }
 
-    const [booking] = await db
-      .select()
-      .from(bookings)
-      .where(eq(bookings.id, bookingId))
-      .limit(1);
-
-    if (!booking) {
-      throw new AppError(404, `Booking with ID ${bookingId} not found.`);
-    }
-
-    if (booking.priestId !== resolvedPriestId) {
-      throw new AppError(403, 'You are not authorized to decline this ceremony booking.');
-    }
-
-    if (booking.status !== 'PENDING') {
-      throw new AppError(400, `Cannot reject booking. Current status is ${booking.status}.`);
-    }
-
-    const finalReason = reason || 'Declined by priest due to schedule constraints';
-
-    const [updated] = await db
-      .update(bookings)
-      .set({
-        status: 'REJECTED',
-        rejectionReason: finalReason,
-        updatedAt: new Date(),
-      })
-      .where(and(eq(bookings.id, bookingId), eq(bookings.status, 'PENDING')))
-      .returning({ id: bookings.id });
-
-    if (!updated) {
-      throw new AppError(409, 'Booking status changed concurrently. Please refresh and try again.');
-    }
-
-    const rejectedBooking = await this.getBookingById(bookingId);
-
-    // Dispatch Brevo rejection email to Devotee
-    if (rejectedBooking.user?.email) {
-      brevoEmailService
-        .sendBookingRejectedEmail({
+        await brevoEmailService.sendBookingRejectedEmail({
           devoteeEmail: rejectedBooking.user.email,
           devoteeName: rejectedBooking.user.name || 'Devotee',
           priestName: rejectedBooking.priest?.displayName || 'Purohit',
           bookingReference: rejectedBooking.bookingReference,
           serviceName: rejectedBooking.serviceName,
           bookingDate: rejectedBooking.bookingDate,
-          reason: finalReason,
-        })
-        .catch(() => {});
-    }
-
-    return rejectedBooking;
-  }
-
-  // Devotee or Priest cancels a pending or confirmed booking (status -> CANCELLED)
-  async cancelBooking(bookingId: string, actorId: string, reason?: string): Promise<BookingViewModel> {
-    const [booking] = await db
-      .select()
-      .from(bookings)
-      .where(eq(bookings.id, bookingId))
-      .limit(1);
-
-    if (!booking) {
-      throw new AppError(404, `Booking with ID ${bookingId} not found.`);
-    }
-
-    const resolvedPriestId = (await resolvePriestProfileId(actorId)) || actorId;
-    const isDevotee = booking.userId === actorId;
-    const isPriest = booking.priestId === resolvedPriestId;
-
-    if (!isDevotee && !isPriest) {
-      throw new AppError(403, 'You are not authorized to cancel this ceremony booking.');
-    }
-
-    if (!['PENDING', 'CONFIRMED'].includes(booking.status)) {
-      throw new AppError(400, `Cannot cancel booking. Current status is ${booking.status}. Only PENDING or CONFIRMED bookings may be cancelled.`);
-    }
-
-    const now = new Date();
-    const finalReason = reason || (isDevotee ? 'Cancelled by devotee' : 'Cancelled by priest');
-
-    const [updated] = await db
-      .update(bookings)
-      .set({
-        status: 'CANCELLED',
-        cancelledBy: isDevotee ? 'USER' : 'PRIEST',
-        cancellationReason: finalReason,
-        cancelledAt: now,
-        updatedAt: now,
-      })
-      .where(and(eq(bookings.id, bookingId), inArray(bookings.status, ['PENDING', 'CONFIRMED'])))
-      .returning({ id: bookings.id });
-
-    if (!updated) {
-      throw new AppError(409, 'Booking status changed concurrently. Please refresh and try again.');
-    }
-
-    const cancelledBooking = await this.getBookingById(bookingId);
-
-    // Notify the other party about the cancellation
-    const notifyEmail = isDevotee ? cancelledBooking.priest?.email : cancelledBooking.user?.email;
-    const notifyName = isDevotee ? cancelledBooking.priest?.displayName : cancelledBooking.user?.name;
-    const actorName = isDevotee ? cancelledBooking.user?.name || 'Devotee' : cancelledBooking.priest?.displayName || 'Purohit';
-
-    if (notifyEmail) {
-      brevoEmailService
-        .sendBookingCancelledEmail({
-          recipientEmail: notifyEmail,
-          recipientName: notifyName || 'User',
-          cancelledByName: actorName,
-          bookingReference: cancelledBooking.bookingReference,
-          serviceName: cancelledBooking.serviceName,
-          bookingDate: cancelledBooking.bookingDate,
-          reason: finalReason,
-        })
-        .catch(() => {});
-    }
-
-    return cancelledBooking;
-  }
-
-  // Priest marks ceremony completed after verifying 4-digit devotee completionCode
-  async completeBooking(
-    bookingId: string,
-    priestId: string,
-    completionCode?: string
-  ): Promise<BookingViewModel> {
-    const resolvedPriestId = (await resolvePriestProfileId(priestId)) || priestId;
-
-    const [booking] = await db
-      .select()
-      .from(bookings)
-      .where(eq(bookings.id, bookingId))
-      .limit(1);
-
-    if (!booking) {
-      throw new AppError(404, `Booking with ID ${bookingId} not found.`);
-    }
-
-    if (booking.priestId !== resolvedPriestId) {
-      throw new AppError(403, 'You are not authorized to complete this ceremony booking.');
-    }
-
-    if (booking.status === 'COMPLETED') {
-      throw new AppError(400, 'This ceremony is already marked as completed.');
-    }
-    if (booking.status !== 'CONFIRMED') {
-      throw new AppError(
-        400,
-        `Cannot complete booking. Current status is ${booking.status}. Only confirmed ceremonies can be completed.`
-      );
-    }
-
-    if (!completionCode || !completionCode.trim()) {
-      throw new AppError(400, '4-digit devotee completion verification code is required.');
-    }
-
-    if (booking.completionCode && booking.completionCode.trim() !== completionCode.trim()) {
-      throw new AppError(400, 'Invalid completion code. Please verify the 4-digit code provided by the devotee.');
-    }
-
-    const now = new Date();
-    const [updated] = await db
-      .update(bookings)
-      .set({
-        status: 'COMPLETED',
-        paymentStatus: 'PAID_OFFLINE',
-        completedAt: now,
-        updatedAt: now,
-      })
-      .where(and(eq(bookings.id, bookingId), eq(bookings.status, 'CONFIRMED')))
-      .returning({ id: bookings.id });
-
-    if (!updated) {
-      throw new AppError(409, 'Booking status changed concurrently. Please refresh and try again.');
-    }
-
-    const completedBooking = await this.getBookingById(bookingId);
-
-    // Dispatch Brevo ceremony fulfillment & review invitation email to Devotee
-    if (completedBooking.user?.email) {
-      brevoEmailService
-        .sendBookingCompletedEmail({
-          devoteeEmail: completedBooking.user.email,
-          devoteeName: completedBooking.user.name || 'Devotee',
-          priestName: completedBooking.priest?.displayName || 'Purohit',
-          bookingReference: completedBooking.bookingReference,
-          serviceName: completedBooking.serviceName,
-          bookingDate: completedBooking.bookingDate,
-          totalPrice: completedBooking.totalPrice,
-        })
-        .catch(() => {});
-    }
-
-    return completedBooking;
-  }
-
-  // Devotee submits star rating and review feedback for a completed ceremony
-  async submitRating(userId: string, data: RatingInput): Promise<any> {
-    if (!data.bookingId) {
-      throw new AppError(400, 'Booking ID is required to submit a rating.');
-    }
-
-    const [booking] = await db
-      .select()
-      .from(bookings)
-      .where(eq(bookings.id, data.bookingId))
-      .limit(1);
-
-    if (!booking) {
-      throw new AppError(404, `Booking with ID ${data.bookingId} not found.`);
-    }
-
-    if (booking.userId !== userId) {
-      throw new AppError(403, 'You are not authorized to submit a review for this ceremony booking.');
-    }
-
-    if (booking.status !== 'COMPLETED') {
-      throw new AppError(400, 'Ratings and reviews can only be submitted for completed ceremonies.');
-    }
-
-    if (booking.rating !== null && booking.rating !== undefined) {
-      throw new AppError(400, 'A review has already been submitted for this ceremony booking.');
-    }
-
-    if (!data.rating || typeof data.rating !== 'number' || data.rating < 1 || data.rating > 5) {
-      throw new AppError(400, 'A valid rating between 1 and 5 stars is required.');
-    }
-
-    const now = new Date();
-    const finalRating = data.rating;
-    const finalReview = data.review ? data.review.trim() : null;
-
-    let avgRating = 0;
-    let reviewCount = 0;
-
-    await db.transaction(async (tx) => {
-      await tx
-        .update(bookings)
-        .set({
-          rating: finalRating,
-          review: finalReview,
-          updatedAt: now,
-        })
-        .where(eq(bookings.id, data.bookingId!));
-
-      if (booking.priestId) {
-        const priestTargetId = booking.priestId;
-        const [stats] = await tx
-          .select({
-            avgRating: sql<number>`COALESCE(AVG(${bookings.rating}), 0)`,
-            reviewCount: sql<number>`COUNT(${bookings.rating})::int`,
-          })
-          .from(bookings)
-          .where(
-            and(
-              eq(bookings.priestId, priestTargetId),
-              eq(bookings.status, 'COMPLETED'),
-              sql`${bookings.rating} > 0`
-            )
-          );
-
-        reviewCount = Number(stats?.reviewCount || 0);
-        avgRating = Number(stats?.avgRating || 0);
-
-        await tx
-          .update(priestProfiles)
-          .set({
-            rating: avgRating.toFixed(2),
-            reviewCount,
-            updatedAt: now,
-          })
-          .where(eq(priestProfiles.id, priestTargetId));
+          reason:
+            'Another devotee’s booking was accepted by the priest for an overlapping time slot.',
+        });
+      } catch (error) {
+        console.error(
+          `Failed to send rejection email for booking ${rejectedId}:`,
+          error
+        );
       }
-    });
+    }
 
-    return {
-      bookingId: data.bookingId,
-      rating: finalRating,
-      review: finalReview,
-      priestAverageRating: avgRating.toFixed(2),
-      priestReviewCount: reviewCount,
-    };
+    return confirmedBooking;
   }
 }
+
 
 export const bookingService = new BookingService();

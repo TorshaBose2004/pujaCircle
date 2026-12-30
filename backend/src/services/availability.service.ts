@@ -415,10 +415,10 @@ export class AvailabilityService {
       const status: 'AVAILABLE' | 'FULL_DAY_OFF' | 'PARTIAL_BLOCK' | 'CUSTOM_HOURS' = isFullDayOff
         ? 'FULL_DAY_OFF'
         : hasCustomHours
-        ? 'CUSTOM_HOURS'
-        : dayExceptions.length > 0
-        ? 'PARTIAL_BLOCK'
-        : 'AVAILABLE';
+          ? 'CUSTOM_HOURS'
+          : dayExceptions.length > 0
+            ? 'PARTIAL_BLOCK'
+            : 'AVAILABLE';
 
       const hasBooking = confirmedBookings.some((b) => b.bookingDate === dateStr);
 
@@ -452,7 +452,8 @@ export class AvailabilityService {
     date: string,
     durationMinutes: number = 120
   ): Promise<any[]> {
-    const targetPriestId = (await resolvePriestProfileId(priestId)) || priestId;
+    const targetPriestId =
+      (await resolvePriestProfileId(priestId)) || priestId;
 
     const [profile] = await db
       .select({
@@ -463,8 +464,11 @@ export class AvailabilityService {
       .where(eq(priestProfiles.id, targetPriestId))
       .limit(1);
 
-    const defaultStartTime = profile?.defaultStartTime?.slice(0, 5) || '07:00';
-    const defaultEndTime = profile?.defaultEndTime?.slice(0, 5) || '21:00';
+    const defaultStartTime =
+      profile?.defaultStartTime?.slice(0, 5) || '07:00';
+
+    const defaultEndTime =
+      profile?.defaultEndTime?.slice(0, 5) || '21:00';
 
     const dayStart = parseISTDateTime(date, '00:00');
     const dayEnd = parseISTDateTime(date, '23:59');
@@ -480,10 +484,15 @@ export class AvailabilityService {
         )
       );
 
+    // Full-day leave means no slots are available.
     const hasFullLeave = exceptions.some((e) => e.isFullDay);
-    if (hasFullLeave) return [];
 
-    const activeBookings = await db
+    if (hasFullLeave) {
+      return [];
+    }
+
+    // Only confirmed bookings block a time slot.
+    const confirmedBookings = await db
       .select({
         startTime: bookings.startTime,
         endTime: bookings.endTime,
@@ -493,18 +502,34 @@ export class AvailabilityService {
         and(
           eq(bookings.priestId, targetPriestId),
           eq(bookings.bookingDate, date),
-          or(eq(bookings.status, 'CONFIRMED'), eq(bookings.status, 'PENDING'))
+          eq(bookings.status, 'CONFIRMED')
         )
       );
 
-    const timeToMins = (t: string) => {
-      const [h = '0', m = '0'] = t.split(':');
+    // Pending requests are counted separately.
+    const pendingBookings = await db
+      .select({
+        startTime: bookings.startTime,
+        endTime: bookings.endTime,
+      })
+      .from(bookings)
+      .where(
+        and(
+          eq(bookings.priestId, targetPriestId),
+          eq(bookings.bookingDate, date),
+          eq(bookings.status, 'PENDING')
+        )
+      );
+
+    const timeToMins = (time: string): number => {
+      const [h = '0', m = '0'] = time.split(':');
       return parseInt(h, 10) * 60 + parseInt(m, 10);
     };
 
-    const minsToTime = (mins: number) => {
+    const minsToTime = (mins: number): string => {
       const h = Math.floor(mins / 60).toString().padStart(2, '0');
       const m = (mins % 60).toString().padStart(2, '0');
+
       return `${h}:${m}`;
     };
 
@@ -512,6 +537,7 @@ export class AvailabilityService {
     const endMin = timeToMins(defaultEndTime);
 
     const slots: any[] = [];
+
     let currentStart = startMin;
 
     const now = new Date();
@@ -520,38 +546,88 @@ export class AvailabilityService {
 
     while (currentStart + durationMinutes <= endMin) {
       const currentEnd = currentStart + durationMinutes;
+
       const startStr = minsToTime(currentStart);
       const endStr = minsToTime(currentEnd);
 
+      // Check partial blackout exceptions.
       const matchingBlackout = exceptions.find((e) => {
-        if (e.exceptionType !== 'BLOCK') return false;
-        const boStart = timeToMins(toISTTimeString(new Date(e.startAt)));
-        const boEnd = timeToMins(toISTTimeString(new Date(e.endAt)));
+        if (e.exceptionType !== 'BLOCK') {
+          return false;
+        }
+
+        const boStart = timeToMins(
+          toISTTimeString(new Date(e.startAt))
+        );
+
+        const boEnd = timeToMins(
+          toISTTimeString(new Date(e.endAt))
+        );
+
         return currentStart < boEnd && currentEnd > boStart;
       });
 
-      const matchingBooking = activeBookings.find((b) => {
-        const bStart = timeToMins(b.startTime);
-        const bEnd = timeToMins(b.endTime);
-        return currentStart < bEnd && currentEnd > bStart;
+      // Check confirmed bookings only.
+      const matchingConfirmedBooking = confirmedBookings.find((b) => {
+        const bookingStart = timeToMins(b.startTime);
+        const bookingEnd = timeToMins(b.endTime);
+
+        return (
+          currentStart < bookingEnd &&
+          currentEnd > bookingStart
+        );
       });
 
+      // Count all pending requests that overlap this slot.
+      const pendingRequestCount = pendingBookings.filter((b) => {
+        const bookingStart = timeToMins(b.startTime);
+        const bookingEnd = timeToMins(b.endTime);
+
+        return (
+          currentStart < bookingEnd &&
+          currentEnd > bookingStart
+        );
+      }).length;
+
       const isBlackout = Boolean(matchingBlackout);
-      const isBooked = Boolean(matchingBooking);
+      const isBooked = Boolean(matchingConfirmedBooking);
 
-      // Verify slot has not already passed in Asia/Kolkata (IST)
-      const isPast = date < currentISTDate || (date === currentISTDate && startStr <= currentISTTime);
+      const isPast =
+        date < currentISTDate ||
+        (date === currentISTDate && startStr <= currentISTTime);
 
-      // Verify minimum 12-hour advance booking notice window (Purohits require preparation time)
-      const [bookingYear = 0, bookingMonth = 1, bookingDay = 1] = date.split('-').map(Number);
-      const [startHour = 0, startMinute = 0] = startStr.split(':').map(Number);
-      const slotTimestampIST = Date.UTC(bookingYear, bookingMonth - 1, bookingDay, startHour, startMinute) - (5.5 * 60 * 60 * 1000);
-      const advanceMinutes = Math.floor((slotTimestampIST - now.getTime()) / (60 * 1000));
+      // Minimum 12-hour advance booking notice.
+      const [bookingYear = 0, bookingMonth = 1, bookingDay = 1] =
+        date.split('-').map(Number);
+
+      const [startHour = 0, startMinute = 0] =
+        startStr.split(':').map(Number);
+
+      const slotTimestampIST =
+        Date.UTC(
+          bookingYear,
+          bookingMonth - 1,
+          bookingDay,
+          startHour,
+          startMinute
+        ) -
+        5.5 * 60 * 60 * 1000;
+
+      const advanceMinutes = Math.floor(
+        (slotTimestampIST - now.getTime()) / (60 * 1000)
+      );
+
       const isWithinNoticeWindow = advanceMinutes < 12 * 60;
 
-      const isUnavailable = isBlackout || isBooked || isPast || isWithinNoticeWindow;
+      // Pending requests do NOT make a slot unavailable.
+      const isUnavailable =
+        isBlackout ||
+        isBooked ||
+        isPast ||
+        isWithinNoticeWindow;
 
       let blockedReason: string | undefined;
+
       if (isPast) {
         blockedReason = 'Time has passed';
       } else if (isWithinNoticeWindow) {
@@ -569,9 +645,13 @@ export class AvailabilityService {
         slotDate: date,
         startTime: startStr,
         endTime: endStr,
+
         status: isUnavailable ? 'BOOKED' : 'AVAILABLE',
         isBlocked: isUnavailable,
         blockedReason,
+
+        // New field for the frontend.
+        pendingRequestCount,
       });
 
       currentStart += durationMinutes;
