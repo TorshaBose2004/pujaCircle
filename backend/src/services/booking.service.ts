@@ -766,6 +766,276 @@ export class BookingService {
 
     return confirmedBooking;
   }
+
+  // Priest declines a pending ceremony booking (status -> REJECTED)
+  async rejectBooking(bookingId: string, priestId: string, reason?: string): Promise<BookingViewModel> {
+    const resolvedPriestId = (await resolvePriestProfileId(priestId)) || priestId;
+
+    const [booking] = await db
+      .select()
+      .from(bookings)
+      .where(eq(bookings.id, bookingId))
+      .limit(1);
+
+    if (!booking) {
+      throw new AppError(404, `Booking with ID ${bookingId} not found.`);
+    }
+
+    if (booking.priestId !== resolvedPriestId) {
+      throw new AppError(403, 'You are not authorized to decline this ceremony booking.');
+    }
+
+    if (booking.status !== 'PENDING') {
+      throw new AppError(400, `Cannot reject booking. Current status is ${booking.status}.`);
+    }
+
+    const finalReason = reason || 'Declined by priest due to schedule constraints';
+
+    await db
+      .update(bookings)
+      .set({
+        status: 'REJECTED',
+        rejectionReason: finalReason,
+        updatedAt: new Date(),
+      })
+      .where(eq(bookings.id, bookingId));
+
+    const rejectedBooking = await this.getBookingById(bookingId);
+
+    if (rejectedBooking.user?.email) {
+      brevoEmailService
+        .sendBookingRejectedEmail({
+          devoteeEmail: rejectedBooking.user.email,
+          devoteeName: rejectedBooking.user.name || 'Devotee',
+          priestName: rejectedBooking.priest?.displayName || 'Purohit',
+          bookingReference: rejectedBooking.bookingReference,
+          serviceName: rejectedBooking.serviceName,
+          bookingDate: rejectedBooking.bookingDate,
+          reason: finalReason,
+        })
+        .catch(() => {});
+    }
+
+    return rejectedBooking;
+  }
+
+  // Devotee or Priest cancels a pending or confirmed booking (status -> CANCELLED)
+  async cancelBooking(bookingId: string, actorId: string, reason?: string): Promise<BookingViewModel> {
+    const [booking] = await db
+      .select()
+      .from(bookings)
+      .where(eq(bookings.id, bookingId))
+      .limit(1);
+
+    if (!booking) {
+      throw new AppError(404, `Booking with ID ${bookingId} not found.`);
+    }
+
+    const resolvedPriestId = (await resolvePriestProfileId(actorId)) || actorId;
+    const isDevotee = booking.userId === actorId;
+    const isPriest = booking.priestId === resolvedPriestId;
+
+    if (!isDevotee && !isPriest) {
+      throw new AppError(403, 'You are not authorized to cancel this ceremony booking.');
+    }
+
+    if (!['PENDING', 'CONFIRMED'].includes(booking.status)) {
+      throw new AppError(400, `Cannot cancel booking. Current status is ${booking.status}. Only PENDING or CONFIRMED bookings may be cancelled.`);
+    }
+
+    const now = new Date();
+    const finalReason = reason || (isDevotee ? 'Cancelled by devotee' : 'Cancelled by priest');
+
+    await db
+      .update(bookings)
+      .set({
+        status: 'CANCELLED',
+        cancelledBy: isDevotee ? 'USER' : 'PRIEST',
+        cancellationReason: finalReason,
+        cancelledAt: now,
+        updatedAt: now,
+      })
+      .where(eq(bookings.id, bookingId));
+
+    const cancelledBooking = await this.getBookingById(bookingId);
+
+    const notifyEmail = isDevotee ? cancelledBooking.priest?.email : cancelledBooking.user?.email;
+    const notifyName = isDevotee ? cancelledBooking.priest?.displayName : cancelledBooking.user?.name;
+    const actorName = isDevotee ? cancelledBooking.user?.name || 'Devotee' : cancelledBooking.priest?.displayName || 'Purohit';
+
+    if (notifyEmail) {
+      brevoEmailService
+        .sendBookingCancelledEmail({
+          recipientEmail: notifyEmail,
+          recipientName: notifyName || 'User',
+          cancelledByName: actorName,
+          bookingReference: cancelledBooking.bookingReference,
+          serviceName: cancelledBooking.serviceName,
+          bookingDate: cancelledBooking.bookingDate,
+          reason: finalReason,
+        })
+        .catch(() => {});
+    }
+
+    return cancelledBooking;
+  }
+
+  // Priest marks ceremony completed after verifying 4-digit devotee completionCode
+  async completeBooking(
+    bookingId: string,
+    priestId: string,
+    completionCode?: string
+  ): Promise<BookingViewModel> {
+    const resolvedPriestId = (await resolvePriestProfileId(priestId)) || priestId;
+
+    const [booking] = await db
+      .select()
+      .from(bookings)
+      .where(eq(bookings.id, bookingId))
+      .limit(1);
+
+    if (!booking) {
+      throw new AppError(404, `Booking with ID ${bookingId} not found.`);
+    }
+
+    if (booking.priestId !== resolvedPriestId) {
+      throw new AppError(403, 'You are not authorized to complete this ceremony booking.');
+    }
+
+    if (booking.status === 'COMPLETED') {
+      throw new AppError(400, 'This ceremony is already marked as completed.');
+    }
+    if (booking.status !== 'CONFIRMED') {
+      throw new AppError(
+        400,
+        `Cannot complete booking. Current status is ${booking.status}. Only confirmed ceremonies can be completed.`
+      );
+    }
+
+    if (!completionCode || !completionCode.trim()) {
+      throw new AppError(400, '4-digit devotee completion verification code is required.');
+    }
+
+    if (booking.completionCode && booking.completionCode.trim() !== completionCode.trim()) {
+      throw new AppError(400, 'Invalid completion code. Please verify the 4-digit code provided by the devotee.');
+    }
+
+    const now = new Date();
+    await db
+      .update(bookings)
+      .set({
+        status: 'COMPLETED',
+        paymentStatus: 'PAID_OFFLINE',
+        completedAt: now,
+        updatedAt: now,
+      })
+      .where(eq(bookings.id, bookingId));
+
+    const completedBooking = await this.getBookingById(bookingId);
+
+    if (completedBooking.user?.email) {
+      brevoEmailService
+        .sendBookingCompletedEmail({
+          devoteeEmail: completedBooking.user.email,
+          devoteeName: completedBooking.user.name || 'Devotee',
+          priestName: completedBooking.priest?.displayName || 'Purohit',
+          bookingReference: completedBooking.bookingReference,
+          serviceName: completedBooking.serviceName,
+          bookingDate: completedBooking.bookingDate,
+          totalPrice: completedBooking.totalPrice,
+        })
+        .catch(() => {});
+    }
+
+    return completedBooking;
+  }
+
+  // Devotee submits star rating and review feedback for a completed ceremony
+  async submitRating(userId: string, data: RatingInput): Promise<any> {
+    if (!data.bookingId) {
+      throw new AppError(400, 'Booking ID is required to submit a rating.');
+    }
+
+    const [booking] = await db
+      .select()
+      .from(bookings)
+      .where(eq(bookings.id, data.bookingId))
+      .limit(1);
+
+    if (!booking) {
+      throw new AppError(404, `Booking with ID ${data.bookingId} not found.`);
+    }
+
+    if (booking.userId !== userId) {
+      throw new AppError(403, 'You are not authorized to submit a review for this ceremony booking.');
+    }
+
+    if (booking.status !== 'COMPLETED') {
+      throw new AppError(400, 'Ratings and reviews can only be submitted for completed ceremonies.');
+    }
+
+    if (booking.rating !== null && booking.rating !== undefined) {
+      throw new AppError(400, 'A review has already been submitted for this ceremony booking.');
+    }
+
+    if (!data.rating || typeof data.rating !== 'number' || data.rating < 1 || data.rating > 5) {
+      throw new AppError(400, 'A valid rating between 1 and 5 stars is required.');
+    }
+
+    const now = new Date();
+    const finalRating = data.rating;
+    const finalReview = data.review ? data.review.trim() : null;
+    await db
+      .update(bookings)
+      .set({
+        rating: finalRating,
+        review: finalReview,
+        updatedAt: now,
+      })
+      .where(eq(bookings.id, data.bookingId));
+
+    let avgRating = 0;
+    let reviewCount = 0;
+
+    if (booking.priestId) {
+      const priestTargetId = booking.priestId;
+      const priestCompletedBookings = await db
+        .select({ rating: bookings.rating })
+        .from(bookings)
+        .where(
+          and(
+            eq(bookings.priestId, priestTargetId),
+            eq(bookings.status, 'COMPLETED')
+          )
+        );
+
+      const validRatings = priestCompletedBookings
+        .map((b) => b.rating)
+        .filter((r): r is number => typeof r === 'number' && r > 0);
+
+      reviewCount = validRatings.length;
+      avgRating = reviewCount > 0
+        ? validRatings.reduce((acc, curr) => acc + curr, 0) / reviewCount
+        : 0;
+
+      await db
+        .update(priestProfiles)
+        .set({
+          rating: avgRating.toFixed(2),
+          reviewCount,
+          updatedAt: now,
+        })
+        .where(eq(priestProfiles.id, priestTargetId));
+    }
+
+    return {
+      bookingId: data.bookingId,
+      rating: finalRating,
+      review: finalReview,
+      priestAverageRating: avgRating.toFixed(2),
+      priestReviewCount: reviewCount,
+    };
+  }
 }
 
 
