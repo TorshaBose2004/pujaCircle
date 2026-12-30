@@ -15,11 +15,56 @@ import { getPagination } from '@/utils/pagination.js';
 import { PriestViewModel, toPriestViewModel } from '@/views/priest.view.js';
 import { logMemory } from '@/utils/memory-monitor.js';
 
+
+
 function getConfiguredModelName(): string {
   if (process.env.EMBEDDING_PROVIDER === 'huggingface') {
     return process.env.HF_EMBEDDING_MODEL || 'intfloat/multilingual-e5-small';
   }
   return process.env.EMBEDDING_MODEL || 'intfloat/multilingual-e5-small';
+}
+
+/** Normalizes service names before exact comparison. */
+function normalizeServiceName(value: string): string {
+  return value
+    .toLocaleLowerCase()
+    .trim()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/\s+/g, ' ');
+}
+
+/**
+ * Returns true when a priest offers the explicitly requested ceremony.
+ * This is used as a relevance safeguard for semantic searches, not as a fuzzy match.
+ */
+function hasExactRequestedService(
+  priest: PriestViewModel,
+  intent: PriestFilterParams
+): boolean {
+  const activeServices = (priest.services || []).filter((service) => service.isActive);
+  const requestedServiceName = intent.serviceName?.trim();
+
+  return activeServices.some((service) => {
+    const catalogMatches = Boolean(
+      intent.catalogId && service.pujaCatalogId === intent.catalogId
+    );
+    const nameMatches = Boolean(
+      requestedServiceName &&
+      normalizeServiceName(service.serviceName) === normalizeServiceName(requestedServiceName)
+    );
+
+    return catalogMatches || nameMatches;
+  });
+}
+
+/**
+ * Minimum cosine similarity for semantic candidates. Tune this against real,
+ * labelled search examples; 0.55 is a starting value, not a universal threshold.
+ */
+function getMinimumSemanticSimilarity(): number {
+  const configured = Number(process.env.PRIEST_SEMANTIC_MIN_SIMILARITY ?? 0.55);
+  if (!Number.isFinite(configured)) return 0.55;
+  return Math.min(Math.max(configured, 0), 1);
 }
 
 export interface PriestSearchMeta {
@@ -355,41 +400,39 @@ export class PriestSearchService {
     const sqlConditions: SQL[] = [...filterConditions];
 
     if (effectiveIntent.catalogId?.trim()) {
+
+
       const catId = effectiveIntent.catalogId.trim();
+
       sqlConditions.push(
         sql`EXISTS (
-          SELECT 1 FROM ${priestServices}
-          WHERE ${priestServices.priestId} = ${priestProfiles.id}
-            AND (
-              ${priestServices.pujaCatalogId} = ${catId}::uuid
-              OR EXISTS (
-                SELECT 1 FROM ${pujaCatalog}
-                WHERE ${pujaCatalog.id} = ${catId}::uuid
-                  AND (
-                    ${priestServices.serviceName} ILIKE ('%' || ${pujaCatalog.name} || '%')
-                    OR ${pujaCatalog.name} ILIKE ('%' || ${priestServices.serviceName} || '%')
-                  )
-              )
-            )
-            AND ${priestServices.isActive} = true
-        )`
+      SELECT 1
+      FROM ${priestServices}
+      WHERE ${priestServices.priestId} = ${priestProfiles.id}
+        AND ${priestServices.pujaCatalogId} = ${catId}::uuid
+        AND ${priestServices.isActive} = true
+    )`
       );
     }
 
-    if (effectiveIntent.serviceName?.trim()) {
+
+    if (
+      effectiveIntent.serviceName?.trim() &&
+      !effectiveIntent.catalogId?.trim()
+    ) {
       const sName = effectiveIntent.serviceName.trim();
+
       sqlConditions.push(
         sql`EXISTS (
-          SELECT 1 FROM ${priestServices}
-          WHERE ${priestServices.priestId} = ${priestProfiles.id}
-            AND (
-              ${priestServices.serviceName} ILIKE ${'%' + sName + '%'}
-              OR ${sName} ILIKE ('%' || ${priestServices.serviceName} || '%')
-            )
-            AND ${priestServices.isActive} = true
-        )`
+      SELECT 1
+      FROM ${priestServices}
+      WHERE ${priestServices.priestId} = ${priestProfiles.id}
+        AND LOWER(TRIM(${priestServices.serviceName})) = LOWER(TRIM(${sName}))
+        AND ${priestServices.isActive} = true
+    )`
       );
     }
+
 
     if (effectiveIntent.searchQuery?.trim()) {
       const rawTerm = effectiveIntent.searchQuery.trim();
@@ -413,51 +456,68 @@ export class PriestSearchService {
       );
     }
 
-    // Run SQL candidate query and Semantic vector search in parallel (never short-circuiting before semantic)
+    // Run SQL candidate query and Semantic vector search in parallel.
+    // If semantic search fails, retain the normal SQL results as a graceful fallback.
     const semanticText = effectiveIntent.semanticQuery?.trim();
+    let semanticSearchFailed = false;
     const [sqlPriests, semanticMatches] = await Promise.all([
       this.fetchFormattedPriests(sqlConditions, includePrivate),
       semanticText
         ? (async () => {
-            logMemory('semantic_search_before');
-            try {
-              const vec = await generateQueryEmbedding(semanticText);
-              const matches = await searchSemanticServices(vec);
-              logMemory('semantic_search_after', { matchCount: matches.length });
-              return matches;
-            } catch (err) {
-              console.warn(
-                '[PriestSearchService] Semantic search degraded to SQL:',
-                err instanceof Error ? err.message : 'unavailable'
-              );
-              logMemory('semantic_search_degraded');
-              return [];
-            }
-          })()
+          logMemory('semantic_search_before');
+          try {
+            const vec = await generateQueryEmbedding(semanticText);
+            const matches = await searchSemanticServices(vec);
+            logMemory('semantic_search_after', { matchCount: matches.length });
+            return matches;
+          } catch (err) {
+            semanticSearchFailed = true;
+            console.warn(
+              '[PriestSearchService] Semantic search degraded to SQL:',
+              err instanceof Error ? err.message : 'unavailable'
+            );
+            logMemory('semantic_search_degraded');
+            return [];
+          }
+        })()
         : Promise.resolve([]),
     ]);
 
     const candidates = [...sqlPriests];
 
+    // Attach semantic relevance to each priest returned by vector search.
     if (semanticMatches.length > 0) {
-      const relevanceByPriest = new Map<string, { similarity: number; matchedServices: Set<string> }>();
-      for (const m of semanticMatches) {
-        const entry = relevanceByPriest.get(m.priestId) || {
+      const relevanceByPriest = new Map<
+        string,
+        { similarity: number; matchedServices: Set<string> }
+      >();
+
+      for (const match of semanticMatches) {
+        const entry = relevanceByPriest.get(match.priestId) || {
           similarity: 0,
           matchedServices: new Set<string>(),
         };
-        if (m.similarity > entry.similarity) entry.similarity = m.similarity;
-        entry.matchedServices.add(m.serviceName);
-        relevanceByPriest.set(m.priestId, entry);
+
+        if (match.similarity > entry.similarity) {
+          entry.similarity = match.similarity;
+        }
+
+        entry.matchedServices.add(match.serviceName);
+        relevanceByPriest.set(match.priestId, entry);
       }
 
-      const existingIds = new Set(candidates.map((p) => p.id));
+      const existingIds = new Set(candidates.map((priest) => priest.id));
       const missingPriestIds = Array.from(
-        new Set(semanticMatches.map((m) => m.priestId).filter((id) => !existingIds.has(id)))
+        new Set(
+          semanticMatches
+            .map((match) => match.priestId)
+            .filter((id) => !existingIds.has(id))
+        )
       );
 
       if (missingPriestIds.length > 0) {
-        // Hydrate semantic-only priests using the SAME base/location/language/experience filters
+        // Keep the existing hydration conditions here; the broader D3 filter audit
+        // is separate from this D1 semantic-ranking correction.
         const extraPriests = await this.fetchFormattedPriests(
           [...filterConditions, inArray(priestProfiles.id, missingPriestIds)],
           includePrivate
@@ -466,14 +526,29 @@ export class PriestSearchService {
       }
 
       for (const priest of candidates) {
-        const rel = relevanceByPriest.get(priest.id);
-        if (rel) {
+        const relevance = relevanceByPriest.get(priest.id);
+        if (relevance) {
           priest.semanticRelevance = {
-            similarity: Number(rel.similarity.toFixed(3)),
-            matchedServices: Array.from(rel.matchedServices),
+            similarity: Number(relevance.similarity.toFixed(3)),
+            matchedServices: Array.from(relevance.matchedServices),
           };
         }
       }
+    }
+
+    // D1: For a successful semantic search, remove unrelated SQL-only candidates.
+    // Exact ceremony matches are retained even when their vector score is low.
+    // If semantic search itself failed, preserve SQL results as the fallback.
+    if (semanticText && !semanticSearchFailed) {
+      const minimumSimilarity = getMinimumSemanticSimilarity();
+      const relevantCandidates = candidates.filter((priest) => {
+        const exactServiceMatch = hasExactRequestedService(priest, effectiveIntent);
+        const similarity = priest.semanticRelevance?.similarity ?? 0;
+        return exactServiceMatch || similarity >= minimumSimilarity;
+      });
+
+      candidates.length = 0;
+      candidates.push(...relevantCandidates);
     }
 
     // Availability filtering on requested date
@@ -482,13 +557,37 @@ export class PriestSearchService {
       await Promise.all(
         candidates.map(async (priest) => {
           try {
-            const matchingService = (priest.services || []).find((s) =>
-              effectiveIntent.catalogId
-                ? s.pujaCatalogId === effectiveIntent.catalogId
-                : effectiveIntent.serviceName
-                  ? s.serviceName.toLowerCase().includes(effectiveIntent.serviceName!.toLowerCase())
-                  : false
-            );
+
+            const matchingService = (priest.services || []).find((service) => {
+              if (!service.isActive) return false;
+
+              if (effectiveIntent.catalogId?.trim()) {
+                return service.pujaCatalogId === effectiveIntent.catalogId;
+              }
+
+              if (effectiveIntent.serviceName?.trim()) {
+                const target = normalizeServiceName(effectiveIntent.serviceName);
+
+                // First check for an exact service-name match.
+                if (normalizeServiceName(service.serviceName) === target) {
+                  return true;
+                }
+
+                // Otherwise, check services identified by semantic search.
+                const semanticServiceNames = new Set(
+                  (priest.semanticRelevance?.matchedServices || []).map(
+                    normalizeServiceName
+                  )
+                );
+
+                return semanticServiceNames.has(
+                  normalizeServiceName(service.serviceName)
+                );
+              }
+
+              return false;
+            });
+
             const duration = matchingService?.durationMinutes || 60;
             const slots = await availabilityService.getDaySlots(priest.id, requestedDate, duration);
             priest.isAvailableOnDate = slots.some((slot) => slot.status === 'AVAILABLE');
@@ -505,26 +604,25 @@ export class PriestSearchService {
     const paginated =
       rawParams.page || rawParams.limit
         ? (() => {
-            const { limit, offset } = getPagination(rawParams);
-            return ranked.slice(offset, offset + limit);
-          })()
+          const { limit, offset } = getPagination(rawParams);
+          return ranked.slice(offset, offset + limit);
+        })()
         : ranked;
 
     const emptyResultInfo =
       paginated.length === 0
         ? {
-            reason:
-              resolvedLocation.source === 'explicit_search'
-                ? 'no_priests_in_explicit_location'
-                : 'no_matching_priests',
-            message:
-              resolvedLocation.source === 'explicit_search'
-                ? `No verified priests matched your criteria in ${
-                    activeLocation.pincode || activeLocation.area || activeLocation.city
-                  }. Saved home address was not used as a fallback.`
-                : 'No verified priests matched your active filters.',
-            didFallbackToSavedAddress: false as const,
-          }
+          reason:
+            resolvedLocation.source === 'explicit_search'
+              ? 'no_priests_in_explicit_location'
+              : 'no_matching_priests',
+          message:
+            resolvedLocation.source === 'explicit_search'
+              ? `No verified priests matched your criteria in ${activeLocation.pincode || activeLocation.area || activeLocation.city
+              }. Saved home address was not used as a fallback.`
+              : 'No verified priests matched your active filters.',
+          didFallbackToSavedAddress: false as const,
+        }
         : undefined;
 
     return {
