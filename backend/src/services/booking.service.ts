@@ -813,7 +813,7 @@ export class BookingService {
           bookingDate: rejectedBooking.bookingDate,
           reason: finalReason,
         })
-        .catch(() => {});
+        .catch(() => { });
     }
 
     return rejectedBooking;
@@ -874,7 +874,7 @@ export class BookingService {
           bookingDate: cancelledBooking.bookingDate,
           reason: finalReason,
         })
-        .catch(() => {});
+        .catch(() => { });
     }
 
     return cancelledBooking;
@@ -944,7 +944,7 @@ export class BookingService {
           bookingDate: completedBooking.bookingDate,
           totalPrice: completedBooking.totalPrice,
         })
-        .catch(() => {});
+        .catch(() => { });
     }
 
     return completedBooking;
