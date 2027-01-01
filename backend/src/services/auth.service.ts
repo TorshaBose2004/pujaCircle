@@ -40,50 +40,89 @@ const generateAppToken = (user: { id: string; email?: string | null; role: strin
 };
 
 // Generate and persist a cryptographically secure 6-digit OTP in PostgreSQL
-const generateAndStoreOtp = async (destination: string): Promise<string> => {
-  const cleanDest = destination.trim().toLowerCase();
-  const code = randomInt(100000, 999999).toString();
-  const expiresAt = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes TTL
 
-  // Delete prior OTPs for this destination before inserting a fresh code
-  await db.delete(otpCodes).where(eq(otpCodes.destination, cleanDest));
-  await db.insert(otpCodes).values({ destination: cleanDest, code, expiresAt });
+type OtpPurpose = 'EMAIL_VERIFICATION' | 'PASSWORD_RESET';
+
+const generateAndStoreOtp = async (
+  destination: string,
+  purpose: OtpPurpose,
+  userId?: string | null,
+): Promise<string> => {
+  const cleanDest = destination.trim().toLowerCase();
+
+  const code = randomInt(100000, 999999).toString();
+
+  const expiresAt = new Date(Date.now() + 10 * 60 * 1000);
+
+  // Delete only the previous OTP for the same purpose.
+  await db
+    .delete(otpCodes)
+    .where(
+      and(
+        eq(otpCodes.destination, cleanDest),
+        eq(otpCodes.purpose, purpose),
+      ),
+    );
+
+  await db.insert(otpCodes).values({
+    userId: userId ?? null,
+    destination: cleanDest,
+    purpose,
+    code,
+    expiresAt,
+  });
 
   if (env.NODE_ENV !== 'production') {
-    console.log(`[OTP] ${destination} -> ${code} (valid for 10 min)`);
+    console.log(`[OTP] ${cleanDest} -> ${code} (${purpose})`);
   }
 
   return code;
 };
 
 // Validate submitted OTP against database record with attempt rate-limiting
-const verifyOtp = async (destination: string, code: string): Promise<boolean> => {
+
+const verifyOtp = async (
+  destination: string,
+  code: string,
+  purpose: OtpPurpose,
+): Promise<boolean> => {
   const cleanDest = destination.trim().toLowerCase();
 
   const [record] = await db
     .select()
     .from(otpCodes)
-    .where(and(eq(otpCodes.destination, cleanDest), gt(otpCodes.expiresAt, new Date())))
+    .where(
+      and(
+        eq(otpCodes.destination, cleanDest),
+        eq(otpCodes.purpose, purpose),
+        gt(otpCodes.expiresAt, new Date()),
+      ),
+    )
     .limit(1);
 
   if (!record) return false;
 
-  // Maximum 5 failed attempts before code invalidation
   if (record.attempts >= 5) {
-    await db.delete(otpCodes).where(eq(otpCodes.id, record.id));
+    await db
+      .delete(otpCodes)
+      .where(eq(otpCodes.id, record.id));
+
     return false;
   }
 
-  // Verify code match first
   if (record.code === code.trim()) {
-    await db.delete(otpCodes).where(eq(otpCodes.id, record.id)); // Single-use consumption
+    // OTP is single-use.
+    await db
+      .delete(otpCodes)
+      .where(eq(otpCodes.id, record.id));
+
     return true;
   }
-
-  // Only increment attempt counter atomically on incorrect code entry
   await db
     .update(otpCodes)
-    .set({ attempts: sql`${otpCodes.attempts} + 1` })
+    .set({
+      attempts: sql`${otpCodes.attempts} + 1`,
+    })
     .where(eq(otpCodes.id, record.id));
 
   return false;
@@ -340,7 +379,10 @@ export class AuthService {
   // Dispatch email verification OTP via Brevo REST API
   async sendEmailOtp(email: string): Promise<{ message: string }> {
     const cleanEmail = email.trim().toLowerCase();
-    const code = await generateAndStoreOtp(cleanEmail);
+    const code = await generateAndStoreOtp(
+      cleanEmail,
+      'EMAIL_VERIFICATION',
+    );
 
     await brevoEmailService.sendOtpEmail(cleanEmail, code, 'VERIFICATION');
 
@@ -350,28 +392,27 @@ export class AuthService {
   }
 
   // Verify submitted email OTP and optionally update account password
-  async verifyEmailOtp(input: VerifyEmailOtpInput): Promise<{ message: string }> {
+  async verifyEmailOtp(
+    input: VerifyEmailOtpInput,
+  ): Promise<{ message: string }> {
     const cleanEmail = input.email.trim().toLowerCase();
-    const isDynamicValid = await verifyOtp(cleanEmail, input.otp);
+
+    const isDynamicValid = await verifyOtp(
+      cleanEmail,
+      input.otp,
+      'EMAIL_VERIFICATION',
+    );
 
     if (!isDynamicValid) {
-      throw new AppError(400, 'Invalid or expired email verification code. Please check the code and try again.');
+      throw new AppError(
+        400,
+        'Invalid or expired email verification code. Please check the code and try again.',
+      );
     }
 
-    if (input.newPassword) {
-      const [dbUser] = await db
-        .select({ id: users.id })
-        .from(users)
-        .where(sql`LOWER(${users.email}) = ${cleanEmail}`)
-        .limit(1);
-
-      if (!dbUser) throw new AppError(404, 'No registered account found for this email.');
-
-      const passwordHash = await bcrypt.hash(input.newPassword, 10);
-      await db.update(users).set({ password: passwordHash }).where(eq(users.id, dbUser.id));
-    }
-
-    return { message: 'Email verified successfully.' };
+    return {
+      message: 'Email verified successfully.',
+    };
   }
 
   // Initiate password recovery by validating user existence and sending OTP
@@ -388,7 +429,11 @@ export class AuthService {
       throw new AppError(404, 'No registered account found with this email address.');
     }
 
-    const code = await generateAndStoreOtp(cleanEmail);
+    const code = await generateAndStoreOtp(
+      cleanEmail,
+      'PASSWORD_RESET',
+      existingUser.id,
+    );
     await brevoEmailService.sendOtpEmail(cleanEmail, code, 'PASSWORD_RESET');
 
     return {
@@ -399,7 +444,11 @@ export class AuthService {
   // Reset user password after validating OTP code
   async resetPassword(input: ResetPasswordInput): Promise<{ message: string }> {
     const cleanEmail = input.email.trim().toLowerCase();
-    const isDynamicValid = await verifyOtp(cleanEmail, input.otp);
+    const isDynamicValid = await verifyOtp(
+      cleanEmail,
+      input.otp,
+      'PASSWORD_RESET',
+    );
 
     if (!isDynamicValid) {
       throw new AppError(400, 'Invalid or expired recovery verification code. Please request a new code.');

@@ -52,8 +52,10 @@ export const emailOtpRequestSchema = z.object({
 
 export const verifyEmailOtpSchema = z.object({
   email: z.string().trim().email('Invalid email address').max(255),
-  otp: z.string().trim().regex(/^\d{6}$/, 'Verification code must be exactly 6 digits'),
-  newPassword: z.string().min(6, 'New password must be at least 6 characters').max(100).optional(),
+  otp: z.string().trim().regex(
+    /^\d{6}$/,
+    'Verification code must be exactly 6 digits',
+  ),
 });
 
 export const forgotPasswordSchema = z.object({
